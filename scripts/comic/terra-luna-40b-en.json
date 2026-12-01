@@ -184,6 +184,7 @@
     {
       "kind": "comic_skit",
       "backdrop": "office",
+      "backdropSrc": "comic/art/terra_bg_twitter_studio.jpg",
       "interactionCueWord": "ninety five percent",
       "actors": [
         {
@@ -610,6 +611,7 @@
     {
       "kind": "comic_skit",
       "backdrop": "hacker_room",
+      "backdropSrc": "comic/art/terra_bg_war_room.jpg",
       "interactionCueWord": "eighty thousand",
       "actors": [
         {
@@ -729,6 +731,7 @@
     {
       "kind": "comic_skit",
       "backdrop": "office",
+      "backdropSrc": "comic/art/terra_bg_aftermath_cafe.jpg",
       "interactionCueWord": "relaunch",
       "actors": [
         {

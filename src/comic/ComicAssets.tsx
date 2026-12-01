@@ -937,8 +937,9 @@ export const ComicIcon: React.FC<{
 /**
  * Dual Signature Backdrops (Dark Grid + Light Paper) + Cartoon Skit Environments.
  */
-export const ComicBackdrop: React.FC<{ kind?: BackdropKind; blur?: number }> = ({
+export const ComicBackdrop: React.FC<{ kind?: BackdropKind; customSrc?: string; blur?: number }> = ({
 	kind = 'dark_grid',
+	customSrc,
 	blur = 0,
 }) => {
 	const frame = useCurrentFrame();
@@ -950,6 +951,23 @@ export const ComicBackdrop: React.FC<{ kind?: BackdropKind; blur?: number }> = (
 		filter: blur > 0 ? `blur(${blur}px)` : undefined,
 		transform: blur > 0 ? 'scale(1.04)' : undefined,
 	};
+
+	if (customSrc) {
+		const slowZoom = interpolate(frame, [0, 360], [1.0, 1.045], { extrapolateRight: 'clamp' });
+		return (
+			<div style={{ ...wrapStyle, overflow: 'hidden' }}>
+				<Img
+					src={staticFile(customSrc)}
+					style={{
+						width: '100%',
+						height: '100%',
+						objectFit: 'cover',
+						transform: `scale(${slowZoom})`,
+					}}
+				/>
+			</div>
+		);
+	}
 
 	if (kind === 'light_paper') {
 		return (

@@ -60,6 +60,7 @@ export type ComicScene = {
 	from: number;
 	duration: number;
 	backdrop?: BackdropKind;
+	backdropSrc?: string;
 	headline?: string;
 	subline?: string;
 	eyebrow?: string;
@@ -154,7 +155,7 @@ const ComicSkitScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 
 	return (
 		<AbsoluteFill>
-			<ComicBackdrop kind={scene.backdrop ?? 'candlestick_chart'} blur={focusBlur} />
+			<ComicBackdrop kind={scene.backdrop ?? 'candlestick_chart'} customSrc={scene.backdropSrc} blur={focusBlur} />
 
 			<div
 				style={{
