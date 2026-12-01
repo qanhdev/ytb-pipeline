@@ -1,0 +1,815 @@
+{
+  "title": "The Collapse of Terra Luna: How $40B Vanished",
+  "slug": "terra_luna_40b_en",
+  "brand": "BRIEFED",
+  "voice": "am_adam",
+  "bgm": "music/calm.mp3",
+  "description": "In April 2022, Terra and LUNA sat near the top of the crypto world with a market value above $40 billion and a 20% savings app holding $14 billion in deposits. One month later, it collapsed in 72 hours—wiping out $40 billion, sparking the 2022 crypto contagion across Three Arrows Capital, Celsius, and FTX, and ending with a $4.47 billion SEC settlement and a 15-year federal prison sentence for Do Kwon. Here is the complete, plain-English breakdown of how Terra Luna self-destructed.",
+  "pinnedComment": "Which red flag was the biggest giveaway before Terra collapsed—the 20% Anchor Protocol savings rate, the algorithmic peg with no cash backing, or Do Kwon mocking critics on Twitter?",
+  "thumbnail": {
+    "brand": "BRIEFED",
+    "subline": "TERRA LUNA COLLAPSE",
+    "headline": "-$40 BILLION",
+    "mascot": "shocked"
+  },
+  "sources": [
+    "U.S. Securities and Exchange Commission (SEC) — SEC v. Terraform Labs Pte. Ltd. & Do Hyeong Kwon, Case No. 1:23-cv-01346 (S.D.N.Y.; Jury Verdict Apr 5, 2024; $4.47B Final Judgment Jun 2024)",
+    "U.S. Department of Justice (S.D.N.Y.) — United States v. Do Hyeong Kwon (Guilty Plea Aug 2025; 15-Year Sentence Dec 11, 2025, Judge Paul A. Engelmayer)",
+    "Nansen Research (May 27, 2022) — On-Chain Forensics: Demystifying TerraUSD De-peg",
+    "Luna Foundation Guard (May 16, 2022) — Official Reserve Disclosure (80,394 BTC to 313 BTC) & Chainalysis / NBER Analysis of the May 2022 TerraUSD Collapse"
+  ],
+  "chapters": [
+    {
+      "title": "The \"Safe\" 20% Savings Illusion",
+      "scene": 0
+    },
+    {
+      "title": "Do Kwon, Terraform Labs & The Hype Machine",
+      "scene": 3
+    },
+    {
+      "title": "The Algorithmic Magic Trick: UST & LUNA",
+      "scene": 8
+    },
+    {
+      "title": "Anchor Protocol: The 20% APY Trap",
+      "scene": 13
+    },
+    {
+      "title": "The $3.5B Bitcoin Shield & The May 7 Shock",
+      "scene": 17
+    },
+    {
+      "title": "The 72-Hour Death Spiral",
+      "scene": 21
+    },
+    {
+      "title": "Crypto Dominoes, Manhunt & $4.5B Verdict",
+      "scene": 26
+    },
+    {
+      "title": "3 Brutal Lessons & Outro",
+      "scene": 31
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "comic_skit",
+      "backdrop": "bank_counter",
+      "interactionCueWord": "twenty percent",
+      "actors": [
+        {
+          "role": "trader",
+          "mood": "neutral",
+          "speech": "Can I really earn 20% risk-free here?",
+          "speechCueWord": "twenty percent"
+        },
+        {
+          "role": "engineer",
+          "mood": "smug",
+          "flipX": true,
+          "cueWord": "clerk",
+          "speechCueWord": "worry",
+          "speech": "Guaranteed! Just don't ask how."
+        }
+      ],
+      "text": "Imagine walking into a shiny new bank promising twenty percent guaranteed interest on your savings—while regular banks pay almost nothing. When you ask how they afford it, the clerk winks, points to a magic math formula on the wall, and says not to worry because nobody can lose.",
+      "textVi": "Hãy tưởng tượng bạn bước vào một ngân hàng bóng loáng hứa hẹn trả lãi suất đảm bảo 20% mỗi năm cho tiền tiết kiệm—trong khi các ngân hàng bình thường gần như chẳng trả đồng nào. Khi bạn hỏi làm sao họ chi trả nổi, nhân viên quầy nháy mắt, chỉ lên công thức toán học kỳ diệu trên tường và bảo đừng lo vì không ai có thể thua được.",
+      "sfx": "pop",
+      "interactionLabel": "20% \"RISK-FREE\"",
+      "interactionIcon": "cash",
+      "interactionColor": "yellow"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "MAY 2022",
+      "subline": "$40 BILLION VANISHED IN 72 HOURS",
+      "sublineCueWord": "forty billion",
+      "mascot": "shocked",
+      "mascotCueWord": "Terra",
+      "mediaQuery": {
+        "type": "video",
+        "query": "stock market crash",
+        "fallbackQuery": "New York Stock Exchange trading floor"
+      },
+      "text": "That exact illusion fueled Terra and Luna until May twenty twenty-two. In roughly seventy-two chaotic hours, a forty-billion-dollar crypto empire imploded to almost zero, wiping out everyday life savings overnight and setting off the chain reaction that eventually helped sink FTX.",
+      "textVi": "Chính ảo ảnh đó đã nuôi lớn Terra và Luna—cho tới tháng 5 năm 2022. Chỉ trong khoảng 72 giờ hỗn loạn, một đế chế crypto trị giá 40 tỷ đô sụp đổ về gần con số 0, thổi bay tiền tiết kiệm cả đời của hàng loạt người bình thường chỉ sau một đêm và châm ngòi phản ứng dây chuyền góp phần đánh sập FTX sau đó.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "explaining",
+      "items": [
+        {
+          "icon": "cash",
+          "label": "THE 20% HOOK",
+          "sublabel": "$14B poured in",
+          "cueWord": "twenty percent"
+        },
+        {
+          "icon": "bug",
+          "label": "THE MATH FLAW",
+          "sublabel": "Death spiral code",
+          "cueWord": "math flaw"
+        },
+        {
+          "icon": "lock",
+          "label": "THE FALLOUT",
+          "sublabel": "15-year sentence",
+          "cueWord": "prison"
+        }
+      ],
+      "text": "How did a thirty-year-old founder convince millions of investors that code alone could pay twenty percent interest and hold a one-dollar peg without real cash? How did one math flaw turn a tiny dip into a forty-billion-dollar wipeout? And how did it end in a fifteen-year federal prison sentence? Let's unpack the whole story in plain English.",
+      "textVi": "Làm sao một nhà sáng lập 30 tuổi lại thuyết phục được hàng triệu nhà đầu tư rằng chỉ riêng mã code có thể trả lãi 20% và giữ tỷ giá 1 đô mà không cần tiền mặt thật? Làm thế nào một lỗ hổng toán học biến cú trượt giá nhỏ thành thảm họa bốc hơi 40 tỷ đô? Và vì sao cái kết lại là bản án 15 năm tù liên bang? Hãy cùng bóc tách toàn bộ câu chuyện bằng ngôn ngữ dễ hiểu nhất.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "type": "video",
+        "query": "Wall Street stock exchange",
+        "fallbackQuery": "New York Stock Exchange trading floor"
+      }
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "items": [
+        {
+          "icon": "building",
+          "label": "TERRA (2018)",
+          "sublabel": "Founded in Seoul",
+          "arrowToNext": true
+        },
+        {
+          "icon": "chart",
+          "label": "UST & LUNA",
+          "sublabel": "Twin-token system",
+          "arrowToNext": true,
+          "cueWord": "paired"
+        },
+        {
+          "icon": "cash",
+          "label": "$40B+ PEAK",
+          "sublabel": "LUNA hit $119",
+          "cueWord": "forty billion"
+        }
+      ],
+      "text": "First, look at how massive Terra became. Co-founded in twenty eighteen in Seoul by Stanford computer science graduate Do Kwon and entrepreneur Daniel Shin, Terraform Labs built a paired token system—a digital dollar called UST and a sister coin called Luna—pushing Luna to one hundred nineteen dollars and over forty billion dollars in total value.",
+      "textVi": "Đầu tiên, hãy nhìn vào quy mô khổng lồ mà Terra từng đạt được. Đồng sáng lập năm 2018 tại Seoul bởi cử nhân khoa học máy tính Đại học Stanford Do Kwon và doanh nhân Daniel Shin, Terraform Labs tạo ra hệ thống hai đồng tiền song sinh—đồng đô la số mang tên UST và đồng coin chị em Luna—đưa giá Luna chạm 119 đô và tổng vốn hóa hệ sinh thái vượt mốc 40 tỷ đô.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "CHAI PAYMENT APP",
+      "subline": "MILLIONS OF USERS—OR A CLEVER ILLUSION?",
+      "sublineCueWord": "millions",
+      "mascot": "skeptical",
+      "mascotCueWord": "boasted",
+      "mediaQuery": {
+        "query": "Seoul skyline"
+      },
+      "text": "What made Wall Street funds and everyday buyers trust Terra wasn't just clever code—it was hype around Chai, a popular South Korean payment app. Do Kwon boasted for years that millions of regular shoppers were settling real coffee and grocery purchases directly on the Terra blockchain every day.",
+      "textVi": "Thứ khiến các quỹ Phố Wall lẫn nhà đầu tư cá nhân tin tưởng Terra không chỉ là mã code thông minh—mà là lời quảng bá rầm rộ quanh Chai, một ứng dụng thanh toán phổ biến ở Hàn Quốc. Suốt nhiều năm, Do Kwon khoe rằng hàng triệu người tiêu dùng đang thanh toán cà phê và mua sắm hằng ngày trực tiếp trên blockchain Terra.",
+      "sfx": "cash"
+    },
+    {
+      "kind": "source_receipt",
+      "articleTitle": "SEC Trial Evidence: The Chai Payment App Illusion",
+      "leadParagraph": "Terraform Labs pitched investors on massive real-world adoption, pointing to millions of transactions supposedly processed on-chain through the Korean mobile payment app Chai.",
+      "excerpt": "Evidence presented at trial showed Chai payments were processed through traditional Korean financial rails—while Terraform Labs privately replicated simulated transaction data onto the Terra blockchain to create the appearance of real-world usage.",
+      "trailingParagraph": "A New York federal jury found Terraform Labs and Do Kwon liable for civil securities fraud in April 2024.",
+      "highlight": "replicated simulated transaction data onto the Terra blockchain to create the appearance of real-world usage",
+      "cueWord": "fake",
+      "source": "U.S. SEC CIVIL TRIAL FINDINGS (2024)",
+      "mascot": "skeptical",
+      "text": "That story turned out to be smoke and mirrors. Federal investigators and a New York jury later found that Chai transactions were not actually running on Terra's blockchain at all—Terraform Labs quietly generated fake blockchain activity on private servers to make adoption look wildly real.",
+      "textVi": "Câu chuyện đó hóa ra chỉ là màn khói ảo ảnh. Các điều tra viên liên bang và bồi thẩm đoàn New York sau này kết luận rằng giao dịch của Chai thực chất không hề chạy trên blockchain Terra—Terraform Labs đã âm thầm tạo dữ liệu giao dịch giả trên máy chủ riêng để đánh bóng mức độ phổ biến.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "office",
+      "interactionCueWord": "ninety five percent",
+      "actors": [
+        {
+          "role": "trader",
+          "mood": "neutral",
+          "speech": "What if your coin drops 95%?",
+          "speechCueWord": "critics"
+        },
+        {
+          "role": "hacker",
+          "mood": "smug",
+          "flipX": true,
+          "cueWord": "mocked",
+          "speechCueWord": "poor",
+          "speech": "Have fun staying poor!"
+        }
+      ],
+      "text": "Meanwhile, Do Kwon became crypto's loudest internet bully. Whenever critics questioned Terra's math online, he mocked them as poor, joked that ninety-five percent of crypto companies would die while he watched with a grin, and even bet eleven million dollars that Luna would stay sky high.",
+      "textVi": "Trong khi đó, Do Kwon trở thành kẻ ngạo mạn ồn ào nhất trên mạng xã hội crypto. Bất cứ khi nào người phản biện đặt câu hỏi về phép toán của Terra, hắn chế giễu họ là đồ nghèo hèn, cười cợt rằng 95% các công ty crypto sẽ chết sạch trong lúc hắn ngồi xem, thậm chí cá cược 11 triệu đô rằng giá Luna sẽ giữ mãi trên đỉnh.",
+      "sfx": "pop",
+      "interactionLabel": "95% WILL DIE",
+      "interactionIcon": "warning",
+      "interactionColor": "yellow"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "deadpan",
+      "items": [
+        {
+          "icon": "warning",
+          "label": "SECRET 2021 RESCUE",
+          "sublabel": "Hidden firm bailout",
+          "cueWord": "secretly"
+        },
+        {
+          "icon": "bank",
+          "label": "NO CASH VAULT",
+          "sublabel": "Algorithmic promise",
+          "cueWord": "algorithm"
+        }
+      ],
+      "text": "Even when UST briefly lost its one-dollar peg in May twenty twenty-one, Kwon claimed the algorithm healed itself automatically. Years later in federal court, he admitted the truth: a major trading firm had secretly stepped in to buy millions of dollars of UST and prop the price back up.",
+      "textVi": "Ngay cả khi UST từng chệch khỏi mốc 1 đô hồi tháng 5 năm 2021, Kwon vẫn tuyên bố thuật toán đã tự động chữa lành. Nhiều năm sau trước tòa án liên bang, hắn mới thú nhận sự thật: một quỹ giao dịch lớn đã âm thầm nhảy vào mua hàng triệu đô UST để kéo giá trở lại.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "query": "Silicon Valley"
+      }
+    },
+    {
+      "kind": "concept_card",
+      "backdrop": "light_paper",
+      "headline": "ALGORITHMIC STABLECOIN",
+      "subline": "NO DOLLARS IN A BANK VAULT",
+      "items": [
+        {
+          "icon": "bank",
+          "label": "USDC: REAL $1"
+        },
+        {
+          "icon": "warning",
+          "label": "UST: $0 RESERVES",
+          "cueWord": "zero dollars"
+        },
+        {
+          "icon": "chart",
+          "label": "BACKED BY LUNA",
+          "cueWord": "Luna"
+        }
+      ],
+      "text": "So what actually held UST at one dollar? Traditional stablecoins like USDC keep one real dollar in a bank or treasury bill for every digital coin issued. UST held zero dollars in a bank vault. Instead, Terra promised software alone could keep one UST worth one dollar using its sister coin, Luna.",
+      "textVi": "Vậy thực chất thứ gì đã giữ giá UST ở mức 1 đô? Các đồng stablecoin truyền thống như USDC luôn giữ 1 đô la thật trong ngân hàng hoặc trái phiếu kho bạc cho mỗi đồng tiền số phát hành. Còn UST giữ đúng 0 đô la trong két ngân hàng. Thay vào đó, Terra hứa rằng chỉ cần phần mềm phối hợp với đồng coin chị em Luna là đủ giữ giá 1 đô.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "dark_grid",
+      "items": [
+        {
+          "icon": "cash",
+          "label": "$1 OF UST",
+          "sublabel": "Burned by trader",
+          "arrowToNext": true
+        },
+        {
+          "icon": "chart",
+          "label": "CODE SWAP 1:1",
+          "sublabel": "Always guaranteed",
+          "arrowToNext": true,
+          "cueWord": "swap"
+        },
+        {
+          "icon": "wallet",
+          "label": "$1 OF LUNA",
+          "sublabel": "Newly minted",
+          "cueWord": "profit"
+        }
+      ],
+      "text": "Here is how the magic seesaw worked. Terra's code let anyone swap one UST for one dollar's worth of brand-new Luna at any time, no matter the market price. If UST dipped to ninety-eight cents, traders bought cheap UST, burned it into a dollar of Luna, and pocketed a two-cent profit.",
+      "textVi": "Chiếc bập bênh kỳ diệu đó vận hành thế này. Mã code của Terra cho phép bất kỳ ai đổi 1 UST lấy số lượng Luna mới tinh trị giá đúng 1 đô bất cứ lúc nào, bất chấp giá thị trường. Nếu UST tụt xuống 98 xu, giới giao dịch sẽ mua UST giá rẻ, đốt đi để đúc lấy 1 đô Luna và bỏ túi ngay 2 xu tiền lời.",
+      "sfx": "coin"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "candlestick_chart",
+      "interactionCueWord": "profit",
+      "actors": [
+        {
+          "role": "trader",
+          "mood": "happy",
+          "speech": "Free arbitrage! Mint more UST!",
+          "speechCueWord": "traders"
+        },
+        {
+          "role": "engineer",
+          "mood": "neutral",
+          "flipX": true,
+          "cueWord": "supply",
+          "speechCueWord": "skyrocketing",
+          "speech": "Supply shrinks and Luna climbs!"
+        }
+      ],
+      "text": "And it worked brilliantly in reverse while hype was rising. Whenever demand pushed UST slightly above one dollar, traders burned Luna to mint fresh UST for an instant profit. That squeezed Luna's total supply smaller and smaller, sending Luna skyrocketing from under one dollar to over a hundred.",
+      "textVi": "Và cơ chế ngược lại hoạt động trơn tru miễn là cơn sốt còn tăng. Mỗi khi nhu cầu đẩy giá UST nhích lên trên 1 đô, nhà giao dịch lại đốt Luna để đúc thêm UST kiếm lời tức thì. Việc đó ép tổng cung Luna ngày càng co lại, đẩy giá Luna phóng vọt từ dưới 1 đô lên hơn 100 đô.",
+      "sfx": "coin",
+      "interactionLabel": "+$0.02 ARBITRAGE",
+      "interactionIcon": "cash",
+      "interactionColor": "green"
+    },
+    {
+      "kind": "concept_card",
+      "backdrop": "light_paper",
+      "headline": "THE BULL FLYWHEEL",
+      "subline": "WHY EVERYONE THOUGHT IT COULD NOT FAIL",
+      "items": [
+        {
+          "icon": "globe",
+          "label": "MORE UST",
+          "cueWord": "wanted"
+        },
+        {
+          "icon": "fire",
+          "label": "BURN LUNA",
+          "cueWord": "burned"
+        },
+        {
+          "icon": "cash",
+          "label": "PRICE SOARS",
+          "cueWord": "money printer"
+        }
+      ],
+      "text": "That created an addictive bull-market flywheel. More people wanted UST, so more Luna got burned, so Luna climbed higher, which convinced even more investors that Terra was unstoppable. In a rising market, the machine looked like a genius money printer.",
+      "textVi": "Điều đó tạo ra một bánh đà tăng trưởng cực kỳ gây nghiện. Càng nhiều người muốn giữ UST, càng nhiều Luna bị đốt bỏ, giá Luna lại càng leo cao—khiến ngày càng đông nhà đầu tư tin rằng Terra là bất khả chiến bại. Khi thị trường đi lên, cỗ máy này trông chẳng khác nào máy in tiền thiên tài.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "skeptical",
+      "items": [
+        {
+          "icon": "bug",
+          "label": "ONE FATAL FLAW",
+          "sublabel": "Works up, breaks down",
+          "cueWord": "reverse"
+        },
+        {
+          "icon": "warning",
+          "label": "UNLIMITED MINT",
+          "sublabel": "No supply cap",
+          "cueWord": "no limit"
+        }
+      ],
+      "text": "Notice the giant hidden catch? This whole machine only worked while people trusted Luna to stay valuable. If fear ever flipped the loop into reverse—with billions of dollars racing out of UST at once—the code had no limit on how much new Luna it could print to pay people back.",
+      "textVi": "Bạn thấy điểm chết khổng lồ bị che khuất chưa? Cả cỗ máy này chỉ chạy được chừng nào mọi người còn tin rằng Luna có giá trị. Nếu nỗi sợ hãi lật ngược vòng quay—khi hàng tỷ đô ồ ạt tháo chạy khỏi UST cùng lúc—mã code hoàn toàn không có giới hạn nào về số lượng Luna mới được in ra để trả nợ.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "query": "Federal Reserve Building Washington DC"
+      }
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "ANCHOR PROTOCOL",
+      "subline": "19.5% FIXED CRYPTO SAVINGS YIELD",
+      "sublineCueWord": "nineteen",
+      "mascot": "shocked",
+      "mascotCueWord": "savers",
+      "mediaQuery": {
+        "query": "New York Stock Exchange trading floor"
+      },
+      "text": "Why did anyone want tens of billions of UST in the first place? Meet Anchor Protocol, Terra's flagship savings app. While ordinary American banks paid less than one percent interest, Anchor advertised a steady nineteen-point-five percent annual yield just for depositing UST—and savers rushed in.",
+      "textVi": "Nhưng ngay từ đầu, tại sao lại có người cần hàng chục tỷ đô UST đến vậy? Xin giới thiệu Anchor Protocol, ứng dụng tiết kiệm chủ lực của Terra. Trong khi ngân hàng Mỹ thông thường trả lãi chưa tới 1%, Anchor quảng cáo mức lãi suất cố định 19,5% mỗi năm chỉ để gửi UST—và người gửi tiền ùn ùn kéo đến.",
+      "sfx": "cash"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "items": [
+        {
+          "icon": "bank",
+          "label": "$14 BILLION",
+          "sublabel": "Peak Anchor deposits",
+          "cueWord": "fourteen billion"
+        },
+        {
+          "icon": "wallet",
+          "label": "70%+ OF UST",
+          "sublabel": "Parked in one app",
+          "cueWord": "seventy percent"
+        },
+        {
+          "icon": "fire",
+          "label": "MILLIONS / DAY",
+          "sublabel": "Subsidized payout",
+          "cueWord": "bleeding"
+        }
+      ],
+      "text": "At its peak, Anchor held roughly fourteen billion dollars—over seventy percent of all UST in existence. Yet borrowers weren't paying anywhere near twenty percent interest to fund those rewards. Anchor was bleeding millions of dollars a day, kept alive only by emergency cash subsidies from Terraform Labs.",
+      "textVi": "Ở đỉnh cao, Anchor nắm giữ khoảng 14 tỷ đô—hơn 70% toàn bộ nguồn cung UST đang lưu hành. Thế nhưng người đi vay chẳng hề trả nổi mức lãi 20% để bù đắp khoản thưởng đó. Anchor lỗ ròng hàng triệu đô mỗi ngày, chỉ sống sót nhờ các gói bơm tiền bù lỗ khẩn cấp từ Terraform Labs.",
+      "sfx": "thud"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "bank_counter",
+      "interactionCueWord": "subsidize",
+      "actors": [
+        {
+          "role": "victim",
+          "mood": "happy",
+          "speech": "20% interest beats every bank!",
+          "speechCueWord": "coffee"
+        },
+        {
+          "role": "hacker",
+          "mood": "smug",
+          "flipX": true,
+          "cueWord": "owner",
+          "speechCueWord": "exit",
+          "speech": "Wait until our reserve runs dry..."
+        }
+      ],
+      "text": "Think of a neighborhood cafe handing a twenty-dollar bill to everyone who buys a five-dollar coffee. The line wraps around the block—not because anyone loves the coffee, but because the owner is draining their own savings to subsidize the crowd. Once that subsidy runs dry, everyone bolts for the exit.",
+      "textVi": "Hãy tưởng tượng một quán cà phê khu phố tặng hẳn tờ 20 đô cho bất kỳ ai mua ly cà phê giá 5 đô. Dòng người xếp hàng dài quanh khu nhà—không phải vì cà phê ngon, mà vì chủ quán đang rút tiền túi của mình để bù lỗ chiêu đãi đám đông. Một khi tiền bù lỗ cạn kiệt, tất cả sẽ ùa chạy ra cửa thoát hiểm.",
+      "sfx": "glitch",
+      "interactionLabel": "RESERVE DRAINING",
+      "interactionIcon": "fire",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "source_receipt",
+      "articleTitle": "Why Anchor Protocol's 20% Yield Was a Ticking Time Bomb",
+      "leadParagraph": "In early 2022, over 70% of all UST sat inside Anchor Protocol solely to farm an artificially fixed ~20% yield subsidized by Terraform Labs' dwindling reserve.",
+      "excerpt": "Economists and blockchain researchers warned that Anchor functioned like a subsidized magnet for hot money: if yield dropped or confidence flickered, billions in UST could rush to exit simultaneously—overwhelming Luna's liquidity.",
+      "trailingParagraph": "Rather than cutting the yield sharply early on, Terra's leadership topped up the yield reserve with hundreds of millions of dollars to keep deposits growing.",
+      "highlight": "billions in UST could rush to exit simultaneously—overwhelming Luna's liquidity",
+      "cueWord": "unsustainable",
+      "source": "ECONOMISTS & CRYPTO ANALYSTS (EARLY 2022)",
+      "mascot": "deadpan",
+      "text": "Months before the crash, independent economists and blockchain analysts publicly warned that Anchor's subsidized twenty-percent payout was completely unsustainable. They mapped out step by step how a mass withdrawal could snap the peg overnight—yet Do Kwon brushed off the warnings and kept growing the pile.",
+      "textVi": "Nhiều tháng trước cú sập, các nhà kinh tế học và chuyên gia phân tích blockchain độc lập đã công khai cảnh báo mức lãi suất bù lỗ 20% của Anchor hoàn toàn không bền vững. Họ vạch sẵn từng bước cách một cuộc rút tiền ồ ạt có thể làm gãy mốc neo 1 đô chỉ sau một đêm—nhưng Do Kwon phớt lờ mọi cảnh báo và tiếp tục phình to quả bóng.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "dark_grid",
+      "items": [
+        {
+          "icon": "shield",
+          "label": "LFG RESERVE",
+          "sublabel": "Emergency fund",
+          "arrowToNext": true
+        },
+        {
+          "icon": "cash",
+          "label": "~80,000 BTC",
+          "sublabel": "Over $3B bought",
+          "arrowToNext": true,
+          "cueWord": "eighty thousand"
+        },
+        {
+          "icon": "building",
+          "label": "DEFEND $1 PEG",
+          "sublabel": "Bitcoin shield",
+          "cueWord": "shield"
+        }
+      ],
+      "text": "Feeling the heat from critics, Do Kwon launched the Luna Foundation Guard in early twenty twenty-two and went on a historic buying spree—stockpiling roughly eighty thousand Bitcoin worth over three billion dollars as a giant reserve shield supposedly strong enough to defend UST in any crisis.",
+      "textVi": "Cảm thấy sức ép từ giới chỉ trích, Do Kwon lập ra quỹ Luna Foundation Guard vào đầu năm 2022 và thực hiện chiến dịch gom hàng lịch sử—tích trữ khoảng 80.000 Bitcoin trị giá hơn 3 tỷ đô như một tấm khiên dự phòng khổng lồ được quảng bá là đủ sức bảo vệ UST trước mọi cơn bão.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "explaining",
+      "items": [
+        {
+          "icon": "warning",
+          "label": "MAY 7, 2022",
+          "sublabel": "Curve pool shift",
+          "cueWord": "May seventh"
+        },
+        {
+          "icon": "chart",
+          "label": "$150M PULLED",
+          "sublabel": "Thin exit door",
+          "cueWord": "hundred fifty"
+        }
+      ],
+      "text": "Then came Saturday, May seventh, twenty twenty-two. Terraform Labs quietly withdrew one hundred fifty million dollars of UST from Curve—the main decentralized trading pool where big players swapped UST for real dollar coins—to prepare a pool migration. For a brief window, the exit door narrowed.",
+      "textVi": "Rồi thứ Bảy ngày 7 tháng 5 năm 2022 ập đến. Terraform Labs âm thầm rút 150 triệu đô UST khỏi Curve—bể thanh khoản phi tập trung chính nơi các tay to đổi UST lấy coin neo đô la thật—để chuẩn bị chuyển sang bể mới. Trong một khoảng thời gian ngắn, cánh cửa thoát hiểm bỗng bị thu hẹp lại.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "type": "video",
+        "query": "server room data center",
+        "fallbackQuery": "data center server racks"
+      }
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "candlestick_chart",
+      "interactionCueWord": "ninety eight",
+      "actors": [
+        {
+          "role": "hacker",
+          "mood": "smug",
+          "speech": "Dumping $85M UST right now!",
+          "speechCueWord": "dumped"
+        },
+        {
+          "role": "engineer",
+          "mood": "panic",
+          "flipX": true,
+          "cueWord": "buyers",
+          "speechCueWord": "wobble",
+          "speech": "Hey—the peg just slipped!"
+        }
+      ],
+      "text": "Big traders spotted that thin liquidity immediately and dumped hundreds of millions of dollars of UST straight into the pool within hours. Without enough buyers on the other side, UST slipped below one dollar to ninety-eight cents—a tiny wobble that lit the fuse under fourteen billion dollars in Anchor.",
+      "textVi": "Các nhà giao dịch lớn lập tức phát hiện thanh khoản bị mỏng đi và xả thẳng hàng trăm triệu đô UST vào bể chỉ trong vài giờ. Vì không đủ lực mua đối ứng, UST trượt khỏi mốc 1 đô xuống còn 98 xu—một cú rung lắc nhỏ nhưng đã châm ngòi cho 14 tỷ đô đang nằm chờ trong Anchor.",
+      "sfx": "alarm",
+      "interactionLabel": "UST = $0.985",
+      "interactionIcon": "chart",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "source_receipt",
+      "articleTitle": "On-Chain Forensics: How the UST Bank Run Actually Started",
+      "leadParagraph": "Rumors quickly blamed a single secret hedge-fund attack for breaking TerraUSD, yet blockchain data from May 7 to May 11 told a far more revealing story.",
+      "excerpt": "Nansen's wallet-level analysis found that seven large traders pulled liquidity early when Curve reserves thinned—and panic quickly spread as thousands of regular Anchor depositors rushed to withdraw at once.",
+      "trailingParagraph": "Once trust in the one-dollar peg fractured, the rush for the exit overpowered every defense.",
+      "highlight": "panic quickly spread as thousands of regular Anchor depositors rushed to withdraw at once",
+      "cueWord": "withdrew",
+      "source": "NANSEN ON-CHAIN FORENSICS (MAY 2022)",
+      "mascot": "shocked",
+      "text": "On-chain forensics by Nansen later shattered the myth of one lone Wall Street mastermind. Instead, a handful of large traders spotted an obvious vulnerability, dumped early, and within hours thousands of everyday savers on Anchor saw the wobble and withdrew billions at the exact same moment.",
+      "textVi": "Phân tích dữ liệu chuỗi của Nansen sau đó đã phá tan lời đồn về một âm mưu tấn công đơn lẻ từ Phố Wall. Thay vào đó, một nhóm nhỏ cá voi nhìn thấy lỗ hổng lộ thiên, bán tháo trước, và chỉ vài giờ sau hàng nghìn người gửi tiết kiệm thường trên Anchor thấy giá rung lắc liền đồng loạt rút hàng tỷ đô cùng một lúc.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "THE DEATH SPIRAL",
+      "subline": "UST FALLS TO $0.60 • THEN $0.30",
+      "sublineCueWord": "sixty cents",
+      "mascot": "shocked",
+      "mascotCueWord": "steady lads",
+      "mediaQuery": {
+        "type": "video",
+        "archiveId": "stockmarketcrashof2008",
+        "query": "stock market crash",
+        "fallbackQuery": "New York Stock Exchange trading floor"
+      },
+      "text": "By Monday, May ninth, Anchor deposits were racing out by the billions, and within forty-eight hours UST plunged to sixty cents, then thirty cents. Right in the middle of the chaos, Do Kwon tweeted his famous message: deploying more capital, steady lads. Behind closed doors, the defense was already collapsing.",
+      "textVi": "Đến thứ Hai ngày 9 tháng 5, tiền gửi trong Anchor tháo chạy theo từng tỷ đô, và chỉ trong 48 giờ UST rơi tự do xuống 60 xu, rồi 30 xu. Ngay giữa tâm bão hỗn loạn, Do Kwon đăng dòng tweet khét tiếng: đang triển khai thêm vốn, bình tĩnh nào anh em. Đằng sau cánh cửa đóng kín, phòng tuyến bảo vệ giá đã vỡ vụn.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "concept_card",
+      "backdrop": "light_paper",
+      "headline": "HYPERINFLATION LOOP",
+      "subline": "PRINTING TRILLIONS TO SAVE A PENNY",
+      "items": [
+        {
+          "icon": "wallet",
+          "label": "EXIT UST",
+          "cueWord": "burning"
+        },
+        {
+          "icon": "cash",
+          "label": "MINT LUNA",
+          "cueWord": "print"
+        },
+        {
+          "icon": "skull",
+          "label": "PRICE CRASHES",
+          "cueWord": "millions"
+        }
+      ],
+      "text": "Here is why the math turned lethal. Every panicked holder burning one UST received one dollar of brand-new Luna—but as Luna crashed from sixty dollars to ten dollars to one cent, the code had to print ten times, then a thousand times, then millions of times more Luna for every single exit.",
+      "textVi": "Đây là lý do phép toán biến thành lưỡi hái tử thần. Mỗi người hoảng loạn đốt 1 UST đều nhận về lượng Luna mới trị giá 1 đô—nhưng khi giá Luna sập từ 60 đô xuống 10 đô rồi còn 1 xu, hệ thống buộc phải in ra lượng Luna gấp 10 lần, 1.000 lần, rồi gấp hàng triệu lần cho mỗi lệnh rút.",
+      "sfx": "glitch"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "dark_grid",
+      "items": [
+        {
+          "icon": "chart",
+          "label": "345M LUNA",
+          "sublabel": "Before the crash",
+          "arrowToNext": true,
+          "cueWord": "million"
+        },
+        {
+          "icon": "fire",
+          "label": "6.5 TRILLION",
+          "sublabel": "Printed in 3 days",
+          "arrowToNext": true,
+          "cueWord": "trillion"
+        },
+        {
+          "icon": "skull",
+          "label": "$119 -> $0.0001",
+          "sublabel": "-99.9999% wipeout",
+          "cueWord": "fraction"
+        }
+      ],
+      "text": "Look at the sheer madness of those numbers. Before the run began, roughly three hundred forty-five million Luna tokens existed. In seventy-two hours, Terra's automated printer flooded the market to six-point-five trillion tokens—crushing Luna from one hundred nineteen dollars down to a fraction of a penny.",
+      "textVi": "Hãy nhìn độ điên rồ của những con số đó. Trước khi cuộc tháo chạy bắt đầu, toàn thị trường chỉ có khoảng 345 triệu đồng Luna. Chỉ trong 72 giờ, máy in tự động của Terra xả ngập thị trường lên tới 6,5 nghìn tỷ đồng—nghiền nát giá Luna từ 119 đô xuống chỉ còn một phần nhỏ của một xu.",
+      "sfx": "alarm"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "hacker_room",
+      "interactionCueWord": "eighty thousand",
+      "actors": [
+        {
+          "role": "engineer",
+          "mood": "panic",
+          "speech": "Sell all 80,000 Bitcoin to defend!",
+          "speechCueWord": "eighty thousand"
+        },
+        {
+          "role": "trader",
+          "mood": "sad",
+          "flipX": true,
+          "cueWord": "reserves",
+          "speechCueWord": "gone",
+          "speech": "It's too late—the vault is empty!"
+        }
+      ],
+      "text": "Desperate to stop the bleeding, the Luna Foundation Guard burned through nearly its entire stash of eighty thousand Bitcoin—throwing billions into a falling knife while Bitcoin itself tumbled. By May twelfth, the reserves were practically gone, and both UST and Luna were effectively wiped out.",
+      "textVi": "Trong cơn tuyệt vọng nhằm cầm máu, quỹ Luna Foundation Guard đốt sạch gần như toàn bộ kho dự trữ 80.000 Bitcoin—ném hàng tỷ đô để đỡ một con dao đang rơi trong khi chính Bitcoin cũng lao dốc. Đến ngày 12 tháng 5, kho dự trữ gần như cạn sạch, và cả UST lẫn Luna coi như bị xóa sổ hoàn toàn.",
+      "sfx": "buzzer",
+      "interactionLabel": "80,000 BTC BURNED",
+      "interactionIcon": "fire",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "deadpan",
+      "items": [
+        {
+          "icon": "bug",
+          "label": "CHAIN HALTED",
+          "sublabel": "Pulled plug twice",
+          "cueWord": "halted"
+        },
+        {
+          "icon": "skull",
+          "label": "$40B+ ERASED",
+          "sublabel": "In 72 hours",
+          "cueWord": "forty billion"
+        }
+      ],
+      "text": "With new coins multiplying faster than exchanges could even display decimal places, Terra validators literally pulled the plug and halted the blockchain twice to stop attackers from hijacking the network for pennies. In just three days, over forty billion dollars in market value had vanished.",
+      "textVi": "Khi số lượng coin mới nhân lên nhanh hơn cả khả năng hiển thị số thập phân của các sàn giao dịch, các trình xác thực của Terra buộc phải rút phích cắm và cho dừng blockchain tới hai lần để ngăn kẻ xấu thâu tóm cả mạng lưới với giá vài xu. Chỉ trong 3 ngày, hơn 40 tỷ đô giá trị thị trường đã tan biến.",
+      "sfx": "thud",
+      "mediaQuery": {
+        "query": "Wall Street stock exchange"
+      }
+    },
+    {
+      "kind": "bullet_breakdown",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "bullets": [
+        {
+          "text": "Retail savers lost life savings overnight",
+          "cueWord": "families"
+        },
+        {
+          "text": "Three Arrows Capital imploded",
+          "cueWord": "Three Arrows"
+        },
+        {
+          "text": "Celsius & Voyager froze withdrawals",
+          "cueWord": "Celsius"
+        },
+        {
+          "text": "Alameda Research took lethal losses",
+          "cueWord": "Alameda"
+        },
+        {
+          "text": "Triggered the FTX crash 6 months later",
+          "cueWord": "FTX"
+        }
+      ],
+      "text": "The blast radius reached far beyond Terra holders. Everyday families lost college funds and life savings overnight. Major hedge fund Three Arrows Capital imploded, crypto lenders Celsius and Voyager froze withdrawals and filed bankruptcy, and Alameda Research took massive losses that set off the FTX collapse six months later.",
+      "textVi": "Sức công phá của vụ nổ lan rộng vượt xa những người nắm giữ Terra. Nhiều gia đình bình thường mất sạch quỹ học phí và tiền tiết kiệm cả đời chỉ sau một đêm. Quỹ đầu cơ lớn Three Arrows Capital sụp đổ, các nền tảng cho vay Celsius và Voyager đóng băng rút tiền rồi phá sản, còn Alameda Research gánh khoản lỗ khổng lồ châm ngòi cho cú sập FTX sáu tháng sau đó.",
+      "sfx": "thud"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "MARCH 2023 ARREST",
+      "subline": "CAUGHT WITH A FAKE PASSPORT IN MONTENEGRO",
+      "sublineCueWord": "Montenegro",
+      "mascot": "skeptical",
+      "mascotCueWord": "forged",
+      "mediaQuery": {
+        "query": "Podgorica Montenegro"
+      },
+      "text": "After months on the run across Singapore and Serbia with an Interpol red notice hanging over him, Do Kwon's escape ended in March twenty twenty-three at a small airport in Montenegro. Police arrested him trying to board a private jet to Dubai carrying forged Costa Rican travel documents.",
+      "textVi": "Sau nhiều tháng lẩn trốn qua Singapore và Serbia với lệnh truy nã đỏ của Interpol treo trên đầu, cuộc chạy trốn của Do Kwon chấm dứt vào tháng 3 năm 2023 tại một sân bay nhỏ ở Montenegro. Cảnh sát bắt giữ hắn khi đang tìm cách lên chuyên cơ sang Dubai bằng giấy tờ giả của Costa Rica.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "explaining",
+      "items": [
+        {
+          "icon": "document",
+          "label": "$4.47B SEC DEAL",
+          "sublabel": "Civil fraud verdict",
+          "cueWord": "billion"
+        },
+        {
+          "icon": "lock",
+          "label": "15 YEARS PRISON",
+          "sublabel": "Sentenced Dec 2025",
+          "cueWord": "fifteen"
+        }
+      ],
+      "text": "Then came the legal reckoning in New York. First, a federal jury found Terraform Labs and Do Kwon liable for civil fraud, ending in a record four-point-forty-seven-billion-dollar SEC settlement. After extradition from Montenegro, Kwon pleaded guilty to federal fraud charges—and in December twenty twenty-five, a judge sentenced him to fifteen years in prison.",
+      "textVi": "Rồi đến ngày phán quyết pháp lý tại New York. Đầu tiên, bồi thẩm đoàn liên bang kết luận Terraform Labs và Do Kwon phạm tội gian lận dân sự, dẫn tới án dàn xếp kỷ lục 4,47 tỷ đô với SEC. Sau khi bị dẫn độ từ Montenegro, Kwon nhận tội gian lận liên bang—và đến tháng 12 năm 2025, thẩm phán tuyên án hắn 15 năm tù giam.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "query": "Manhattan federal courthouse"
+      }
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "office",
+      "interactionCueWord": "relaunch",
+      "actors": [
+        {
+          "role": "victim",
+          "mood": "sad",
+          "speech": "A new coin doesn't bring back $40B...",
+          "speechCueWord": "savings"
+        },
+        {
+          "role": "engineer",
+          "mood": "neutral",
+          "flipX": true,
+          "cueWord": "marketing",
+          "speechCueWord": "math",
+          "speech": "Never trust hype over basic math."
+        }
+      ],
+      "text": "Terra later tried to relaunch a brand-new version of the token without UST, yet trust never returned and the lost savings of May twenty twenty-two were gone for good. Millions of ordinary investors paid a brutal tuition fee for trusting slick marketing over basic math.",
+      "textVi": "Terra sau đó cố gắng khởi động lại một phiên bản token mới không còn UST, nhưng niềm tin không bao giờ quay lại và số tiền tiết kiệm mất đi vào tháng 5 năm 2022 đã vĩnh viễn không thể lấy lại. Hàng triệu nhà đầu tư bình thường đã phải trả một cái giá tàn khốc vì tin vào chiêu trò marketing bóng bẩy hơn là phép toán cơ bản.",
+      "sfx": "buzzer",
+      "interactionLabel": "$40B LESSON",
+      "interactionIcon": "lock",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "bullet_breakdown",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "bullets": [
+        {
+          "text": "Fixed 20% yield without real borrowers is a trap",
+          "cueWord": "twenty percent"
+        },
+        {
+          "text": "Never trust coins backed only by their own token",
+          "cueWord": "own token"
+        },
+        {
+          "text": "Check real liquidity pools, not Twitter hype",
+          "cueWord": "Twitter"
+        },
+        {
+          "text": "Run when founders mock basic math questions",
+          "cueWord": "mocks"
+        }
+      ],
+      "text": "So how do you avoid the next Terra? First, whenever anyone promises twenty percent fixed interest without real borrowers paying for it, you are the yield. Second, never trust a stablecoin backed mainly by its own token. Third, look past Twitter hype to real liquidity. And fourth, run whenever a founder mocks basic math questions.",
+      "textVi": "Vậy làm sao để tránh một vụ Terra tiếp theo? Thứ nhất, hễ ai đó hứa trả lãi cố định 20% mà không có người đi vay thật chi trả, thì chính bạn là nguồn trả lãi. Thứ hai, đừng bao giờ tin đồng stablecoin tự bảo chứng bằng chính đồng coin của mình. Thứ ba, hãy nhìn qua lớp quảng cáo Twitter để kiểm tra thanh khoản thật. Và thứ tư, hãy chạy ngay khi người sáng lập chế giễu những câu hỏi toán học cơ bản.",
+      "sfx": "thud"
+    },
+    {
+      "kind": "recap_cards",
+      "items": [
+        {
+          "icon": "cash",
+          "label": "20% ANCHOR TRAP ($14B)",
+          "cueWord": "Anchor"
+        },
+        {
+          "icon": "bug",
+          "label": "6.5T LUNA DEATH SPIRAL",
+          "cueWord": "death spiral"
+        },
+        {
+          "icon": "lock",
+          "label": "$40B GONE & 15-YEAR PRISON",
+          "cueWord": "fifteen"
+        }
+      ],
+      "text": "To sum it up in three points: Terra hooked fourteen billion dollars with Anchor's unsustainable twenty-percent yield, imploded into a six-point-five-trillion-token death spiral in seventy-two hours, and ended with forty billion erased and fifteen years in prison. Want to see the next domino that fell six months later? Watch our full FTX collapse breakdown next, drop a comment below, and hit subscribe.",
+      "textVi": "Tóm gọn lại trong 3 ý chính: Terra câu 14 tỷ đô bằng mức lãi suất 20% không bền vững của Anchor, tự hủy thành vòng xoáy tử thần in tới 6,5 nghìn tỷ token trong 72 giờ, và khép lại với 40 tỷ đô bị thổi bay cùng bản án 15 năm tù. Muốn xem quân domino tiếp theo sụp đổ sau đó 6 tháng? Hãy xem tiếp video giải mã cú sập FTX của kênh, bình luận bên dưới và bấm đăng ký nhé.",
+      "sfx": "pop"
+    }
+  ]
+}
