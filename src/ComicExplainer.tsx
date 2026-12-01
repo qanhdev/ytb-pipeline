@@ -1264,7 +1264,7 @@ const AnimatedChartScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 					top: 230,
 					bottom: 72,
 					left: 84,
-					right: scene.mascot ? 340 : 84,
+					right: scene.mascot ? 410 : 84,
 					backgroundColor: isLight ? '#fffdf8' : 'rgba(15, 23, 42, 0.90)',
 					border: `5px solid ${INK}`,
 					borderRadius: 28,

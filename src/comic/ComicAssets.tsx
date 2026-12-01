@@ -293,12 +293,12 @@ const OwlAuditorSvg: React.FC<{
 					/>
 				)}
 
-				{/* Shocked Comic FX */}
+				{/* Shocked Comic FX (placed clear of ear tufts) */}
 				{pose === 'shocked' && (
 					<g>
-						<path d="M 232 76 Q 240 88 232 94 Q 224 88 232 76 Z" fill="#38bdf8" stroke={INK} strokeWidth="3.5" />
-						<line x1="84" y1="48" x2="68" y2="32" stroke="#facc15" strokeWidth="6" strokeLinecap="round" />
-						<line x1="236" y1="48" x2="252" y2="32" stroke="#facc15" strokeWidth="6" strokeLinecap="round" />
+						<path d="M 244 82 Q 252 94 244 100 Q 236 94 244 82 Z" fill="#38bdf8" stroke={INK} strokeWidth="3.5" />
+						<line x1="72" y1="38" x2="54" y2="20" stroke="#facc15" strokeWidth="6" strokeLinecap="round" />
+						<line x1="248" y1="38" x2="266" y2="20" stroke="#facc15" strokeWidth="6" strokeLinecap="round" />
 					</g>
 				)}
 			</g>

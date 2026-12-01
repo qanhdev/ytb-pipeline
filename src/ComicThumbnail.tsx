@@ -62,7 +62,7 @@ export const ComicThumbnail: React.FC<ComicThumbnailProps> = ({
 				<AbsoluteFill style={{backgroundColor: '#F4EFE6', overflow: 'hidden'}}>
 					<ComicBackdrop kind="forensic_paper" />
 
-					{/* Ink-and-Crimson Crash Vector Behind Right Side */}
+					{/* Ink-and-Crimson Crash Vector cleanly positioned in middle-right away from headline */}
 					{showChart && (
 						<svg
 							viewBox="0 0 1280 720"
@@ -70,23 +70,23 @@ export const ComicThumbnail: React.FC<ComicThumbnailProps> = ({
 							height="720"
 							style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 6}}
 						>
-							<line x1="60" y1="220" x2="820" y2="220" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
-							<line x1="60" y1="390" x2="820" y2="390" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
-							<line x1="60" y1="560" x2="820" y2="560" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
+							<line x1="510" y1="220" x2="920" y2="220" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
+							<line x1="510" y1="390" x2="920" y2="390" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
+							<line x1="510" y1="560" x2="920" y2="560" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
 							<path
-								d="M 48 425 L 220 390 L 380 410 L 545 205 L 620 225 L 705 595 L 705 720 L 48 720 Z"
-								fill="rgba(185, 28, 28, 0.12)"
+								d="M 520 300 L 585 270 L 640 285 L 705 185 L 755 210 L 820 580 L 820 720 L 520 720 Z"
+								fill="rgba(185, 28, 28, 0.11)"
 							/>
 							<path
-								d="M 48 425 L 220 390 L 380 410 L 545 205 L 620 225 L 698 584"
+								d="M 520 300 L 585 270 L 640 285 L 705 185 L 755 210 L 814 568"
 								fill="none"
 								stroke="#B91C1C"
 								strokeWidth="10"
 								strokeLinecap="round"
 								strokeLinejoin="round"
 							/>
-							<polygon points="712,626 654,576 720,552" fill="#B91C1C" stroke={INK} strokeWidth="3" />
-							<circle cx="545" cy="205" r="10" fill="#FACC15" stroke={INK} strokeWidth="4" />
+							<polygon points="826,612 772,560 836,538" fill="#B91C1C" stroke={INK} strokeWidth="3" />
+							<circle cx="705" cy="185" r="10" fill="#FACC15" stroke={INK} strokeWidth="4" />
 						</svg>
 					)}
 
