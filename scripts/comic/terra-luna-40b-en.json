@@ -88,9 +88,7 @@
       "mascot": "shocked",
       "mascotCueWord": "Terra",
       "mediaQuery": {
-        "type": "video",
-        "query": "stock market crash",
-        "fallbackQuery": "New York Stock Exchange trading floor"
+        "query": "Lower Manhattan financial district skyline night"
       },
       "text": "That exact illusion fueled Terra and Luna until May twenty twenty-two. In roughly seventy-two chaotic hours, a forty-billion-dollar crypto empire imploded to almost zero, wiping out everyday life savings overnight and setting off the chain reaction that eventually helped sink FTX.",
       "textVi": "Chính ảo ảnh đó đã nuôi lớn Terra và Luna—cho tới tháng 5 năm 2022. Chỉ trong khoảng 72 giờ hỗn loạn, một đế chế crypto trị giá 40 tỷ đô sụp đổ về gần con số 0, thổi bay tiền tiết kiệm cả đời của hàng loạt người bình thường chỉ sau một đêm và châm ngòi phản ứng dây chuyền góp phần đánh sập FTX sau đó.",
@@ -217,23 +215,23 @@
       "mascot": "deadpan",
       "items": [
         {
-          "icon": "warning",
-          "label": "SECRET 2021 RESCUE",
-          "sublabel": "Hidden firm bailout",
-          "cueWord": "secretly"
-        },
-        {
           "icon": "bank",
           "label": "NO CASH VAULT",
           "sublabel": "Algorithmic promise",
           "cueWord": "algorithm"
+        },
+        {
+          "icon": "warning",
+          "label": "SECRET 2021 RESCUE",
+          "sublabel": "Hidden firm bailout",
+          "cueWord": "secretly"
         }
       ],
       "text": "Even when UST briefly lost its one-dollar peg in May twenty twenty-one, Kwon claimed the algorithm healed itself automatically. Years later in federal court, he admitted the truth: a major trading firm had secretly stepped in to buy millions of dollars of UST and prop the price back up.",
       "textVi": "Ngay cả khi UST từng chệch khỏi mốc 1 đô hồi tháng 5 năm 2021, Kwon vẫn tuyên bố thuật toán đã tự động chữa lành. Nhiều năm sau trước tòa án liên bang, hắn mới thú nhận sự thật: một quỹ giao dịch lớn đã âm thầm nhảy vào mua hàng triệu đô UST để kéo giá trở lại.",
       "sfx": "whoosh",
       "mediaQuery": {
-        "query": "Silicon Valley"
+        "query": "Chicago Loop skyline"
       }
     },
     {
@@ -552,10 +550,7 @@
       "mascot": "shocked",
       "mascotCueWord": "steady lads",
       "mediaQuery": {
-        "type": "video",
-        "archiveId": "stockmarketcrashof2008",
-        "query": "stock market crash",
-        "fallbackQuery": "New York Stock Exchange trading floor"
+        "query": "Frankfurt Stock Exchange trading floor"
       },
       "text": "By Monday, May ninth, Anchor deposits were racing out by the billions, and within forty-eight hours UST plunged to sixty cents, then thirty cents. Right in the middle of the chaos, Do Kwon tweeted his famous message: deploying more capital, steady lads. Behind closed doors, the defense was already collapsing.",
       "textVi": "Đến thứ Hai ngày 9 tháng 5, tiền gửi trong Anchor tháo chạy theo từng tỷ đô, và chỉ trong 48 giờ UST rơi tự do xuống 60 xu, rồi 30 xu. Ngay giữa tâm bão hỗn loạn, Do Kwon đăng dòng tweet khét tiếng: đang triển khai thêm vốn, bình tĩnh nào anh em. Đằng sau cánh cửa đóng kín, phòng tuyến bảo vệ giá đã vỡ vụn.",
@@ -705,7 +700,7 @@
       "mascot": "skeptical",
       "mascotCueWord": "forged",
       "mediaQuery": {
-        "query": "Podgorica Montenegro"
+        "query": "Podgorica Airport"
       },
       "text": "After months on the run across Singapore and Serbia with an Interpol red notice hanging over him, Do Kwon's escape ended in March twenty twenty-three at a small airport in Montenegro. Police arrested him trying to board a private jet to Dubai carrying forged Costa Rican travel documents.",
       "textVi": "Sau nhiều tháng lẩn trốn qua Singapore và Serbia với lệnh truy nã đỏ của Interpol treo trên đầu, cuộc chạy trốn của Do Kwon chấm dứt vào tháng 3 năm 2023 tại một sân bay nhỏ ở Montenegro. Cảnh sát bắt giữ hắn khi đang tìm cách lên chuyên cơ sang Dubai bằng giấy tờ giả của Costa Rica.",
@@ -750,7 +745,7 @@
           "role": "engineer",
           "mood": "neutral",
           "flipX": true,
-          "cueWord": "marketing",
+          "cueWord": "gone",
           "speechCueWord": "math",
           "speech": "Never trust hype over basic math."
         }
