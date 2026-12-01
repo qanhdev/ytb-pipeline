@@ -4,6 +4,9 @@ import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig }
 /** Real-time per-frame mouth openness (0=closed, 1=slight, 2=open, 3=wide) computed from narration audio. */
 export const MouthLevelContext = React.createContext<number>(0);
 
+/** Active visual/mascot theme ('default' preserves Lóng-style host; 'forensic' uses the Owl Auditor). */
+export const MascotThemeContext = React.createContext<'default' | 'forensic'>('default');
+
 export type MascotPose =
 	| 'explaining'
 	| 'pointing'
@@ -51,6 +54,7 @@ export type ComicIconName =
 export type BackdropKind =
 	| 'dark_grid'
 	| 'light_paper'
+	| 'forensic_paper'
 	| 'candlestick_chart'
 	| 'office'
 	| 'living_room'
@@ -66,10 +70,250 @@ const useBlink = (frame: number, offset = 0, period = 104): boolean => {
 };
 
 /**
+ * Direction 1 (Forensic Autopsy) Mascot: Bespectacled Owl Auditor in rolled-up dress shirt,
+ * loosened tie, feathered hands, and red rubber stamp (matching style1_forensic.png).
+ */
+const OwlAuditorSvg: React.FC<{
+	pose: MascotPose;
+	blink: boolean;
+	handFloat: number;
+	shineX: number;
+}> = ({ pose, blink, handFloat, shineX }) => {
+	const pupilR = pose === 'shocked' ? 3.8 : 5.2;
+	const eyeRy = pose === 'shocked' ? 12.5 : pose === 'deadpan' ? 6.5 : 10;
+	const lookX = pose === 'pointing' ? 3.5 : pose === 'skeptical' ? -2.5 : 0;
+
+	const renderOwlEyes = () => {
+		if (pose === 'shades') {
+			return (
+				<g>
+					<defs>
+						<clipPath id="owlShadesClip">
+							<circle cx="134" cy="118" r="22" />
+							<circle cx="186" cy="118" r="22" />
+						</clipPath>
+					</defs>
+					<line x1="156" y1="117" x2="164" y2="117" stroke={INK} strokeWidth="5.5" />
+					<circle cx="134" cy="118" r="22" fill="#18181f" stroke={INK} strokeWidth="5.5" />
+					<circle cx="186" cy="118" r="22" fill="#18181f" stroke={INK} strokeWidth="5.5" />
+					<g clipPath="url(#owlShadesClip)">
+						<polygon
+							points={`${118 + shineX},92 ${132 + shineX},92 ${114 + shineX},146 ${100 + shineX},146`}
+							fill="rgba(255,255,255,0.42)"
+						/>
+						<polygon
+							points={`${168 + shineX},92 ${182 + shineX},92 ${164 + shineX},146 ${150 + shineX},146`}
+							fill="rgba(255,255,255,0.42)"
+						/>
+					</g>
+				</g>
+			);
+		}
+
+		return (
+			<g>
+				{/* Expressive Owl Brow Ridges */}
+				{pose === 'shocked' ? (
+					<>
+						<path d="M 114 88 Q 134 76 152 88" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+						<path d="M 168 88 Q 186 76 206 88" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+					</>
+				) : pose === 'skeptical' ? (
+					<>
+						<path d="M 114 96 Q 134 92 152 98" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+						<path d="M 168 89 Q 186 79 206 88" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+					</>
+				) : (
+					<>
+						<path d="M 114 94 Q 134 89 152 95" fill="none" stroke={INK} strokeWidth="5.5" strokeLinecap="round" />
+						<path d="M 168 95 Q 186 89 206 94" fill="none" stroke={INK} strokeWidth="5.5" strokeLinecap="round" />
+					</>
+				)}
+
+				{/* Eyes */}
+				{blink ? (
+					<>
+						<path d="M 122 118 Q 134 125 146 118" fill="none" stroke={INK} strokeWidth="4.8" strokeLinecap="round" />
+						<path d="M 174 118 Q 186 125 198 118" fill="none" stroke={INK} strokeWidth="4.8" strokeLinecap="round" />
+					</>
+				) : (
+					<>
+						<ellipse cx="134" cy="118" rx="13" ry={eyeRy} fill="#fef3c7" stroke={INK} strokeWidth="4" />
+						<ellipse cx="186" cy="118" rx="13" ry={eyeRy} fill="#fef3c7" stroke={INK} strokeWidth="4" />
+						<circle cx={134 + lookX} cy="118" r={pupilR} fill={INK} />
+						<circle cx={186 + lookX} cy="118" r={pupilR} fill={INK} />
+						<circle cx={136 + lookX} cy="115.5" r="2.2" fill="#ffffff" />
+						<circle cx={188 + lookX} cy="115.5" r="2.2" fill="#ffffff" />
+						{(pose === 'deadpan' || pose === 'skeptical') && (
+							<>
+								<line x1="120" y1="111" x2="148" y2="111" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
+								{pose === 'deadpan' && (
+									<line x1="172" y1="111" x2="200" y2="111" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
+								)}
+							</>
+						)}
+					</>
+				)}
+
+				{/* Big Round Auditor Glasses */}
+				<circle cx="134" cy="118" r="22" fill="rgba(255,255,255,0.08)" stroke={INK} strokeWidth="5" />
+				<circle cx="186" cy="118" r="22" fill="rgba(255,255,255,0.08)" stroke={INK} strokeWidth="5" />
+				<line x1="156" y1="117" x2="164" y2="117" stroke={INK} strokeWidth="5" />
+				<line x1="112" y1="116" x2="98" y2="112" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
+				<line x1="208" y1="116" x2="222" y2="112" stroke={INK} strokeWidth="4.5" strokeLinecap="round" />
+			</g>
+		);
+	};
+
+	const renderStampProp = (cx: number, cy: number) => (
+		<g transform={`translate(${cx}, ${cy})`}>
+			{/* Red Wooden Rubber Stamp */}
+			<path
+				d="M -10 -46 Q 0 -54 10 -46 L 7 -18 L -7 -18 Z"
+				fill="#b91c1c"
+				stroke={INK}
+				strokeWidth="5"
+				strokeLinejoin="round"
+			/>
+			<rect x="-26" y="-18" width="52" height="14" rx="4" fill="#dc2626" stroke={INK} strokeWidth="5" />
+			<rect x="-24" y="-4" width="48" height="8" rx="2" fill="#1e293b" stroke={INK} strokeWidth="4" />
+		</g>
+	);
+
+	const renderOwlHands = () => {
+		if (pose === 'shocked') {
+			return (
+				<g transform={`translate(0, ${handFloat})`}>
+					<ellipse cx="66" cy="222" rx="20" ry="26" transform="rotate(-18 66 222)" fill="#b9a284" stroke={INK} strokeWidth="6" />
+					<ellipse cx="254" cy="222" rx="20" ry="26" transform="rotate(18 254 222)" fill="#b9a284" stroke={INK} strokeWidth="6" />
+				</g>
+			);
+		}
+		if (pose === 'pointing') {
+			return (
+				<g transform={`translate(0, ${handFloat})`}>
+					{renderStampProp(68, 250)}
+					<ellipse cx="68" cy="238" rx="22" ry="16" fill="#b9a284" stroke={INK} strokeWidth="5.5" />
+					{/* Feathered pointing hand on right */}
+					<path
+						d="M 232 232 Q 226 218 240 210 L 274 176 Q 284 168 292 177 Q 297 185 288 195 L 268 214 L 278 218 Q 286 224 280 234 L 272 246 Q 254 256 238 246 Z"
+						fill="#b9a284"
+						stroke={INK}
+						strokeWidth="6"
+						strokeLinejoin="round"
+					/>
+				</g>
+			);
+		}
+		return (
+			<g transform={`translate(0, ${handFloat})`}>
+				{renderStampProp(68, 252)}
+				<ellipse cx="68" cy="238" rx="22" ry="16" fill="#b9a284" stroke={INK} strokeWidth="5.5" />
+				<ellipse cx="252" cy="238" rx="22" ry="16" transform="rotate(-12 252 238)" fill="#b9a284" stroke={INK} strokeWidth="5.5" />
+			</g>
+		);
+	};
+
+	return (
+		<svg viewBox="0 0 320 340" width="100%" height="100%" style={{ overflow: 'visible' }}>
+			{/* White Dress Shirt Torso (rolled-up office auditor vibe) */}
+			<path
+				d="M 96 222 Q 104 188 160 188 Q 216 188 224 222 L 234 340 L 86 340 Z"
+				fill="#f8fafc"
+				stroke={INK}
+				strokeWidth="7"
+				strokeLinejoin="round"
+			/>
+			{/* Subtle shirt creases & pocket */}
+			<rect x="184" y="242" width="30" height="34" rx="4" fill="#f1f5f9" stroke={INK} strokeWidth="4" />
+			{/* Loosened Dark Charcoal Tie */}
+			<path
+				d="M 148 196 L 172 196 L 168 216 L 175 304 L 160 324 L 145 304 L 152 216 Z"
+				fill="#374151"
+				stroke={INK}
+				strokeWidth="5.5"
+				strokeLinejoin="round"
+			/>
+			{/* Crisp Shirt Collar Wings */}
+			<path d="M 118 188 L 152 214 L 160 198 L 130 182 Z" fill="#ffffff" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+			<path d="M 202 188 L 168 214 L 160 198 L 190 182 Z" fill="#ffffff" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+
+			{/* Owl Head + Ear Tufts */}
+			<g>
+				{/* Ear tufts */}
+				<path
+					d="M 104 82 L 84 44 Q 108 54 128 68 Z"
+					fill="#a68e70"
+					stroke={INK}
+					strokeWidth="6"
+					strokeLinejoin="round"
+				/>
+				<path
+					d="M 216 82 L 236 44 Q 212 54 192 68 Z"
+					fill="#a68e70"
+					stroke={INK}
+					strokeWidth="6"
+					strokeLinejoin="round"
+				/>
+				{/* Round Owl Head Base */}
+				<ellipse cx="160" cy="122" rx="64" ry="58" fill="#d6c4aa" stroke={INK} strokeWidth="7" />
+				{/* Cream Facial Discs */}
+				<ellipse cx="134" cy="122" rx="30" ry="32" fill="#f3ead8" stroke={INK} strokeWidth="4" />
+				<ellipse cx="186" cy="122" rx="30" ry="32" fill="#f3ead8" stroke={INK} strokeWidth="4" />
+				{/* Plumage Forehead V */}
+				<path
+					d="M 126 70 Q 160 98 194 70"
+					fill="#b9a284"
+					stroke={INK}
+					strokeWidth="5"
+					strokeLinejoin="round"
+				/>
+
+				{renderOwlEyes()}
+
+				{/* Curved Owl Beak */}
+				{pose === 'shocked' ? (
+					<g>
+						<path
+							d="M 148 134 Q 160 124 172 134 L 160 162 Z"
+							fill="#374151"
+							stroke={INK}
+							strokeWidth="4.5"
+							strokeLinejoin="round"
+						/>
+						<ellipse cx="160" cy="148" rx="7" ry="9" fill="#5c1622" stroke={INK} strokeWidth="3.5" />
+					</g>
+				) : (
+					<path
+						d="M 148 132 Q 160 124 172 132 L 160 156 Z"
+						fill="#374151"
+						stroke={INK}
+						strokeWidth="4.8"
+						strokeLinejoin="round"
+					/>
+				)}
+
+				{/* Shocked Comic FX */}
+				{pose === 'shocked' && (
+					<g>
+						<path d="M 232 76 Q 240 88 232 94 Q 224 88 232 76 Z" fill="#38bdf8" stroke={INK} strokeWidth="3.5" />
+						<line x1="84" y1="48" x2="68" y2="32" stroke="#facc15" strokeWidth="6" strokeLinecap="round" />
+						<line x1="236" y1="48" x2="252" y2="32" stroke="#facc15" strokeWidth="6" strokeLinecap="round" />
+					</g>
+				)}
+			</g>
+
+			{renderOwlHands()}
+		</svg>
+	);
+};
+
+/**
  * Lóng-Style 2D Comic Investigator Host (matches reference image 2 & 3 aesthetic):
  * - Bold uniform ink outlines, big expressive round head, pill-shaped trench coat torso
  * - Floating cartoon hands (no awkward elbow joints or broken arm paths)
  * - Static expressive mouth (NO lip-sync flapping), calm held pose + natural blink only
+ * - Automatically switches to OwlAuditorSvg when MascotThemeContext === 'forensic'
  */
 export const MascotHost: React.FC<{
 	pose?: MascotPose;
@@ -87,6 +331,7 @@ export const MascotHost: React.FC<{
 }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
+	const mascotTheme = React.useContext(MascotThemeContext);
 
 	const pop = talking ? spring({ frame, fps, config: { damping: 16, stiffness: 150 } }) : 1;
 	const blink = talking && pose !== 'shocked' && pose !== 'shades' && useBlink(frame, 19, 120);
@@ -288,6 +533,9 @@ export const MascotHost: React.FC<{
 				...style,
 			}}
 		>
+			{mascotTheme === 'forensic' ? (
+				<OwlAuditorSvg pose={pose} blink={blink} handFloat={handFloat} shineX={shineX} />
+			) : (
 			<svg viewBox="0 0 320 340" width="100%" height="100%" style={{ overflow: 'visible' }}>
 				{/* Pill-Shaped Trench Coat Torso (exact Lóng silhouette — clean, no broken arms!) */}
 				<path
@@ -368,6 +616,7 @@ export const MascotHost: React.FC<{
 				{/* Floating Hands */}
 				{renderFloatingHands()}
 			</svg>
+			)}
 		</div>
 	);
 };
@@ -966,6 +1215,20 @@ export const ComicBackdrop: React.FC<{ kind?: BackdropKind; customSrc?: string; 
 					}}
 				/>
 			</div>
+		);
+	}
+
+	if (kind === 'forensic_paper') {
+		return (
+			<div
+				style={{
+					...wrapStyle,
+					backgroundColor: '#F4EFE6',
+					backgroundImage:
+						'radial-gradient(ellipse at center, rgba(255,255,255,0.42) 0%, rgba(212,202,184,0.34) 100%), radial-gradient(#D5CCBC 1.5px, transparent 1.5px)',
+					backgroundSize: '100% 100%, 26px 26px',
+				}}
+			/>
 		);
 	}
 

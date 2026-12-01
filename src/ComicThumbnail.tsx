@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
-import {ComicBackdrop, MascotHost, MascotPose} from './comic/ComicAssets';
+import {ComicBackdrop, MascotHost, MascotPose, MascotThemeContext} from './comic/ComicAssets';
 
 export type ComicThumbnailProps = {
 	brand?: string;
@@ -10,7 +10,7 @@ export type ComicThumbnailProps = {
 	mediaSrc?: string;
 	heroPhotoSrc?: string;
 	tag?: string;
-	theme?: 'disaster' | 'gold';
+	theme?: 'disaster' | 'gold' | 'forensic';
 	showChart?: boolean;
 };
 
@@ -53,6 +53,161 @@ export const ComicThumbnail: React.FC<ComicThumbnailProps> = ({
 	const headlineSize = len <= 10 ? 136 : len <= 14 ? 116 : len <= 19 ? 96 : 80;
 	const subLen = (subline ?? '').trim().length;
 	const subSize = subLen <= 20 ? 40 : subLen <= 28 ? 34 : 29;
+
+	if (theme === 'forensic') {
+		const isCrash = headline.trim().startsWith('-') || headline.includes('$');
+		const stampLabel = (tag || 'AUDIT FILE #01').toUpperCase();
+		return (
+			<MascotThemeContext.Provider value="forensic">
+				<AbsoluteFill style={{backgroundColor: '#F4EFE6', overflow: 'hidden'}}>
+					<ComicBackdrop kind="forensic_paper" />
+
+					{/* Ink-and-Crimson Crash Vector Behind Right Side */}
+					{showChart && (
+						<svg
+							viewBox="0 0 1280 720"
+							width="1280"
+							height="720"
+							style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 6}}
+						>
+							<line x1="60" y1="220" x2="820" y2="220" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
+							<line x1="60" y1="390" x2="820" y2="390" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
+							<line x1="60" y1="560" x2="820" y2="560" stroke="rgba(20,20,24,0.10)" strokeDasharray="8 8" strokeWidth="2" />
+							<path
+								d="M 48 425 L 220 390 L 380 410 L 545 205 L 620 225 L 705 595 L 705 720 L 48 720 Z"
+								fill="rgba(185, 28, 28, 0.12)"
+							/>
+							<path
+								d="M 48 425 L 220 390 L 380 410 L 545 205 L 620 225 L 698 584"
+								fill="none"
+								stroke="#B91C1C"
+								strokeWidth="10"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							/>
+							<polygon points="712,626 654,576 720,552" fill="#B91C1C" stroke={INK} strokeWidth="3" />
+							<circle cx="545" cy="205" r="10" fill="#FACC15" stroke={INK} strokeWidth="4" />
+						</svg>
+					)}
+
+					{/* Owl Auditor Mascot Right */}
+					{mascot ? (
+						<div
+							style={{
+								position: 'absolute',
+								right: 12,
+								bottom: -24,
+								zIndex: 18,
+								transform: 'rotate(-2deg)',
+								filter: 'drop-shadow(0 16px 28px rgba(20,20,24,0.28))',
+							}}
+						>
+							<MascotHost pose={mascot} size={640} flipX talking={false} />
+						</div>
+					) : null}
+
+					{/* Left Column: Stamp + Bold Dark/Crimson Headline + Yellow Highlighter Subline */}
+					<div
+						style={{
+							position: 'absolute',
+							left: 56,
+							top: 0,
+							bottom: 0,
+							width: 720,
+							display: 'flex',
+							flexDirection: 'column',
+							justifyContent: 'center',
+							alignItems: 'flex-start',
+							zIndex: 25,
+						}}
+					>
+						<div style={{display: 'inline-flex', alignItems: 'center', gap: 14, marginBottom: 24}}>
+							<div
+								style={{
+									backgroundColor: 'rgba(254, 242, 242, 0.95)',
+									color: '#B91C1C',
+									fontFamily: SANS,
+									fontWeight: 900,
+									fontSize: 23,
+									letterSpacing: 2,
+									padding: '8px 18px',
+									border: '5px solid #B91C1C',
+									borderRadius: 6,
+									transform: 'rotate(-2.5deg)',
+									boxShadow: '4px 4px 0 rgba(185, 28, 28, 0.25)',
+								}}
+							>
+								{stampLabel}
+							</div>
+							{brand ? (
+								<div
+									style={{
+										backgroundColor: '#141418',
+										color: '#F4EFE6',
+										fontFamily: SANS,
+										fontWeight: 900,
+										fontSize: 20,
+										letterSpacing: 2,
+										padding: '9px 16px',
+										borderRadius: 6,
+									}}
+								>
+									{brand}
+								</div>
+							) : null}
+						</div>
+
+						<div
+							style={{
+								fontFamily: SANS,
+								fontWeight: 900,
+								fontSize: headlineSize,
+								color: isCrash ? '#B91C1C' : '#141418',
+								textTransform: 'uppercase',
+								lineHeight: 0.95,
+								letterSpacing: -2,
+								textShadow: '6px 6px 0 rgba(20, 20, 24, 0.16)',
+								marginBottom: 24,
+								maxWidth: 710,
+							}}
+						>
+							{headline}
+						</div>
+
+						{subline ? (
+							<div
+								style={{
+									backgroundColor: '#FDE047',
+									color: '#141418',
+									fontFamily: SANS,
+									fontWeight: 900,
+									fontSize: subSize,
+									lineHeight: 1.1,
+									textTransform: 'uppercase',
+									letterSpacing: 0.6,
+									padding: '12px 24px',
+									border: '4px solid #141418',
+									boxShadow: '7px 7px 0 #141418',
+									maxWidth: 680,
+								}}
+							>
+								{subline}
+							</div>
+						) : null}
+					</div>
+
+					{/* Crisp Case-File Frame Border */}
+					<AbsoluteFill
+						style={{
+							boxShadow: 'inset 0 0 0 8px #141418',
+							pointerEvents: 'none',
+							zIndex: 35,
+						}}
+					/>
+				</AbsoluteFill>
+			</MascotThemeContext.Provider>
+		);
+	}
 
 	return (
 		<AbsoluteFill style={{backgroundColor: '#090a0f', overflow: 'hidden'}}>

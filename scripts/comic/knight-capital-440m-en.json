@@ -1,0 +1,458 @@
+{
+  "title": "How One Forgotten Server Erased $440M in 45 Minutes | Knight Capital",
+  "slug": "knight_capital_440m_en",
+  "brand": "AUDIT FILE",
+  "theme": "forensic",
+  "voice": "am_adam",
+  "bgm": "music/calm.mp3",
+  "description": "On August 1, 2012, Knight Capital Group—the largest retail market maker in U.S. stocks—lost $440 million in 45 minutes. Based on SEC Administrative Release No. 70694, this forensic audit traces how one skipped server deployment, a dormant 2003 test flag called Power Peg, and 97 ignored warning emails nearly destroyed a Wall Street giant before noon.",
+  "pinnedComment": "Which failure made this disaster inevitable: manually deploying code to 8 servers, leaving dead 2003 code in production, or having zero automated kill switch?",
+  "thumbnail": {
+    "brand": "AUDIT FILE",
+    "headline": "-$440 MILLION",
+    "subline": "45 MINUTES TO BANKRUPTCY",
+    "mascot": "shocked",
+    "tag": "CASE FILE #01",
+    "theme": "forensic"
+  },
+  "sources": [
+    "U.S. Securities and Exchange Commission (SEC) — Release No. 70694, In the Matter of Knight Capital Americas LLC (October 16, 2013)",
+    "Knight Capital Group, Inc. — Form 8-K Current Report (August 2, 2012, $440M Pre-Tax Trading Loss Disclosure)"
+  ],
+  "chapters": [
+    {
+      "title": "The 45-Minute Meltdown",
+      "scene": 0
+    },
+    {
+      "title": "The 2003 Time Bomb",
+      "scene": 4
+    },
+    {
+      "title": "9:30 AM: When the Ghost Code Woke Up",
+      "scene": 8
+    },
+    {
+      "title": "The Bailout & The Lesson",
+      "scene": 12
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "stock_cutaway",
+      "headline": "AUGUST 1, 2012",
+      "headlineCueWord": "August",
+      "subline": "$440 MILLION GONE IN 45 MINUTES",
+      "sublineCueWord": "forty million",
+      "mediaQuery": {
+        "query": "New York Stock Exchange exterior Wall Street"
+      },
+      "text": "Nine thirty a.m., August first, twenty twelve. Four hundred forty million dollars vanished in forty-five minutes.",
+      "textVi": "9 giờ 30 sáng ngày 1 tháng 8 năm 2012. 440 triệu đô la bốc hơi chỉ trong đúng 45 phút.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "forensic_paper",
+      "items": [
+        {
+          "icon": "building",
+          "label": "#1 US MARKET MAKER",
+          "sublabel": "Knight Capital Group",
+          "cueWord": "Knight Capital"
+        },
+        {
+          "icon": "chart",
+          "label": "17% OF NYSE",
+          "sublabel": "Everyday trades",
+          "arrowToNext": true,
+          "cueWord": "everyday"
+        },
+        {
+          "icon": "skull",
+          "label": "NEAR BANKRUPTCY",
+          "sublabel": "-$160,000 per second",
+          "highlight": true,
+          "cueWord": "hundred sixty"
+        }
+      ],
+      "text": "That was Knight Capital, the giant handling everyday stock trades across America. By ten fifteen, they were bleeding one hundred sixty thousand dollars per second.",
+      "textVi": "Đó là Knight Capital, gã khổng lồ xử lý giao dịch chứng khoán hằng ngày trên khắp nước Mỹ. Đến 10 giờ 15, họ chảy máu tới 160.000 đô la mỗi giây.",
+      "sfx": "alarm"
+    },
+    {
+      "kind": "mascot_commentary",
+      "backdrop": "forensic_paper",
+      "mascot": "skeptical",
+      "mascotCueWord": "forgotten",
+      "items": [
+        {
+          "icon": "laptop",
+          "label": "NOT A HACK",
+          "sublabel": "Zero outside breach",
+          "crossedOut": true,
+          "cueWord": "hacker"
+        },
+        {
+          "icon": "bug",
+          "label": "1 FORGOTTEN LINE",
+          "sublabel": "Dead 2003 code",
+          "cueWord": "forgotten"
+        },
+        {
+          "icon": "document",
+          "label": "FILE #01",
+          "sublabel": "Follow the deploy",
+          "cueWord": "File"
+        }
+      ],
+      "text": "No outside hacker broke in. No market crash triggered it. What if I told you a billion-dollar firm blew itself up because of one forgotten line of code? Open File One. Let's trace the paper trail.",
+      "textVi": "Không có hacker nào xâm nhập. Không có cú sập thị trường nào kích hoạt. Sẽ ra sao nếu một công ty tỷ đô tự nổ tung chỉ vì một dòng code bị bỏ quên? Mở Hồ sơ số 1 và lần theo dấu vết.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "concept_card",
+      "backdrop": "forensic_paper",
+      "headline": "SMARS ROUTER",
+      "headlineCueWord": "SMARS",
+      "subline": "AUTOMATED ORDER ROUTER RUNNING ON 8 PARALLEL SERVERS",
+      "items": [
+        {
+          "icon": "cash",
+          "label": "TINY SPREADS",
+          "cueWord": "pennies"
+        },
+        {
+          "icon": "laptop",
+          "label": "MILLIONS OF ORDERS",
+          "cueWord": "millions"
+        },
+        {
+          "icon": "building",
+          "label": "8 SERVERS",
+          "cueWord": "eight"
+        }
+      ],
+      "text": "Knight Capital ran an automated stock router called SMARS. It made fractions of pennies per trade, multiplied across millions of orders a day, running in parallel across eight identical trading servers.",
+      "textVi": "Knight Capital vận hành bộ định tuyến lệnh tự động tên SMARS. Nó kiếm vài phần xu mỗi lệnh nhưng nhân lên hàng triệu lệnh mỗi ngày, chạy song song trên 8 máy chủ giao dịch giống hệt nhau.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "office",
+      "interactionLabel": "MANUAL DEPLOY: 7 OF 8",
+      "interactionIcon": "warning",
+      "interactionColor": "red",
+      "interactionCueWord": "missed",
+      "actors": [
+        {
+          "role": "boss",
+          "mood": "smug",
+          "cueWord": "manager",
+          "speech": "New NYSE rule tomorrow. Push the update!",
+          "speechCueWord": "update"
+        },
+        {
+          "role": "engineer",
+          "mood": "panic",
+          "flipX": true,
+          "cueWord": "copy",
+          "speech": "Manual upload to 8 servers... got it!",
+          "speechCueWord": "server"
+        }
+      ],
+      "text": "In July twenty twelve, a manager rushed a software update onto those machines. An engineer had to copy the new code manually, one server at a time. Servers one through seven got updated. Server eight was missed completely. Nobody double-checked.",
+      "textVi": "Tháng 7 năm 2012, quản lý thúc đẩy cập nhật phần mềm gấp lên các máy đó. Một kỹ sư phải chép code mới thủ công sang từng máy một. Máy 1 đến máy 7 được cập nhật, còn máy chủ số 8 bị bỏ sót hoàn toàn mà không ai kiểm tra lại.",
+      "sfx": "whoosh"
+    },
+    {
+      "kind": "concept_card",
+      "backdrop": "forensic_paper",
+      "headline": "POWER PEG",
+      "headlineCueWord": "Power Peg",
+      "subline": "RETIRED 2003 TEST CODE STILL SITTING ON SERVER #8",
+      "items": [
+        {
+          "icon": "bug",
+          "label": "DEAD CODE (2003)",
+          "crossedOut": true,
+          "cueWord": "two thousand three"
+        },
+        {
+          "icon": "warning",
+          "label": "FLAG REUSED (2012)",
+          "cueWord": "reused"
+        },
+        {
+          "icon": "fire",
+          "label": "TIME BOMB ARMED",
+          "cueWord": "time bomb"
+        }
+      ],
+      "text": "Now here is the hidden time bomb. Back in two thousand three, Knight retired a dangerous test program called Power Peg, yet left its dead code sitting inside the system. Nine years later, the new update reused that exact same activation flag.",
+      "textVi": "Đây mới là quả bom nổ chậm. Từ năm 2003, Knight đã ngừng dùng công cụ thử nghiệm nguy hiểm tên Power Peg nhưng vẫn để code chết nằm nguyên trong hệ thống. Chín năm sau, bản cập nhật mới lại dùng trùng chính cờ kích hoạt đó.",
+      "sfx": "thud"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "living_room",
+      "interactionLabel": "SAME BUTTON, WRONG WIRE",
+      "interactionIcon": "fire",
+      "interactionColor": "red",
+      "interactionCueWord": "dynamite",
+      "actors": [
+        {
+          "role": "dad",
+          "mood": "happy",
+          "cueWord": "garage",
+          "speech": "Click! Open the garage door!",
+          "speechCueWord": "click"
+        },
+        {
+          "role": "victim",
+          "mood": "panic",
+          "flipX": true,
+          "cueWord": "boom",
+          "speech": "Wait—that's wired to dynamite!",
+          "speechCueWord": "boom"
+        }
+      ],
+      "text": "Think of it like this. Suppose you never removed old dynamite under your garage, and years later you wired a brand-new garage clicker to that exact radio frequency. The first time you press click to park your car, boom.",
+      "textVi": "Hãy hình dung thế này: bạn để quên thuốc nổ cũ dưới gara, rồi nhiều năm sau lại đấu chiếc điều khiển cửa cuốn mới vào đúng tần số đó. Lần đầu bấm nút mở cửa đỗ xe... bùm.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "mascot_commentary",
+      "backdrop": "forensic_paper",
+      "mascot": "pointing",
+      "mascotCueWord": "bell",
+      "items": [
+        {
+          "icon": "shield",
+          "label": "SERVERS 1–7",
+          "sublabel": "Running new logic",
+          "cueWord": "Seven"
+        },
+        {
+          "icon": "red_x",
+          "label": "SERVER #8",
+          "sublabel": "Woke up 2003 Power Peg",
+          "cueWord": "eight"
+        },
+        {
+          "icon": "fire",
+          "label": "09:30 AM BELL",
+          "sublabel": "Live market orders hit",
+          "cueWord": "bell"
+        }
+      ],
+      "text": "Seven servers knew the new flag meant normal routing. Server eight thought that flag meant wake up the two thousand three Power Peg monster. At nine thirty a.m., the opening bell rang.",
+      "textVi": "Bảy máy chủ biết cờ mới nghĩa là định tuyến bình thường. Riêng máy số 8 lại hiểu cờ đó là đánh thức con quái vật Power Peg năm 2003. Đúng 9 giờ 30 sáng, chuông mở phiên vang lên.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "forensic_paper",
+      "items": [
+        {
+          "icon": "document",
+          "label": "212 CLIENT ORDERS",
+          "sublabel": "Hit Server #8",
+          "arrowToNext": true,
+          "cueWord": "two hundred"
+        },
+        {
+          "icon": "bug",
+          "label": "NO STOP LIMIT",
+          "sublabel": "Safety guard missing",
+          "arrowToNext": true,
+          "cueWord": "missing"
+        },
+        {
+          "icon": "fire",
+          "label": "4 MILLION TRADES",
+          "sublabel": "$7B runaway volume",
+          "highlight": true,
+          "cueWord": "four million"
+        }
+      ],
+      "text": "Within seconds, two hundred twelve retail orders hit Server eight. Because the safety check was missing, Server eight jammed on the gas pedal, firing four million unintended orders across one hundred fifty-four stocks worth seven billion dollars.",
+      "textVi": "Chỉ trong vài giây, 212 lệnh khách hàng đổ vào máy số 8. Vì thiếu chốt chặn an toàn, máy này đạp ga hết cỡ, bắn ra 4 triệu lệnh ngoài ý muốn trên 154 mã cổ phiếu trị giá 7 tỷ đô la.",
+      "sfx": "glitch"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "bank_counter",
+      "interactionLabel": "BUY HIGH → SELL LOW",
+      "interactionIcon": "cash",
+      "interactionColor": "yellow",
+      "interactionCueWord": "losses",
+      "actors": [
+        {
+          "role": "trader",
+          "mood": "panic",
+          "cueWord": "buying",
+          "speech": "Buy high! Sell low! Repeat!",
+          "speechCueWord": "dumping"
+        },
+        {
+          "role": "investor",
+          "mood": "smug",
+          "flipX": true,
+          "cueWord": "sharks",
+          "speech": "Free money! Keep trading!",
+          "speechCueWord": "other side"
+        }
+      ],
+      "text": "Worse, Power Peg was built to test prices by buying stocks high and immediately dumping them low. Wall Street sharks instantly spotted the glitch and gladly took the other side of every trade, locking in instant losses for Knight Capital.",
+      "textVi": "Tệ hơn nữa, Power Peg vốn được viết để thử giá bằng cách mua đắt rồi xả rẻ ngay lập tức. Cá mập Phố Wall lập tức phát hiện lỗi và hân hoan khớp mọi lệnh đối ứng, khóa chặt khoản lỗ tức thì cho Knight Capital.",
+      "sfx": "cash"
+    },
+    {
+      "kind": "source_receipt",
+      "articleTitle": "SEC Administrative Proceeding — Release No. 70694",
+      "leadParagraph": "In the Matter of Knight Capital Americas LLC (October 16, 2013):",
+      "excerpt": "At 9:30 a.m., Server 8 began sending millions of child orders into the market. Technicians received 97 automated error emails before market open, yet no kill switch existed to halt the rogue algorithm.",
+      "highlight": "97 automated error emails before market open, yet no kill switch existed",
+      "cueWord": "ninety-seven",
+      "source": "U.S. SEC Order No. 70694 (Oct 2013)",
+      "mascot": "deadpan",
+      "mascotCueWord": "kill switch",
+      "text": "According to the official SEC investigation, Knight Capital actually received ninety-seven automated warning emails before the market even opened. Worse yet, engineers rolled back code on the wrong servers before pulling the plug, because no single kill switch existed.",
+      "textVi": "Theo hồ sơ điều tra chính thức của SEC, Knight Capital thực chất đã nhận được 97 email cảnh báo tự động trước khi thị trường mở cửa. Tệ hơn, các kỹ sư còn lỡ hoàn tác nhầm máy trước khi rút phích cắm vì hệ thống không có công tắc ngắt khẩn cấp.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "animated_chart",
+      "backdrop": "forensic_paper",
+      "eyebrow": "AUDIT TRACE · AUG 1, 2012",
+      "headline": "45 MINUTES TO RUIN",
+      "headlineCueWord": "forty-five",
+      "subline": "$10 MILLION LOST EVERY SINGLE MINUTE",
+      "sublineCueWord": "ten million",
+      "chartColor": "red",
+      "chartPrefix": "$",
+      "chartSuffix": "M",
+      "chartPoints": [
+        {
+          "label": "09:30",
+          "value": 0,
+          "display": "$0M"
+        },
+        {
+          "label": "09:40",
+          "value": -95,
+          "display": "-$95M",
+          "note": "Wrong rollback"
+        },
+        {
+          "label": "09:55",
+          "value": -240,
+          "display": "-$240M",
+          "note": "Sharks pile in"
+        },
+        {
+          "label": "10:15",
+          "value": -440,
+          "display": "-$440M",
+          "note": "45 min total",
+          "highlight": true
+        }
+      ],
+      "mascot": "shocked",
+      "mascotCueWord": "equity",
+      "text": "By ten fifteen a.m., engineers finally killed the router. Forty-five minutes of automated trading had blown a four hundred forty million dollar hole in the company—more than ten million dollars a minute, wiping out their entire equity base.",
+      "textVi": "Đến 10 giờ 15 sáng, các kỹ sư mới tắt được bộ định tuyến. 45 phút giao dịch tự động đã khoét một lỗ hổng 440 triệu đô la — hơn 10 triệu đô mỗi phút, thổi bay toàn bộ vốn chủ sở hữu của công ty.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "$400M EMERGENCY BAILOUT",
+      "headlineCueWord": "four hundred million",
+      "subline": "STOCK CRASHED 75% IN TWO DAYS",
+      "sublineCueWord": "seventy-five",
+      "mascot": "deadpan",
+      "mascotCueWord": "merged",
+      "mediaQuery": {
+        "query": "Wall Street sign New York"
+      },
+      "text": "Knight Capital stock plunged seventy-five percent in two days. To avoid collapsing before Monday, they raised four hundred million dollars in emergency rescue capital, wiping out existing shareholders, and were eventually sold and merged away.",
+      "textVi": "Cổ phiếu Knight Capital lao dốc 75% chỉ trong hai ngày. Để không sụp đổ trước thứ Hai, họ phải huy động khẩn cấp 400 triệu đô tiền giải cứu, quét sạch cổ đông cũ và cuối cùng bị bán sáp nhập.",
+      "sfx": "thud"
+    },
+    {
+      "kind": "bullet_breakdown",
+      "backdrop": "forensic_paper",
+      "mascot": "pointing",
+      "mascotCueWord": "audit",
+      "bullets": [
+        {
+          "text": "Manual deploy to 8 servers with zero checksum check",
+          "cueWord": "Manual"
+        },
+        {
+          "text": "Dead 2003 test code left inside production",
+          "cueWord": "Dead"
+        },
+        {
+          "text": "97 warning emails ignored with no kill switch",
+          "cueWord": "kill switch"
+        },
+        {
+          "text": "$12M SEC penalty for broken risk controls",
+          "cueWord": "twelve million"
+        }
+      ],
+      "text": "Looking back at the audit, four failures lined up perfectly. Manual deployments with no verification. Dead two thousand three code left in production. Ninety-seven ignored alerts with no kill switch. The SEC later fined the firm twelve million dollars.",
+      "textVi": "Nhìn lại biên bản kiểm toán, 4 lỗ hổng đã xếp thẳng hàng. Triển khai thủ công không kiểm chứng. Code chết từ năm 2003 để quên trong hệ thống thật. 97 cảnh báo bị bỏ qua và không có nút ngắt khẩn cấp. SEC sau đó phạt công ty 12 triệu đô la.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "recap_cards",
+      "backdrop": "forensic_paper",
+      "items": [
+        {
+          "icon": "shield",
+          "label": "AUTOMATE EVERY DEPLOY",
+          "cueWord": "Automate"
+        },
+        {
+          "icon": "red_x",
+          "label": "DELETE DEAD CODE",
+          "cueWord": "Delete"
+        },
+        {
+          "icon": "lock",
+          "label": "BUILD A KILL SWITCH",
+          "cueWord": "kill switch"
+        }
+      ],
+      "text": "The engineering lessons could not be clearer. Automate every server deploy so humans cannot skip step eight. Delete dead code before it wakes up. And never ship automated trading without a hard kill switch.",
+      "textVi": "Bài học kỹ thuật không thể rõ ràng hơn. Tự động hóa mọi khâu triển khai để con người không thể bỏ sót máy số 8. Xóa bỏ code chết trước khi nó thức giấc. Và đừng bao giờ chạy giao dịch tự động nếu thiếu công tắc ngắt cứng.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "mascot_commentary",
+      "backdrop": "forensic_paper",
+      "mascot": "explaining",
+      "mascotCueWord": "invisible",
+      "items": [
+        {
+          "icon": "warning",
+          "label": "1 MISSED SERVER",
+          "sublabel": "8th machine skipped",
+          "cueWord": "forgotten"
+        },
+        {
+          "icon": "cash",
+          "label": "-$440 MILLION",
+          "sublabel": "Gone in 45 minutes",
+          "cueWord": "forty-five"
+        }
+      ],
+      "text": "Because the most dangerous failures rarely look dramatic at the start. They sit quietly in a forgotten corner of a system you stopped checking—completely invisible, until the morning bell rings and forty-five minutes erases everything.",
+      "textVi": "Bởi vì những thảm họa nguy hiểm nhất hiếm khi ồn ào ngay từ đầu. Chúng nằm im lìm ở một góc bị lãng quên trong hệ thống bạn ngừng kiểm tra — hoàn toàn vô hình, cho tới khi chuông mở phiên vang lên và 45 phút xóa sạch tất cả.",
+      "sfx": "thud"
+    }
+  ]
+}

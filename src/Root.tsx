@@ -8,6 +8,7 @@ import {DocuThumbnail, DocuThumbnailProps} from './DocuThumbnail';
 import {ComicExplainer, ComicManifest} from './ComicExplainer';
 import {ComicThumbnail, ComicThumbnailProps} from './ComicThumbnail';
 import {ShortEpisode, ShortManifest} from './ShortEpisode';
+import {StylePreview1, StylePreview2, StylePreview3} from './StylePreviews';
 
 // Scenes and durations come from public/manifest.json, written by make_video.py.
 export const Root: React.FC = () => (
@@ -298,7 +299,7 @@ export const Root: React.FC = () => (
 							mediaSrc: th.mediaSrc,
 							heroPhotoSrc: th.heroPhotoSrc,
 							tag: th.tag,
-							theme: th.theme,
+							theme: th.theme || (manifest.theme === 'forensic' ? 'forensic' : undefined),
 							showChart: th.showChart,
 						} as ComicThumbnailProps,
 					};
@@ -338,6 +339,33 @@ export const Root: React.FC = () => (
 					return {props};
 				}
 			}}
+		/>
+
+		<Composition
+			id="StylePreview1"
+			component={StylePreview1}
+			width={1280}
+			height={720}
+			fps={30}
+			durationInFrames={360}
+		/>
+
+		<Composition
+			id="StylePreview2"
+			component={StylePreview2}
+			width={1280}
+			height={720}
+			fps={30}
+			durationInFrames={360}
+		/>
+
+		<Composition
+			id="StylePreview3"
+			component={StylePreview3}
+			width={1280}
+			height={720}
+			fps={30}
+			durationInFrames={360}
 		/>
 	</>
 );

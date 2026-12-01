@@ -21,6 +21,7 @@ import {
 	ComicIconName,
 	MascotHost,
 	MascotPose,
+	MascotThemeContext,
 	MouthLevelContext,
 	SpeechBubble,
 } from './comic/ComicAssets';
@@ -47,6 +48,14 @@ export type ComicActor = {
 
 export type ComicBullet = string | { text: string; cueFrame?: number };
 
+export type ComicChartPoint = {
+	label: string;
+	value: number;
+	display?: string;
+	note?: string;
+	highlight?: boolean;
+};
+
 export type ComicScene = {
 	kind:
 	| 'comic_skit'
@@ -56,7 +65,8 @@ export type ComicScene = {
 	| 'source_receipt'
 	| 'bullet_breakdown'
 	| 'recap_cards'
-	| 'mascot_commentary';
+	| 'mascot_commentary'
+	| 'animated_chart';
 	from: number;
 	duration: number;
 	backdrop?: BackdropKind;
@@ -91,11 +101,16 @@ export type ComicScene = {
 	sublineCueFrame?: number;
 	mascotCueFrame?: number;
 	beats?: number[];
+	chartPoints?: ComicChartPoint[];
+	chartPrefix?: string;
+	chartSuffix?: string;
+	chartColor?: 'red' | 'green' | 'yellow';
 };
 
 export type ComicManifest = {
 	title: string;
 	brand?: string;
+	theme?: 'default' | 'forensic';
 	fps: number;
 	durationInFrames: number;
 	audio: string;
@@ -108,6 +123,8 @@ export type ComicManifest = {
 		mascot?: MascotPose;
 		mediaSrc?: string;
 		heroPhotoSrc?: string;
+		tag?: string;
+		theme?: 'disaster' | 'gold' | 'forensic';
 	};
 	scenes: ComicScene[];
 };
@@ -142,6 +159,7 @@ const useSceneFade = (duration: number) => {
 const ComicSkitScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
 	const actors = scene.actors ?? [];
 	const focusBlur = scene.mascotFocus
 		? interpolate(frame, [Math.floor(scene.duration * 0.55), Math.floor(scene.duration * 0.55) + 14], [0, 9], {
@@ -155,7 +173,7 @@ const ComicSkitScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 
 	return (
 		<AbsoluteFill>
-			<ComicBackdrop kind={scene.backdrop ?? 'candlestick_chart'} customSrc={scene.backdropSrc} blur={focusBlur} />
+			<ComicBackdrop kind={scene.backdrop ?? (isForensic ? 'forensic_paper' : 'candlestick_chart')} customSrc={scene.backdropSrc} blur={focusBlur} />
 
 			<div
 				style={{
@@ -483,13 +501,14 @@ const StockCutawayScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 const GridExplainerScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
-	const isLight = scene.backdrop === 'light_paper';
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
+	const isLight = scene.backdrop === 'light_paper' || scene.backdrop === 'forensic_paper' || (isForensic && scene.backdrop !== 'dark_grid');
 	const items = scene.items ?? [];
 	const stepFrames = Math.max(18, Math.floor((scene.duration * 0.62) / Math.max(1, items.length)));
 
 	return (
 		<AbsoluteFill>
-			<ComicBackdrop kind={scene.backdrop ?? 'dark_grid'} />
+			<ComicBackdrop kind={scene.backdrop ?? (isForensic ? 'forensic_paper' : 'dark_grid')} />
 
 			<div
 				style={{
@@ -517,7 +536,7 @@ const GridExplainerScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 										fontFamily: SANS,
 										fontWeight: 900,
 										fontSize: 64,
-										color: '#ffe600',
+										color: isLight ? '#B91C1C' : '#ffe600',
 										opacity: pop,
 										transform: `scale(${pop})`,
 										marginRight: -16,
@@ -607,12 +626,13 @@ const GridExplainerScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 const ConceptCardScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
 	const headPop = spring({ frame: frame - (scene.headlineCueFrame ?? 4), fps, config: { damping: 14, stiffness: 155 } });
 	const items = scene.items ?? [];
 
 	return (
 		<AbsoluteFill>
-			<ComicBackdrop kind={scene.backdrop ?? 'light_paper'} />
+			<ComicBackdrop kind={scene.backdrop ?? (isForensic ? 'forensic_paper' : 'light_paper')} />
 			<AbsoluteFill
 				style={{
 					display: 'flex',
@@ -683,6 +703,7 @@ const ConceptCardScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 // 5. Source Receipt (Exact Lóng 06:52 & 10:10: FULL-SCREEN off-white editorial webpage + dense context paragraphs + yellow marker sweep + bottom-right SOURCE + Host foreground)
 const SourceReceiptScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
 	const hlStart = scene.cueFrame ?? 22;
 	const hlProgress = interpolate(frame, [hlStart, hlStart + 28], [0, 100], {
 		extrapolateLeft: 'clamp',
@@ -694,7 +715,7 @@ const SourceReceiptScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const idx = hl ? excerpt.toLowerCase().indexOf(hl.toLowerCase()) : -1;
 
 	return (
-		<AbsoluteFill style={{ backgroundColor: '#f7f7f5' }}>
+		<AbsoluteFill style={{ backgroundColor: isForensic ? '#F4EFE6' : '#f7f7f5' }}>
 			<div
 				style={{
 					position: 'absolute',
@@ -806,13 +827,14 @@ const SourceReceiptScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 const BulletBreakdownScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
 	const isLight = scene.backdrop !== 'dark_grid';
 	const bullets = scene.bullets ?? [];
 	const step = Math.max(16, Math.floor((scene.duration * 0.62) / Math.max(1, bullets.length)));
 
 	return (
 		<AbsoluteFill>
-			<ComicBackdrop kind={isLight ? 'light_paper' : 'dark_grid'} />
+			<ComicBackdrop kind={scene.backdrop ?? (isForensic ? 'forensic_paper' : isLight ? 'light_paper' : 'dark_grid')} />
 
 			<div
 				style={{
@@ -876,12 +898,13 @@ const BulletBreakdownScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 const RecapCardsScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
 	const items = scene.items ?? [];
 	const step = Math.max(22, Math.floor((scene.duration * 0.58) / Math.max(1, items.length)));
 
 	return (
 		<AbsoluteFill>
-			<ComicBackdrop kind="dark_grid" />
+			<ComicBackdrop kind={scene.backdrop ?? (isForensic ? 'forensic_paper' : 'dark_grid')} />
 			<div
 				style={{
 					position: 'absolute',
@@ -889,7 +912,7 @@ const RecapCardsScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 					display: 'flex',
 					alignItems: 'center',
 					justifyContent: 'center',
-					gap: 110,
+					gap: isForensic ? 56 : 110,
 					padding: '0 140px',
 				}}
 			>
@@ -903,8 +926,13 @@ const RecapCardsScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 								display: 'flex',
 								flexDirection: 'column',
 								alignItems: 'center',
-								gap: 28,
+								gap: 24,
 								width: 390,
+								padding: isForensic ? '32px 26px' : 0,
+								backgroundColor: isForensic ? '#FFFDF8' : 'transparent',
+								border: isForensic ? `4px solid ${INK}` : 'none',
+								borderRadius: isForensic ? 18 : 0,
+								boxShadow: isForensic ? '10px 10px 0 rgba(20,20,24,0.16)' : 'none',
 								transform: `scale(${pop})`,
 								opacity: pop,
 							}}
@@ -915,7 +943,7 @@ const RecapCardsScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 									fontFamily: SANS,
 									fontWeight: 800,
 									fontSize: 30,
-									color: '#f3f4f6',
+									color: isForensic ? INK : '#f3f4f6',
 									textAlign: 'center',
 									textTransform: 'uppercase',
 									lineHeight: 1.3,
@@ -935,6 +963,8 @@ const RecapCardsScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 const MascotCommentaryScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
+	const useLightCards = isForensic && !scene.media?.src && scene.backdrop !== 'dark_grid';
 	const items = scene.items ?? [];
 	const stepFrames = Math.max(18, Math.floor((scene.duration * 0.6) / Math.max(1, items.length)));
 
@@ -964,7 +994,7 @@ const MascotCommentaryScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 					}}
 				/>
 			) : (
-				<ComicBackdrop kind={scene.backdrop ?? 'hacker_room'} blur={8} />
+				<ComicBackdrop kind={scene.backdrop ?? (isForensic ? 'forensic_paper' : 'hacker_room')} blur={isForensic && !scene.backdrop ? 0 : 8} />
 			)}
 
 			{items.length > 0 && (
@@ -994,10 +1024,10 @@ const MascotCommentaryScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 									gap: 14,
 									width: 380,
 									padding: '22px 24px',
-									backgroundColor: 'rgba(15, 23, 42, 0.90)',
-									border: `5px solid ${INK}`,
-									borderRadius: 24,
-									boxShadow: '0 14px 32px rgba(0,0,0,0.52)',
+									backgroundColor: useLightCards ? '#FFFDF8' : 'rgba(15, 23, 42, 0.90)',
+									border: `${useLightCards ? 4 : 5}px solid ${INK}`,
+									borderRadius: useLightCards ? 16 : 24,
+									boxShadow: useLightCards ? '8px 8px 0 rgba(20,20,24,0.18)' : '0 14px 32px rgba(0,0,0,0.52)',
 									transform: `scale(${pop}) translateY(${interpolate(pop, [0, 1], [24, 0])}px)`,
 									opacity: pop,
 								}}
@@ -1008,7 +1038,7 @@ const MascotCommentaryScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 										fontFamily: SANS,
 										fontWeight: 900,
 										fontSize: 28,
-										color: '#ffe600',
+										color: useLightCards ? '#B91C1C' : '#ffe600',
 										textAlign: 'center',
 										textTransform: 'uppercase',
 										lineHeight: 1.2,
@@ -1023,7 +1053,7 @@ const MascotCommentaryScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 											fontFamily: SANS,
 											fontWeight: 600,
 											fontSize: 20,
-											color: '#e2e8f0',
+											color: useLightCards ? '#374151' : '#e2e8f0',
 											textAlign: 'center',
 											lineHeight: 1.25,
 										}}
@@ -1040,6 +1070,359 @@ const MascotCommentaryScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
 			<div style={{ position: 'absolute', bottom: -18, left: '50%', transform: 'translateX(-50%)', zIndex: 10 }}>
 				<MascotHost pose={scene.mascot ?? 'deadpan'} size={620} />
 			</div>
+		</AbsoluteFill>
+	);
+};
+
+// 9. Animated Chart (Vox / MagnatesMedia progressive line/area draw + live ticking numeric counter + milestone pins)
+const CHART_ACCENT = {
+	red: { line: '#ef4444', glow: 'rgba(239, 68, 68, 0.35)', fillTop: 'rgba(239, 68, 68, 0.36)' },
+	green: { line: '#22c55e', glow: 'rgba(34, 197, 94, 0.35)', fillTop: 'rgba(34, 197, 94, 0.34)' },
+	yellow: { line: '#facc15', glow: 'rgba(250, 204, 21, 0.35)', fillTop: 'rgba(250, 204, 21, 0.34)' },
+};
+
+const AnimatedChartScene: React.FC<{ scene: ComicScene }> = ({ scene }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const isForensic = React.useContext(MascotThemeContext) === 'forensic';
+	const pts = scene.chartPoints ?? [
+		{ label: '09:30', value: 0, display: '$0M' },
+		{ label: '10:15', value: -440, display: '-$440M', highlight: true },
+	];
+	const isLight = scene.backdrop === 'light_paper' || scene.backdrop === 'forensic_paper' || (isForensic && scene.backdrop !== 'dark_grid');
+	const accent = CHART_ACCENT[scene.chartColor ?? 'red'];
+	const prefix = scene.chartPrefix ?? '$';
+	const suffix = scene.chartSuffix ?? '';
+
+	const headPop = spring({ frame: frame - (scene.headlineCueFrame ?? 4), fps, config: { damping: 14, stiffness: 155 } });
+	const startF = 18;
+	const endF = Math.max(startF + 30, scene.duration - 50);
+	const progress = interpolate(frame, [startF, endF], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+	const vals = pts.map((p) => p.value);
+	const rawMin = Math.min(...vals);
+	const rawMax = Math.max(...vals);
+	const span = Math.max(1e-6, rawMax - rawMin);
+	const yMin = rawMin - span * 0.14;
+	const yMax = rawMax + span * 0.14;
+
+	const svgW = 1320;
+	const svgH = 600;
+	const padL = 115;
+	const padR = 115;
+	const padT = 95;
+	const padB = 85;
+	const plotW = svgW - padL - padR;
+	const plotH = svgH - padT - padB;
+
+	const toX = (i: number) => padL + (pts.length > 1 ? (i / (pts.length - 1)) * plotW : plotW / 2);
+	const toY = (v: number) => padT + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+
+	const coords = pts.map((p, i) => ({ ...p, x: toX(i), y: toY(p.value) }));
+	const exactIdx = progress * Math.max(0, coords.length - 1);
+	const lo = Math.min(Math.floor(exactIdx), coords.length - 1);
+	const hi = Math.min(lo + 1, coords.length - 1);
+	const frac = exactIdx - lo;
+
+	const tipX = coords[lo].x + (coords[hi].x - coords[lo].x) * frac;
+	const tipY = coords[lo].y + (coords[hi].y - coords[lo].y) * frac;
+	const liveVal = coords[lo].value + (coords[hi].value - coords[lo].value) * frac;
+
+	const formatVal = (v: number) => {
+		const sign = v < -0.5 ? '-' : '';
+		const absV = Math.abs(v);
+		const numStr = span < 20 ? absV.toFixed(1) : Math.round(absV).toLocaleString('en-US');
+		return `${sign}${prefix}${numStr}${suffix}`;
+	};
+
+	const drawnCoords = coords.slice(0, lo + 1);
+	if (frac > 0 || lo === coords.length - 1) {
+		drawnCoords.push({ ...coords[hi], x: tipX, y: tipY, value: liveVal });
+	}
+	const polyPoints = drawnCoords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+	const baseLineY = padT + plotH;
+	const areaPoints = drawnCoords.length
+		? `${polyPoints} ${tipX.toFixed(1)},${baseLineY} ${coords[0].x.toFixed(1)},${baseLineY}`
+		: '';
+
+	const pulse = 1 + 0.16 * Math.sin(frame * 0.28);
+
+	return (
+		<AbsoluteFill>
+			<ComicBackdrop kind={scene.backdrop ?? (isForensic ? 'forensic_paper' : 'dark_grid')} />
+
+			{/* Top Header + Live Ticking Counter */}
+			<div
+				style={{
+					position: 'absolute',
+					top: 46,
+					left: 84,
+					right: 84,
+					display: 'flex',
+					alignItems: 'flex-start',
+					justifyContent: 'space-between',
+					gap: 32,
+					opacity: headPop,
+					transform: `translateY(${interpolate(headPop, [0, 1], [-14, 0])}px)`,
+				}}
+			>
+				<div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+					{scene.eyebrow && (
+						<div
+							style={{
+								alignSelf: 'flex-start',
+								padding: '6px 16px',
+								backgroundColor: '#facc15',
+								border: `3.5px solid ${INK}`,
+								borderRadius: 10,
+								fontFamily: SANS,
+								fontWeight: 900,
+								fontSize: 18,
+								letterSpacing: 1.4,
+								color: INK,
+								textTransform: 'uppercase',
+							}}
+						>
+							{scene.eyebrow}
+						</div>
+					)}
+					{scene.headline && (
+						<div
+							style={{
+								fontFamily: SANS,
+								fontWeight: 900,
+								fontSize: 56,
+								color: isLight ? INK : '#ffffff',
+								letterSpacing: 0.8,
+								lineHeight: 1.05,
+								textTransform: 'uppercase',
+							}}
+						>
+							{scene.headline}
+						</div>
+					)}
+					{scene.subline && (
+						<div
+							style={{
+								fontFamily: SANS,
+								fontWeight: 800,
+								fontSize: 25,
+								color: isLight ? '#b91c1c' : '#fde047',
+								letterSpacing: 0.6,
+								textTransform: 'uppercase',
+							}}
+						>
+							{scene.subline}
+						</div>
+					)}
+				</div>
+
+				<div
+					style={{
+						minWidth: 310,
+						padding: '16px 32px',
+						backgroundColor: '#0f172a',
+						border: `5px solid ${INK}`,
+						borderRadius: 22,
+						boxShadow: `0 12px 28px ${accent.glow}`,
+						display: 'flex',
+						flexDirection: 'column',
+						alignItems: 'flex-end',
+					}}
+				>
+					<div
+						style={{
+							fontFamily: SANS,
+							fontWeight: 800,
+							fontSize: 16,
+							letterSpacing: 1.5,
+							color: '#94a3b8',
+							textTransform: 'uppercase',
+						}}
+					>
+						LIVE TRACKER
+					</div>
+					<div
+						style={{
+							fontFamily: SANS,
+							fontWeight: 900,
+							fontSize: 58,
+							lineHeight: 1.1,
+							color: accent.line,
+							fontVariantNumeric: 'tabular-nums',
+						}}
+					>
+						{formatVal(liveVal)}
+					</div>
+				</div>
+			</div>
+
+			{/* Main Animated Chart Card */}
+			<div
+				style={{
+					position: 'absolute',
+					top: 230,
+					bottom: 72,
+					left: 84,
+					right: scene.mascot ? 340 : 84,
+					backgroundColor: isLight ? '#fffdf8' : 'rgba(15, 23, 42, 0.90)',
+					border: `5px solid ${INK}`,
+					borderRadius: 28,
+					boxShadow: '0 22px 48px rgba(0,0,0,0.45)',
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					padding: '18px 24px',
+				}}
+			>
+				<svg viewBox={`0 0 ${svgW} ${svgH}`} style={{ width: '100%', height: '100%', overflow: 'visible' }}>
+					<defs>
+						<linearGradient id="comicChartArea" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0%" stopColor={accent.fillTop} />
+							<stop offset="100%" stopColor="rgba(15,23,42,0.0)" />
+						</linearGradient>
+					</defs>
+
+					{[0, 0.33, 0.66, 1].map((t, gi) => {
+						const gy = padT + t * plotH;
+						const gv = yMax - t * (yMax - yMin);
+						return (
+							<g key={gi}>
+								<line
+									x1={padL}
+									y1={gy}
+									x2={svgW - padR}
+									y2={gy}
+									stroke={isLight ? 'rgba(20,20,24,0.12)' : 'rgba(255,255,255,0.11)'}
+									strokeWidth="2"
+									strokeDasharray="8 8"
+								/>
+								<text
+									x={padL - 16}
+									y={gy + 6}
+									textAnchor="end"
+									fill={isLight ? '#4b5563' : '#94a3b8'}
+									fontFamily={SANS}
+									fontWeight="700"
+									fontSize="20"
+								>
+									{formatVal(gv)}
+								</text>
+							</g>
+						);
+					})}
+
+					{areaPoints && <polygon points={areaPoints} fill="url(#comicChartArea)" />}
+					{polyPoints && (
+						<>
+							<polyline
+								points={polyPoints}
+								fill="none"
+								stroke={accent.glow}
+								strokeWidth="16"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							/>
+							<polyline
+								points={polyPoints}
+								fill="none"
+								stroke={accent.line}
+								strokeWidth="7"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							/>
+						</>
+					)}
+
+					{/* Glowing Head Dot */}
+					<circle cx={tipX} cy={tipY} r={16 * pulse} fill={accent.glow} />
+					<circle cx={tipX} cy={tipY} r={9} fill="#ffffff" stroke={accent.line} strokeWidth="4.5" />
+
+					{/* X-axis Labels + Milestone Nodes & Callouts */}
+					{coords.map((pt, i) => {
+						const threshold = coords.length > 1 ? i / (coords.length - 1) : 0;
+						const reachedFrame = startF + threshold * (endF - startF);
+						const ptPop = spring({ frame: frame - reachedFrame, fps, config: { damping: 12, stiffness: 175 } });
+						const isLow = pt.y > padT + plotH * 0.52;
+						const boxY = isLow ? pt.y - 82 : pt.y + 22;
+						const showCallout = Boolean(pt.display || pt.note || pt.highlight);
+
+						return (
+							<g key={i}>
+								<text
+									x={pt.x}
+									y={baseLineY + 42}
+									textAnchor="middle"
+									fill={isLight ? '#374151' : '#cbd5e1'}
+									fontFamily={SANS}
+									fontWeight="800"
+									fontSize="22"
+									opacity={Math.max(0.35, ptPop)}
+								>
+									{pt.label}
+								</text>
+
+								{ptPop > 0.02 && (
+									<g opacity={ptPop}>
+										<circle
+											cx={pt.x}
+											cy={pt.y}
+											r={pt.highlight ? 13 * pulse : 9}
+											fill={pt.highlight ? '#ef4444' : '#ffffff'}
+											stroke={INK}
+											strokeWidth="4"
+										/>
+										{showCallout && (
+											<g transform={`translate(${pt.x}, ${boxY}) scale(${ptPop})`}>
+												<rect
+													x={-98}
+													y={0}
+													width={196}
+													height={pt.note ? 60 : 40}
+													rx={12}
+													fill={pt.highlight ? '#dc2626' : '#1e293b'}
+													stroke={INK}
+													strokeWidth="3.5"
+												/>
+												<text
+													x={0}
+													y={pt.note ? 26 : 27}
+													textAnchor="middle"
+													fill="#ffffff"
+													fontFamily={SANS}
+													fontWeight="900"
+													fontSize="21"
+												>
+													{pt.display ?? formatVal(pt.value)}
+												</text>
+												{pt.note && (
+													<text
+														x={0}
+														y={49}
+														textAnchor="middle"
+														fill="#fef08a"
+														fontFamily={SANS}
+														fontWeight="700"
+														fontSize="15"
+													>
+														{pt.note}
+													</text>
+												)}
+											</g>
+										)}
+									</g>
+								)}
+							</g>
+						);
+					})}
+				</svg>
+			</div>
+
+			{scene.mascot && (
+				<div style={{ position: 'absolute', bottom: -18, right: 14, zIndex: 12 }}>
+					<MascotHost pose={scene.mascot} size={390} />
+				</div>
+			)}
 		</AbsoluteFill>
 	);
 };
@@ -1085,6 +1468,8 @@ const SceneWrapper: React.FC<{ scene: ComicScene; mouth?: string }> = ({ scene, 
 				return <RecapCardsScene scene={scene} />;
 			case 'mascot_commentary':
 				return <MascotCommentaryScene scene={scene} />;
+			case 'animated_chart':
+				return <AnimatedChartScene scene={scene} />;
 		}
 	};
 
@@ -1109,17 +1494,19 @@ const SceneWrapper: React.FC<{ scene: ComicScene; mouth?: string }> = ({ scene, 
 	);
 };
 
-export const ComicExplainer: React.FC<ComicManifest> = ({ audio, mouth, bgm, scenes }) => {
+export const ComicExplainer: React.FC<ComicManifest> = ({ audio, mouth, bgm, scenes, theme = 'default' }) => {
 	return (
-		<AbsoluteFill style={{ backgroundColor: '#1d1f23' }}>
-			{scenes.map((scene, idx) => (
-				<Sequence key={idx} from={scene.from} durationInFrames={scene.duration}>
-					<SceneWrapper scene={scene} mouth={mouth} />
-				</Sequence>
-			))}
+		<MascotThemeContext.Provider value={theme}>
+			<AbsoluteFill style={{ backgroundColor: theme === 'forensic' ? '#F4EFE6' : '#1d1f23' }}>
+				{scenes.map((scene, idx) => (
+					<Sequence key={idx} from={scene.from} durationInFrames={scene.duration}>
+						<SceneWrapper scene={scene} mouth={mouth} />
+					</Sequence>
+				))}
 
-			{audio && <Audio src={staticFile(audio)} volume={1} />}
-			{bgm && <Audio src={staticFile(bgm)} volume={0.055} loop />}
-		</AbsoluteFill>
+				{audio && <Audio src={staticFile(audio)} volume={1} />}
+				{bgm && <Audio src={staticFile(bgm)} volume={0.055} loop />}
+			</AbsoluteFill>
+		</MascotThemeContext.Provider>
 	);
 };

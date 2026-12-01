@@ -494,6 +494,7 @@ def main():
     manifest = {
         "title": script["title"],
         "brand": brand,
+        "theme": script.get("theme", "default"),
         "fps": FPS,
         "durationInFrames": total_frames,
         "audio": f"comic/{wav_path.name}",
