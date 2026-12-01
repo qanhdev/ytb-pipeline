@@ -121,9 +121,7 @@
       "textVi": "Làm sao một nhà sáng lập 30 tuổi lại thuyết phục được hàng triệu nhà đầu tư rằng chỉ riêng mã code có thể trả lãi 20% và giữ tỷ giá 1 đô mà không cần tiền mặt thật? Làm thế nào một lỗ hổng toán học biến cú trượt giá nhỏ thành thảm họa bốc hơi 40 tỷ đô? Và vì sao cái kết lại là bản án 15 năm tù liên bang? Hãy cùng bóc tách toàn bộ câu chuyện bằng ngôn ngữ dễ hiểu nhất.",
       "sfx": "whoosh",
       "mediaQuery": {
-        "type": "video",
-        "query": "Wall Street stock exchange",
-        "fallbackQuery": "New York Stock Exchange trading floor"
+        "query": "Singapore financial district night"
       }
     },
     {
@@ -372,7 +370,7 @@
       "mascot": "shocked",
       "mascotCueWord": "savers",
       "mediaQuery": {
-        "query": "New York Stock Exchange trading floor"
+        "query": "US dollar bills stack"
       },
       "text": "Why did anyone want tens of billions of UST in the first place? Meet Anchor Protocol, Terra's flagship savings app. While ordinary American banks paid less than one percent interest, Anchor advertised a steady nineteen-point-five percent annual yield just for depositing UST—and savers rushed in.",
       "textVi": "Nhưng ngay từ đầu, tại sao lại có người cần hàng chục tỷ đô UST đến vậy? Xin giới thiệu Anchor Protocol, ứng dụng tiết kiệm chủ lực của Terra. Trong khi ngân hàng Mỹ thông thường trả lãi chưa tới 1%, Anchor quảng cáo mức lãi suất cố định 19,5% mỗi năm chỉ để gửi UST—và người gửi tiền ùn ùn kéo đến.",
@@ -496,9 +494,7 @@
       "textVi": "Rồi thứ Bảy ngày 7 tháng 5 năm 2022 ập đến. Terraform Labs âm thầm rút 150 triệu đô UST khỏi Curve—bể thanh khoản phi tập trung chính nơi các tay to đổi UST lấy coin neo đô la thật—để chuẩn bị chuyển sang bể mới. Trong một khoảng thời gian ngắn, cánh cửa thoát hiểm bỗng bị thu hẹp lại.",
       "sfx": "whoosh",
       "mediaQuery": {
-        "type": "video",
-        "query": "server room data center",
-        "fallbackQuery": "data center server racks"
+        "query": "supercomputer server racks"
       }
     },
     {
@@ -659,7 +655,7 @@
       "textVi": "Khi số lượng coin mới nhân lên nhanh hơn cả khả năng hiển thị số thập phân của các sàn giao dịch, các trình xác thực của Terra buộc phải rút phích cắm và cho dừng blockchain tới hai lần để ngăn kẻ xấu thâu tóm cả mạng lưới với giá vài xu. Chỉ trong 3 ngày, hơn 40 tỷ đô giá trị thị trường đã tan biến.",
       "sfx": "thud",
       "mediaQuery": {
-        "query": "Wall Street stock exchange"
+        "query": "Canary Wharf London night"
       }
     },
     {
