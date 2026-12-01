@@ -7,6 +7,8 @@ import math
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -53,6 +55,21 @@ def _is_commercial_safe_license(license_short: str) -> bool:
     )
 
 
+def _urlopen_retry(req: urllib.request.Request, timeout: int, retries: int = 3) -> bytes:
+    """Read URL bytes with exponential backoff on HTTP 429/5xx rate-limit responses."""
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 502, 503, 504) or attempt >= retries:
+                raise
+            retry_after = (e.headers or {}).get("Retry-After", "")
+            delay = int(retry_after) if retry_after.isdigit() else 3 * (2 ** attempt)
+            time.sleep(max(1, min(delay, 30)))
+    raise RuntimeError("unreachable")
+
+
 def fetch_wikimedia_image(query: str, dest: Path) -> dict | None:
     """Fetch a commercial-safe Wikimedia Commons image and persist license/attribution metadata."""
     meta_path = dest.with_suffix(".meta.json")
@@ -70,8 +87,9 @@ def fetch_wikimedia_image(query: str, dest: Path) -> dict | None:
         "&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1920&format=json"
     )
     try:
+        time.sleep(1.2)
         req = urllib.request.Request(api, headers=HEADERS)
-        data = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
+        data = json.loads(_urlopen_retry(req, timeout=15).decode("utf-8"))
         pages = sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
         for p in pages:
             info = (p.get("imageinfo") or [{}])[0]
@@ -84,7 +102,8 @@ def fetch_wikimedia_image(query: str, dest: Path) -> dict | None:
             artist = _strip_html((ext.get("Artist") or {}).get("value", "")) or "Wikimedia Commons contributor"
             desc_url = info.get("descriptionurl") or ""
             if img_url and mime in ("image/jpeg", "image/png"):
-                raw = urllib.request.urlopen(urllib.request.Request(img_url, headers=HEADERS), timeout=20).read()
+                time.sleep(0.5)
+                raw = _urlopen_retry(urllib.request.Request(img_url, headers=HEADERS), timeout=20)
                 if len(raw) > 15000:
                     dest.write_bytes(raw)
                     meta = {
