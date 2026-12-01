@@ -251,7 +251,7 @@
         {
           "icon": "chart",
           "label": "BACKED BY LUNA",
-          "cueWord": "Luna"
+          "cueWord": "software"
         }
       ],
       "text": "So what actually held UST at one dollar? Traditional stablecoins like USDC keep one real dollar in a bank or treasury bill for every digital coin issued. UST held zero dollars in a bank vault. Instead, Terra promised software alone could keep one UST worth one dollar using its sister coin, Luna.",
@@ -279,7 +279,7 @@
           "icon": "wallet",
           "label": "$1 OF LUNA",
           "sublabel": "Newly minted",
-          "cueWord": "profit"
+          "cueWord": "burned"
         }
       ],
       "text": "Here is how the magic seesaw worked. Terra's code let anyone swap one UST for one dollar's worth of brand-new Luna at any time, no matter the market price. If UST dipped to ninety-eight cents, traders bought cheap UST, burned it into a dollar of Luna, and pocketed a two-cent profit.",
@@ -332,7 +332,7 @@
         {
           "icon": "cash",
           "label": "PRICE SOARS",
-          "cueWord": "money printer"
+          "cueWord": "climbed"
         }
       ],
       "text": "That created an addictive bull-market flywheel. More people wanted UST, so more Luna got burned, so Luna climbed higher, which convinced even more investors that Terra was unstoppable. In a rising market, the machine looked like a genius money printer.",
@@ -369,7 +369,7 @@
       "subline": "19.5% FIXED CRYPTO SAVINGS YIELD",
       "sublineCueWord": "nineteen",
       "mascot": "shocked",
-      "mascotCueWord": "savers",
+      "mascotCueWord": "nineteen",
       "mediaQuery": {
         "query": "US dollar bills stack"
       },
@@ -421,7 +421,7 @@
           "mood": "smug",
           "flipX": true,
           "cueWord": "owner",
-          "speechCueWord": "exit",
+          "speechCueWord": "subsidize",
           "speech": "Wait until our reserve runs dry..."
         }
       ],
@@ -532,7 +532,7 @@
       "excerpt": "Nansen's wallet-level analysis found that seven large traders pulled liquidity early when Curve reserves thinned—and panic quickly spread as thousands of regular Anchor depositors rushed to withdraw at once.",
       "trailingParagraph": "Once trust in the one-dollar peg fractured, the rush for the exit overpowered every defense.",
       "highlight": "panic quickly spread as thousands of regular Anchor depositors rushed to withdraw at once",
-      "cueWord": "withdrew",
+      "cueWord": "dumped",
       "source": "NANSEN ON-CHAIN FORENSICS (MAY 2022)",
       "mascot": "shocked",
       "text": "On-chain forensics by Nansen later shattered the myth of one lone Wall Street mastermind. Instead, a handful of large traders spotted an obvious vulnerability, dumped early, and within hours thousands of everyday savers on Anchor saw the wobble and withdrew billions at the exact same moment.",
@@ -601,7 +601,7 @@
           "icon": "skull",
           "label": "$119 -> $0.0001",
           "sublabel": "-99.9999% wipeout",
-          "cueWord": "fraction"
+          "cueWord": "crushing"
         }
       ],
       "text": "Look at the sheer madness of those numbers. Before the run began, roughly three hundred forty-five million Luna tokens existed. In seventy-two hours, Terra's automated printer flooded the market to six-point-five trillion tokens—crushing Luna from one hundred nineteen dollars down to a fraction of a penny.",
@@ -745,7 +745,7 @@
           "mood": "neutral",
           "flipX": true,
           "cueWord": "gone",
-          "speechCueWord": "math",
+          "speechCueWord": "tuition",
           "speech": "Never trust hype over basic math."
         }
       ],
