@@ -1,0 +1,784 @@
+{
+  "title": "How Silicon Valley Bank Lost $42 Billion in 24 Hours",
+  "slug": "svb_42b_bank_run_en",
+  "brand": "BRIEFED",
+  "voice": "am_adam",
+  "bgm": "music/calm.mp3",
+  "description": "In early March 2023, Silicon Valley Bank held $209 billion in assets and banked nearly half of all U.S. venture-backed startups. Then, on Thursday, March 9, depositors pulled $42 billion in just 24 hours—roughly one million dollars every second—and regulators seized the bank the very next morning. Backed by the Federal Reserve's April 2023 supervision review, FDIC disclosures, and SVB's own filings, here is the plain-English breakdown of how a boring bond bet triggered the fastest bank run in modern history.",
+  "pinnedComment": "Who deserves the biggest share of the blame for Silicon Valley Bank's collapse—executives leaving the bank without a Chief Risk Officer for 8 months, VC group chats triggering a $42B run in one day, or Fed supervisors issuing 31 warnings without forcing a fix?",
+  "thumbnail": {
+    "brand": "BRIEFED",
+    "subline": "SVB BANK RUN",
+    "headline": "-$42 BILLION",
+    "mascot": "shocked"
+  },
+  "sources": [
+    "Board of Governors of the Federal Reserve System — Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank (April 28, 2023)",
+    "FDIC — Press Release PR-16-2023 (March 10, 2023) & Joint Treasury, Federal Reserve, and FDIC Statement (March 12, 2023)",
+    "SVB Financial Group — 2022 Form 10-K & Strategic Actions Form 8-K (March 8, 2023)",
+    "California Department of Financial Protection and Innovation (DFPI) — Order Taking Possession of Silicon Valley Bank (March 10, 2023)"
+  ],
+  "chapters": [
+    {
+      "title": "Friday Payroll Is Frozen",
+      "scene": 0
+    },
+    {
+      "title": "Half of Silicon Valley's Bank",
+      "scene": 3
+    },
+    {
+      "title": "The Hidden 10-Year Bond Trap",
+      "scene": 7
+    },
+    {
+      "title": "94% Uninsured & One March 8 Press Release",
+      "scene": 12
+    },
+    {
+      "title": "March 9: The First Smartphone Bank Run",
+      "scene": 17
+    },
+    {
+      "title": "Seizure, USDC De-Peg & The Sunday Rescue",
+      "scene": 22
+    },
+    {
+      "title": "31 Ignored Warnings & The Aftermath",
+      "scene": 28
+    },
+    {
+      "title": "3 Brutal Lessons & Outro",
+      "scene": 31
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "comic_skit",
+      "backdrop": "bank_counter",
+      "interactionCueWord": "payroll",
+      "actors": [
+        {
+          "role": "engineer",
+          "mood": "panic",
+          "speech": "I need to wire Friday payroll right now!",
+          "speechCueWord": "Friday"
+        },
+        {
+          "role": "trader",
+          "mood": "smug",
+          "flipX": true,
+          "cueWord": "clerk",
+          "speechCueWord": "bonds",
+          "speech": "Relax—we locked it in 10-year bonds!"
+        }
+      ],
+      "text": "Imagine walking into your business bank on Thursday afternoon to wire Friday payroll for your entire company. When you ask for your cash, the clerk smiles, points to a pile of locked ten-year government bonds, and says your money is perfectly safe—just not available today.",
+      "textVi": "Hãy tưởng tượng bạn bước vào ngân hàng doanh nghiệp vào chiều thứ Năm để chuyển tiền lương thứ Sáu cho toàn bộ công ty. Khi bạn hỏi rút tiền mặt, nhân viên quầy mỉm cười, chỉ vào chồng trái phiếu chính phủ kỳ hạn 10 năm đang bị khóa và bảo tiền của bạn hoàn toàn an toàn—chỉ là hôm nay chưa lấy ra được.",
+      "sfx": "pop",
+      "interactionLabel": "CASH LOCKED 10 YRS",
+      "interactionIcon": "lock",
+      "interactionColor": "yellow"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "MARCH 2023",
+      "subline": "$42 BILLION PULLED IN 24 HOURS",
+      "sublineCueWord": "forty-two billion",
+      "mascot": "shocked",
+      "mascotCueWord": "seize",
+      "mediaQuery": {
+        "query": "San Francisco Financial District skyline"
+      },
+      "text": "That exact nightmare hit Silicon Valley Bank in March twenty twenty-three. Over just twenty-four chaotic hours, nervous customers yanked forty-two billion dollars out of America's sixteenth-largest bank—triggering a full collapse and leaving federal regulators no choice but to seize the entire two-hundred-nine-billion-dollar institution within forty-eight hours.",
+      "textVi": "Cơn ác mộng đó đã giáng xuống Silicon Valley Bank vào tháng 3 năm 2023. Chỉ trong vỏn vẹn 24 giờ hỗn loạn, khách hàng hoảng loạn đã rút phăng 42 tỷ đô khỏi ngân hàng lớn thứ 16 nước Mỹ—châm ngòi cho cú sụp đổ hoàn toàn và buộc cơ quan quản lý liên bang phải tiếp quản toàn bộ định chế trị giá 209 tỷ đô này trong vòng 48 giờ.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "explaining",
+      "items": [
+        {
+          "icon": "document",
+          "label": "THE BOND TRAP",
+          "sublabel": "$15B hidden paper loss",
+          "cueWord": "boring"
+        },
+        {
+          "icon": "fire",
+          "label": "24-HOUR DIGITAL RUN",
+          "sublabel": "$1M drained per second",
+          "cueWord": "twenty-four"
+        },
+        {
+          "icon": "shield",
+          "label": "SUNDAY RESCUE",
+          "sublabel": "Every deposit saved",
+          "cueWord": "Sunday"
+        }
+      ],
+      "text": "How did a respected, heavily regulated American bank—not some shady crypto casino—implode over boring government bonds? How did modern group chats drain forty-two billion dollars in twenty-four hours? And why did Washington step in on Sunday night to guarantee every single dollar? Let's break down the facts simply, based on Federal Reserve and FDIC reports.",
+      "textVi": "Làm sao một ngân hàng Mỹ danh tiếng, được quản lý chặt chẽ—chứ chẳng phải sòng bạc crypto mờ ám nào—lại sụp đổ chỉ vì những tờ trái phiếu chính phủ nhàm chán? Làm thế nào các nhóm chat thời đại số rút cạn 42 tỷ đô trong 24 giờ? Và vì sao Washington phải can thiệp vào tối Chủ nhật để bảo lãnh từng đồng tiền gửi? Hãy cùng bóc tách sự thật một cách dễ hiểu dựa trên báo cáo của Cục Dự trữ Liên bang và FDIC.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "query": "Silicon Valley Santa Clara California aerial"
+      }
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "items": [
+        {
+          "icon": "building",
+          "label": "FOUNDED 1983",
+          "sublabel": "Santa Clara, California",
+          "arrowToNext": true
+        },
+        {
+          "icon": "globe",
+          "label": "~50% OF STARTUPS",
+          "sublabel": "VC-backed US tech",
+          "arrowToNext": true,
+          "cueWord": "half"
+        },
+        {
+          "icon": "bank",
+          "label": "$209B ASSETS",
+          "sublabel": "#16 US bank",
+          "cueWord": "two hundred nine"
+        }
+      ],
+      "text": "First, Silicon Valley Bank wasn't some tiny neighborhood credit union. Founded in nineteen eighty-three in Santa Clara, California, SVB grew into the financial backbone of American tech—banking roughly half of all venture-backed startups in the United States and climbing to two hundred nine billion dollars in assets as America's sixteenth-largest bank.",
+      "textVi": "Đầu tiên, Silicon Valley Bank không phải một hợp tác xã tín dụng nhỏ bé nào cả. Thành lập năm 1983 tại Santa Clara, California, SVB đã vươn lên thành xương sống tài chính của giới công nghệ Mỹ—phục vụ khoảng một nửa số startup được quỹ đầu tư mạo hiểm rót vốn tại Hoa Kỳ và đạt quy mô tài sản 209 tỷ đô, đứng thứ 16 toàn nước Mỹ.",
+      "sfx": "pop"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "TECH'S FAVORITE BANKER",
+      "subline": "ROKU • ROBLOX • ETSY • CIRCLE",
+      "sublineCueWord": "Roku",
+      "mascot": "explaining",
+      "mascotCueWord": "venture",
+      "mediaQuery": {
+        "query": "Stanford University Main Quad"
+      },
+      "text": "Traditional Wall Street banks hated lending to messy young startups with zero profits, so SVB filled the gap. It welcomed founders, funded venture capitalists, and quietly held cash for household names like Roku, Roblox, Etsy, and stablecoin issuer Circle—becoming the one bank almost every tech founder trusted.",
+      "textVi": "Các ngân hàng truyền thống ở Phố Wall vốn ngại cho các startup non trẻ chưa có lợi nhuận vay tiền, nên SVB đã lấp đầy khoảng trống đó. Họ chào đón giới sáng lập, cấp vốn cho các quỹ đầu tư mạo hiểm và giữ tiền cho những cái tên quen thuộc như Roku, Roblox, Etsy hay đơn vị phát hành stablecoin Circle—trở thành ngân hàng duy nhất mà hầu như mọi nhà sáng lập công nghệ đều tin cậy.",
+      "sfx": "cash"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "dark_grid",
+      "items": [
+        {
+          "icon": "cash",
+          "label": "$62B IN 2019",
+          "sublabel": "Pre-boom deposits",
+          "arrowToNext": true
+        },
+        {
+          "icon": "chart",
+          "label": "3X FLOOD",
+          "sublabel": "Zero-rate VC boom",
+          "arrowToNext": true,
+          "cueWord": "tripled"
+        },
+        {
+          "icon": "wallet",
+          "label": "$189B BY 2021",
+          "sublabel": "Too much cash fast",
+          "cueWord": "hundred eighty-nine"
+        }
+      ],
+      "text": "Then the twenty-twenty-one tech boom hit, and cash poured through the doors faster than SVB knew what to do with it. Because zero-percent interest rates fueled record venture funding, SVB's customer deposits tripled in just two years—surging from sixty-two billion dollars at the end of twenty nineteen to one hundred eighty-nine billion by twenty twenty-one.",
+      "textVi": "Rồi cơn sốt công nghệ năm 2021 ập đến, và tiền mặt đổ vào cửa nhanh đến mức SVB không kịp trở tay. Nhờ lãi suất 0% kích nổ làn sóng rót vốn kỷ lục, tiền gửi khách hàng tại SVB tăng gấp ba chỉ trong hai năm—vọt từ 62 tỷ đô cuối năm 2019 lên tới 189 tỷ đô vào năm 2021.",
+      "sfx": "coin"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "deadpan",
+      "items": [
+        {
+          "icon": "warning",
+          "label": "TOO FEW LOANS",
+          "sublabel": "Startups flushed with cash",
+          "cueWord": "borrow"
+        },
+        {
+          "icon": "document",
+          "label": "BUY LONG BONDS",
+          "sublabel": "Locked in ~1.6% yield",
+          "cueWord": "long-term"
+        }
+      ],
+      "text": "Here was SVB's dilemma: startups drowning in fresh venture cash didn't need to borrow money, yet SVB still had to earn a return on those massive deposits. So instead of keeping the money short-term and flexible, executives went shopping for long-term U.S. government and mortgage bonds paying roughly one-point-six percent.",
+      "textVi": "Đây là bài toán nan giải của SVB: các startup đang ngập trong tiền đầu tư mới chẳng cần vay mượn, nhưng SVB vẫn phải tìm cách sinh lời trên đống tiền gửi khổng lồ đó. Vì vậy, thay vì giữ tiền ở kỳ hạn ngắn và linh hoạt, ban lãnh đạo lại đi gom hàng loạt trái phiếu chính phủ Mỹ và chứng khoán đảm bảo bằng thế chấp kỳ hạn dài với mức lãi vỏn vẹn khoảng 1,6%.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "query": "United States Treasury Building Washington DC"
+      }
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "office",
+      "interactionCueWord": "locking",
+      "actors": [
+        {
+          "role": "victim",
+          "mood": "neutral",
+          "speech": "What if rent and rates double?",
+          "speechCueWord": "emergency"
+        },
+        {
+          "role": "trader",
+          "mood": "smug",
+          "flipX": true,
+          "cueWord": "ten-year",
+          "speechCueWord": "interest",
+          "speech": "1.6% locked for 10 years—smart!"
+        }
+      ],
+      "text": "Think of taking all your friends' emergency rent money and locking it into a ten-year certificate at a tiny fixed interest rate. If nobody asks for their money back and rates stay flat, you look clever. But if inflation spikes and everyone suddenly wants cash tomorrow, you are trapped.",
+      "textVi": "Hãy hình dung bạn cầm toàn bộ tiền thuê nhà khẩn cấp của bạn bè đem khóa chặt vào sổ tiết kiệm 10 năm với lãi suất cố định bé xíu. Nếu không ai đòi tiền và lãi suất đứng yên, bạn trông rất khôn ngoan. Nhưng nếu lạm phát vọt tăng và ngày mai mọi người đồng loạt đòi tiền mặt, bạn coi như sập bẫy.",
+      "sfx": "pop",
+      "interactionLabel": "LOCKED 1.6% YIELD",
+      "interactionIcon": "warning",
+      "interactionColor": "yellow"
+    },
+    {
+      "kind": "concept_card",
+      "backdrop": "light_paper",
+      "headline": "HELD TO MATURITY (HTM)",
+      "subline": "HOW ACCOUNTING HID THE PAIN",
+      "items": [
+        {
+          "icon": "bank",
+          "label": "$91B IN HTM BONDS",
+          "cueWord": "ninety-one"
+        },
+        {
+          "icon": "lock",
+          "label": "PAPER LOSSES HIDDEN",
+          "cueWord": "invisible"
+        },
+        {
+          "icon": "warning",
+          "label": "SELL ONE -> EXPOSE ALL",
+          "cueWord": "forced"
+        }
+      ],
+      "text": "And SVB went all in—stuffing ninety-one billion dollars into a special accounting bucket called Held-to-Maturity. Under banking rules, paper losses inside that bucket stay invisible on your main balance sheet as long as you never sell. Yet the moment you are forced to sell, every hidden loss snaps into daylight.",
+      "textVi": "Và SVB đã tất tay—nhồi tới 91 tỷ đô vào một rổ kế toán đặc biệt gọi là Giữ đến ngày đáo hạn. Theo quy tắc ngân hàng, các khoản lỗ trên giấy trong rổ này được giấu khỏi bảng cân đối chính miễn là bạn không bao giờ bán ra. Nhưng ngay khoảnh khắc bị buộc phải bán, toàn bộ khoản lỗ ẩn sẽ bị phơi bày ra ánh sáng.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "RATE HIKES HIT",
+      "subline": "0% -> 4.75% IN ONE YEAR",
+      "sublineCueWord": "four-point-seven-five",
+      "mascot": "shocked",
+      "mascotCueWord": "plunged",
+      "mediaQuery": {
+        "query": "Federal Reserve Bank of San Francisco"
+      },
+      "text": "Then in twenty twenty-two, inflation roared back and the Federal Reserve slammed the brakes—hiking interest rates from near zero to over four-point-seven-five percent in barely a year. As brand-new bonds suddenly paid four or five percent, SVB's older one-point-six-percent bonds plunged in market value overnight.",
+      "textVi": "Rồi năm 2022 ập tới, lạm phát bùng phát trở lại và Cục Dự trữ Liên bang đạp phanh gấp—nâng lãi suất từ gần 0% lên hơn 4,75% chỉ trong chưa đầy một năm. Khi các trái phiếu mới phát hành bỗng trả lãi 4 hay 5%, đống trái phiếu cũ lãi 1,6% của SVB lập tức lao dốc thảm hại về giá trị thị trường.",
+      "sfx": "alarm"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "dark_grid",
+      "rehook": true,
+      "items": [
+        {
+          "icon": "bug",
+          "label": "NO RISK CHIEF",
+          "sublabel": "Vacant for 8 months",
+          "arrowToNext": true,
+          "cueWord": "eight months"
+        },
+        {
+          "icon": "chart",
+          "label": "~$15B PAPER LOSS",
+          "sublabel": "Quietly piling up",
+          "arrowToNext": true,
+          "cueWord": "fifteen billion"
+        },
+        {
+          "icon": "skull",
+          "label": "$16B TOTAL EQUITY",
+          "sublabel": "Almost wiped out",
+          "cueWord": "sixteen billion"
+        }
+      ],
+      "text": "Worse still, SVB actually operated without a Chief Risk Officer for eight months in twenty twenty-two—even as unrealized losses on its Held-to-Maturity bonds swelled to roughly fifteen billion dollars. That single hidden hole was nearly as big as the bank's entire sixteen billion dollars in shareholder equity. So why didn't anyone notice before March?",
+      "textVi": "Tệ hơn nữa, SVB thực sự vận hành suốt 8 tháng trong năm 2022 mà không có Giám đốc Quản trị Rủi ro—ngay cả khi khoản lỗ chưa thực hiện trên rổ trái phiếu giữ đến đáo hạn phình lên khoảng 15 tỷ đô. Lỗ hổng ẩn giấu đó gần bằng toàn bộ 16 tỷ đô vốn chủ sở hữu của ngân hàng. Vậy tại sao không ai nhận ra trước tháng 3?",
+      "sfx": "thud"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "office",
+      "interactionCueWord": "hedges",
+      "actors": [
+        {
+          "role": "hacker",
+          "mood": "smug",
+          "speech": "Cut our hedges—lock in short-term profit!",
+          "speechCueWord": "hedges"
+        },
+        {
+          "role": "engineer",
+          "mood": "panic",
+          "flipX": true,
+          "cueWord": "exposed",
+          "speechCueWord": "rates",
+          "speech": "Wait—if rates keep rising we have zero shield!"
+        }
+      ],
+      "text": "Believe it or not, SVB had originally bought interest-rate hedges to protect those bonds—but executives sold off most of those hedges in twenty twenty-two to book short-term gains. That left the entire bond portfolio completely exposed right as interest rates kept climbing higher.",
+      "textVi": "Tin hay không thì tùy, ban đầu SVB từng mua các hợp đồng phòng ngừa rủi ro lãi suất để bảo vệ đống trái phiếu đó—nhưng ban lãnh đạo đã bán phần lớn lớp bảo hiểm này vào năm 2022 để ghi nhận lợi nhuận ngắn hạn. Hành động đó khiến toàn bộ danh mục trái phiếu phơi lưng trần ngay lúc lãi suất tiếp tục leo thang.",
+      "sfx": "glitch",
+      "interactionLabel": "HEDGES REMOVED",
+      "interactionIcon": "fire",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "bullet_breakdown",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "bullets": [
+        {
+          "text": "94% of domestic deposits exceeded $250K FDIC cap",
+          "cueWord": "ninety-four"
+        },
+        {
+          "text": "VC funding dried up, forcing withdrawals",
+          "cueWord": "funding"
+        },
+        {
+          "text": "Startups were burning cash in the 2022 slump",
+          "cueWord": "burning"
+        },
+        {
+          "text": "Customers shared the same Slack & WhatsApp chats",
+          "cueWord": "WhatsApp"
+        }
+      ],
+      "text": "Meanwhile, SVB had a second ticking time bomb on its customer side. Ninety-four percent of its domestic deposits sat above the two-hundred-fifty-thousand-dollar FDIC insurance limit. Worse, as startup funding froze in twenty twenty-two, founders started burning cash fast—and nearly all of them talked in the exact same WhatsApp and Slack groups.",
+      "textVi": "Trong khi đó, SVB còn ôm một quả bom nổ chậm thứ hai ở phía khách hàng. Có tới 94% tiền gửi nội địa của ngân hàng vượt quá hạn mức bảo hiểm 250.000 đô của FDIC. Tệ hơn, khi nguồn vốn đầu tư cạn kiệt vào năm 2022, các startup bắt đầu đốt tiền nhanh chóng—và gần như tất cả bọn họ đều trò chuyện chung trong những nhóm WhatsApp và Slack y hệt nhau.",
+      "sfx": "thud"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "MARCH 8, 2023",
+      "subline": "$1.8B BOND LOSS + $2.25B STOCK SALE",
+      "sublineCueWord": "one-point-eight",
+      "mascot": "skeptical",
+      "mascotCueWord": "Silvergate",
+      "mediaQuery": {
+        "query": "Silicon Valley office park campus"
+      },
+      "text": "By March eighth, twenty twenty-three, withdrawals had drained SVB's spare cash. So management dumped twenty-one billion dollars of bonds at a brutal one-point-eight-billion-dollar loss and announced an emergency stock sale to plug the hole—on the exact same afternoon crypto-friendly Silvergate Bank announced it was shutting down.",
+      "textVi": "Đến ngày 8 tháng 3 năm 2023, làn sóng rút tiền đã vét cạn lượng tiền mặt dự phòng của SVB. Vì vậy ban điều hành bán tháo 21 tỷ đô trái phiếu, chấp nhận lỗ nặng 1,8 tỷ đô và công bố chào bán cổ phiếu khẩn cấp để vá lỗ hổng—vào đúng buổi chiều ngân hàng thân crypto Silvergate tuyên bố đóng cửa thanh lý.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "source_receipt",
+      "articleTitle": "SVB Strategic Actions Announcement (Form 8-K)",
+      "leadParagraph": "After markets closed on March 8, 2023, SVB Financial Group stunned Wall Street by disclosing it had liquidated $21 billion in available-for-sale securities to reposition its balance sheet.",
+      "excerpt": "The sale resulted in an after-tax realized loss of approximately $1.8 billion, prompting SVB to launch a $2.25 billion emergency capital raise as client cash burn accelerated.",
+      "trailingParagraph": "Instead of reassuring depositors, the unexpected Wednesday evening announcement triggered immediate alarm across venture capital networks.",
+      "highlight": "realized loss of approximately $1.8 billion, prompting SVB to launch a $2.25 billion emergency capital raise",
+      "cueWord": "Wednesday",
+      "source": "SVB FINANCIAL GROUP FORM 8-K (MARCH 8, 2023)",
+      "mascot": "deadpan",
+      "text": "Management thought that Wednesday press release showed strength. Instead, it accidentally fired a flare gun into a dry forest. Investors saw the giant loss, noticed the stock raise wasn't even locked down yet, and realized SVB's remaining bonds held billions more in hidden losses.",
+      "textVi": "Ban lãnh đạo tưởng rằng thông cáo báo chí tối thứ Tư đó thể hiện sức mạnh. Thay vào đó, họ vô tình bắn một phát pháo sáng vào khu rừng khô nỏ. Giới đầu tư nhìn thấy khoản lỗ khổng lồ, nhận ra đợt phát hành cổ phiếu thậm chí chưa chốt xong người mua, và hiểu rằng đống trái phiếu còn lại của SVB đang gánh thêm hàng tỷ đô lỗ ẩn.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "shocked",
+      "items": [
+        {
+          "icon": "chart",
+          "label": "STOCK CRASHES 60%",
+          "sublabel": "Thursday morning panic",
+          "cueWord": "sixty percent"
+        },
+        {
+          "icon": "warning",
+          "label": "CAPITAL DEAL DIES",
+          "sublabel": "Investors back away",
+          "cueWord": "abandoned"
+        }
+      ],
+      "text": "When markets opened Thursday morning, March ninth, SVB's stock cratered sixty percent and kept sliding. Institutional buyers abandoned the emergency stock deal—and inside Silicon Valley's private Slack channels, venture capitalists asked a terrifying question: should we tell our startups to pull every dollar out right now?",
+      "textVi": "Khi thị trường mở cửa sáng thứ Năm ngày 9 tháng 3, cổ phiếu SVB lao dốc 60% và tiếp tục trượt sâu. Các nhà đầu tư tổ chức rút lui khỏi thương vụ mua cổ phiếu giải cứu—và bên trong các kênh Slack kín của Thung lũng Silicon, các quỹ đầu tư mạo hiểm đặt ra câu hỏi rùng mình: có nên bảo các startup rút sạch tiền ra ngay lập tức không?",
+      "sfx": "alarm",
+      "mediaQuery": {
+        "query": "San Francisco Bay Area skyline dusk"
+      }
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "WAIT A SECOND...",
+      "subline": "HOW DID A REAL BANK LOSE $42B IN ONE DAY?",
+      "sublineCueWord": "forty-two billion",
+      "mascot": "skeptical",
+      "mascotCueWord": "scam",
+      "rehook": true,
+      "mediaQuery": {
+        "query": "California State Capitol Sacramento"
+      },
+      "text": "Wait a second—SVB wasn't stealing customer funds or running a fake-token scam like FTX or Terra. It was a real, licensed American bank holding U.S. government bonds. So how on earth did forty-two billion dollars vanish out the door before dinner on a single Thursday?",
+      "textVi": "Khoan đã—SVB đâu có ăn cắp tiền khách hàng hay bày trò token giả như FTX hay Terra. Đây là một ngân hàng Mỹ có giấy phép hẳn hoi và nắm giữ trái phiếu chính phủ Mỹ. Vậy làm quái nào mà 42 tỷ đô lại bốc hơi qua cửa chỉ trước bữa tối của một ngày thứ Năm duy nhất?",
+      "sfx": "whoosh"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "bank_counter",
+      "interactionCueWord": "text",
+      "actors": [
+        {
+          "role": "trader",
+          "mood": "panic",
+          "speech": "Wire everything out—check your group chat!",
+          "speechCueWord": "theater"
+        },
+        {
+          "role": "victim",
+          "mood": "panic",
+          "flipX": true,
+          "cueWord": "exit",
+          "speechCueWord": "taps",
+          "speech": "Everyone is pulling funds on their phones!"
+        }
+      ],
+      "text": "Picture a packed movie theater where nobody smells smoke—until five hundred people receive the exact same urgent text message telling them to sprint for one exit door. In nineteen thirty-three, a bank run meant standing in line on a rainy sidewalk. In twenty twenty-three, it took three taps on a smartphone.",
+      "textVi": "Hãy hình dung một rạp chiếu phim chật kín nơi chưa ai ngửi thấy mùi khói—cho tới khi năm trăm người cùng lúc nhận được tin nhắn khẩn bảo hãy chạy thục mạng ra một cánh cửa thoát hiểm duy nhất. Năm 1933, rút tiền hàng loạt nghĩa là đứng xếp hàng dưới mưa trên vỉa hè. Năm 2023, chuyện đó chỉ mất ba cú chạm trên điện thoại.",
+      "sfx": "alarm",
+      "interactionLabel": "3-TAP BANK RUN",
+      "interactionIcon": "fire",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "dark_grid",
+      "items": [
+        {
+          "icon": "warning",
+          "label": "VC GROUP ALERTS",
+          "sublabel": "Founders Fund & peers",
+          "arrowToNext": true
+        },
+        {
+          "icon": "cash",
+          "label": "$42B OUT IN 1 DAY",
+          "sublabel": "~$1 million / second",
+          "arrowToNext": true,
+          "cueWord": "million"
+        },
+        {
+          "icon": "skull",
+          "label": "-$958M CASH",
+          "sublabel": "Vault ran negative",
+          "cueWord": "negative"
+        }
+      ],
+      "text": "On Thursday, March ninth, prominent venture firms including Peter Thiel's Founders Fund quietly advised portfolio companies to move cash out of SVB. Panic went viral in minutes. Customers wired out forty-two billion dollars in one business day—roughly one million dollars every second—leaving SVB with negative nine hundred fifty-eight million dollars in cash.",
+      "textVi": "Vào thứ Năm ngày 9 tháng 3, nhiều quỹ đầu tư mạo hiểm tên tuổi bao gồm Founders Fund của Peter Thiel âm thầm khuyên các công ty con rút tiền khỏi SVB. Cơn hoảng loạn lan truyền chóng mặt trong vài phút. Khách hàng chuyển đi 42 tỷ đô chỉ trong một ngày làm việc—tương đương khoảng 1 triệu đô mỗi giây—khiến lượng tiền mặt của SVB âm tới 958 triệu đô.",
+      "sfx": "buzzer"
+    },
+    {
+      "kind": "source_receipt",
+      "articleTitle": "Federal Reserve Supervision Review: The Speed of the Run",
+      "leadParagraph": "In April 2023, the Federal Reserve published an unprecedented internal postmortem detailing how social media and mobile banking turned a balance-sheet squeeze into an instant collapse.",
+      "excerpt": "Depositors withdrew approximately $42 billion on March 9—about a quarter of total deposits—and SVB management told regulators another $100 billion in withdrawal requests was queued for Friday morning.",
+      "trailingParagraph": "At its peak, wire requests overwhelmed SVB's internal systems and drained available collateral faster than emergency Fed loans could be pledged.",
+      "highlight": "withdrew approximately $42 billion on March 9—and another $100 billion was queued for Friday morning",
+      "cueWord": "hundred billion",
+      "source": "FEDERAL RESERVE REVIEW OF SVB (APRIL 28, 2023)",
+      "mascot": "shocked",
+      "text": "According to the Federal Reserve's official investigation, Thursday's forty-two-billion-dollar stampede wasn't even the end. By Thursday night, SVB executives warned regulators that another one hundred billion dollars in withdrawal requests was already queued up for Friday morning—nearly every dollar left inside the bank.",
+      "textVi": "Theo cuộc điều tra chính thức của Cục Dự trữ Liên bang, cuộc tháo chạy 42 tỷ đô ngày thứ Năm thậm chí chưa phải hồi kết. Đến tối thứ Năm, ban lãnh đạo SVB cảnh báo cơ quan quản lý rằng có thêm 100 tỷ đô lệnh rút tiền đã xếp hàng chờ sẵn cho sáng thứ Sáu—gần như toàn bộ số tiền còn lại trong ngân hàng.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "hacker_room",
+      "interactionCueWord": "wire",
+      "actors": [
+        {
+          "role": "engineer",
+          "mood": "panic",
+          "speech": "The portal froze! My wire stalled!",
+          "speechCueWord": "pledge"
+        },
+        {
+          "role": "hacker",
+          "mood": "sad",
+          "flipX": true,
+          "cueWord": "portals",
+          "speechCueWord": "stalled",
+          "speech": "Emergency Fed cash is stuck too!"
+        }
+      ],
+      "text": "Inside SVB's offices that night, staff frantically tried to pledge bonds at the Federal Reserve's emergency lending window to survive Friday. Meanwhile, startup founders stared at frozen banking portals as their wire transfers stalled—realizing payroll, rent, and years of runway might be locked behind closed doors.",
+      "textVi": "Bên trong văn phòng SVB đêm đó, nhân viên cuống cuồng tìm cách thế chấp trái phiếu tại cửa sổ cho vay khẩn cấp của Fed để trụ qua ngày thứ Sáu. Trong khi đó, giới sáng lập startup nhìn trân trân vào cổng ngân hàng bị treo khi lệnh chuyển tiền kẹt cứng—nhận ra tiền lương, tiền thuê văn phòng và công sức nhiều năm có nguy cơ bị khóa sau cánh cửa đóng kín.",
+      "sfx": "glitch",
+      "interactionLabel": "PORTALS FROZEN",
+      "interactionIcon": "lock",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "FRIDAY MARCH 10",
+      "subline": "CALIFORNIA & FDIC SEIZE SVB",
+      "sublineCueWord": "FDIC",
+      "mascot": "deadpan",
+      "mascotCueWord": "largest",
+      "mediaQuery": {
+        "query": "Bank vault door steel"
+      },
+      "text": "At eight-thirty in the morning on Friday, March tenth—before Silicon Valley even finished its morning coffee—California banking regulators shut Silicon Valley Bank down and handed the keys to the FDIC. In forty-eight hours, it became the second-largest bank failure in U.S. history up to that moment.",
+      "textVi": "Vào 8 giờ 30 sáng thứ Sáu ngày 10 tháng 3—khi Thung lũng Silicon thậm chí chưa uống xong ly cà phê sáng—cơ quan quản lý ngân hàng bang California tuyên bố đóng cửa Silicon Valley Bank và trao quyền tiếp quản cho FDIC. Chỉ trong 48 giờ, nó trở thành vụ sụp đổ ngân hàng lớn thứ hai lịch sử nước Mỹ tính tới thời điểm đó.",
+      "sfx": "boom"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "shocked",
+      "items": [
+        {
+          "icon": "cash",
+          "label": "$3.3B TRAPPED",
+          "sublabel": "Circle USDC reserves",
+          "cueWord": "Circle"
+        },
+        {
+          "icon": "chart",
+          "label": "USDC -> $0.87",
+          "sublabel": "Stablecoin de-pegged",
+          "cueWord": "broke"
+        }
+      ],
+      "text": "Shockwaves hit both Main Street and crypto instantly. Thousands of small businesses couldn't pay Friday workers. And because crypto firm Circle disclosed three-point-three billion dollars in reserves stuck inside SVB, its supposedly rock-solid dollar coin USDC briefly broke its peg and tumbled to eighty-seven cents.",
+      "textVi": "Cú sốc lập tức giáng xuống cả nền kinh tế thực lẫn thị trường crypto. Hàng nghìn doanh nghiệp nhỏ không thể trả lương ngày thứ Sáu. Và vì công ty crypto Circle công bố có 3,3 tỷ đô dự trữ bị kẹt trong SVB, đồng đô la số vốn được coi là an toàn tuyệt đối USDC thoáng chốc gãy mốc neo và rơi xuống 87 xu.",
+      "sfx": "glitch",
+      "mediaQuery": {
+        "query": "Golden Gate Bridge San Francisco fog"
+      }
+    },
+    {
+      "kind": "concept_card",
+      "backdrop": "light_paper",
+      "headline": "CONTAGION RISK",
+      "subline": "WHY SMALL BANK PANICS SPREAD FAST",
+      "items": [
+        {
+          "icon": "warning",
+          "label": "UNINSURED DEPOSITS",
+          "cueWord": "uninsured"
+        },
+        {
+          "icon": "bank",
+          "label": "SIMILAR BOND LOSSES",
+          "cueWord": "similar"
+        },
+        {
+          "icon": "fire",
+          "label": "STOCKS PLUNGE 60%",
+          "cueWord": "regional"
+        }
+      ],
+      "text": "Suddenly, investors realized SVB wasn't the only bank sitting on huge uninsured deposits and similar long-term bond losses. Within hours, shares of several regional banks dropped sharply as CFOs across America scrambled to move company cash into giant Wall Street banks too big to fail.",
+      "textVi": "Đột nhiên, giới đầu tư nhận ra SVB không phải ngân hàng duy nhất ôm lượng tiền gửi không bảo hiểm khổng lồ và khoản lỗ trái phiếu dài hạn tương tự. Chỉ trong vài giờ, cổ phiếu nhiều ngân hàng khu vực lao dốc mạnh khi các giám đốc tài chính khắp nước Mỹ vội vã chuyển tiền doanh nghiệp sang những đại ngân hàng Phố Wall quá lớn để sụp đổ.",
+      "sfx": "alarm"
+    },
+    {
+      "kind": "grid_explainer",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "items": [
+        {
+          "icon": "warning",
+          "label": "REGIONAL PANIC",
+          "sublabel": "Bank stocks plunged",
+          "arrowToNext": true
+        },
+        {
+          "icon": "building",
+          "label": "SIGNATURE BANK",
+          "sublabel": "Seized Sunday Mar 12",
+          "arrowToNext": true,
+          "cueWord": "Signature"
+        },
+        {
+          "icon": "fire",
+          "label": "MONDAY CONTAGION",
+          "sublabel": "Systemic threat",
+          "cueWord": "Asian"
+        }
+      ],
+      "text": "Suddenly, it wasn't just a tech problem anymore. Depositors at other regional banks started yanking money out in fear they would be next. By Sunday, March twelfth, New York's Signature Bank had also collapsed—forcing Washington to stop a nationwide bank panic before Asian and American markets opened Monday.",
+      "textVi": "Đột nhiên, đây không còn là chuyện riêng của giới công nghệ nữa. Người gửi tiền tại nhiều ngân hàng khu vực khác bắt đầu rút tiền ồ ạt vì sợ mình là nạn nhân kế tiếp. Đến Chủ nhật ngày 12 tháng 3, ngân hàng Signature Bank ở New York cũng sụp đổ—buộc Washington phải chặn đứng cơn hoảng loạn dây chuyền trước giờ thị trường mở cửa sáng thứ Hai.",
+      "sfx": "alarm"
+    },
+    {
+      "kind": "stock_cutaway",
+      "headline": "SUNDAY RESCUE",
+      "subline": "100% OF DEPOSITS GUARANTEED",
+      "sublineCueWord": "one hundred percent",
+      "mascot": "explaining",
+      "mascotCueWord": "exception",
+      "mediaQuery": {
+        "query": "United States Capitol Washington DC"
+      },
+      "text": "Late Sunday evening, March twelfth, the Treasury, Federal Reserve, and FDIC invoked an emergency Systemic Risk Exception—guaranteeing one hundred percent of all SVB and Signature Bank deposits, even uninsured millions. The Fed also opened an emergency lending program letting banks borrow cash against bonds at full face value.",
+      "textVi": "Tối muộn Chủ nhật ngày 12 tháng 3, Bộ Tài chính, Cục Dự trữ Liên bang và FDIC kích hoạt Điều khoản Ngoại lệ Rủi ro Hệ thống khẩn cấp—bảo lãnh 100% toàn bộ tiền gửi tại SVB và Signature Bank, kể cả những khoản hàng triệu đô không có bảo hiểm. Fed cũng mở gói cho vay khẩn cấp cho phép các ngân hàng thế chấp trái phiếu lấy tiền mặt theo đúng mệnh giá gốc.",
+      "sfx": "whoosh"
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "candlestick_chart",
+      "interactionCueWord": "shareholders",
+      "actors": [
+        {
+          "role": "victim",
+          "mood": "happy",
+          "speech": "Payroll cleared! Our deposits are safe!",
+          "speechCueWord": "Monday"
+        },
+        {
+          "role": "engineer",
+          "mood": "sad",
+          "flipX": true,
+          "cueWord": "shareholders",
+          "speechCueWord": "zero",
+          "speech": "Wait—shareholders got wiped to zero!"
+        }
+      ],
+      "text": "When banks reopened Monday morning, startups made payroll and depositors got every dime back. But don't mistake that for a clean happy ending: SVB's shareholders and bondholders were wiped out to zero, top executives were removed, and the rescue bill fell straight onto the banking industry's insurance fund.",
+      "textVi": "Khi ngân hàng mở cửa sáng thứ Hai, các startup trả được lương và người gửi tiền lấy lại đủ từng xu. Nhưng đừng nhầm tưởng đó là cái kết êm đẹp: cổ đông và trái chủ của SVB mất trắng về 0, dàn lãnh đạo cấp cao bị phế truất, và hóa đơn giải cứu đổ thẳng lên quỹ bảo hiểm của toàn ngành ngân hàng.",
+      "sfx": "cash",
+      "interactionLabel": "DEPOSITS 100% SAVED",
+      "interactionIcon": "shield",
+      "interactionColor": "green"
+    },
+    {
+      "kind": "source_receipt",
+      "articleTitle": "Fed Postmortem: 31 Unresolved Warnings Ignored",
+      "leadParagraph": "After the dust settled, the Federal Reserve's Vice Chair for Supervision released a blunt internal review admitting failures inside both SVB's boardroom and the Fed's own oversight team.",
+      "excerpt": "SVB had 31 unaddressed supervisory warnings—three times the average of peer banks—yet management failed to fix basic liquidity risks while regulators waited too long to force action.",
+      "trailingParagraph": "The report also noted that 2018 regulatory rollbacks had relaxed strict stress testing on banks SVB's size.",
+      "highlight": "31 unaddressed supervisory warnings—three times the average of peer banks",
+      "cueWord": "thirty-one",
+      "source": "FEDERAL RESERVE SUPERVISION REPORT (APR 2023)",
+      "mascot": "skeptical",
+      "text": "And here is the wildest revelation from the Fed's own postmortem: SVB had racked up thirty-one unresolved supervisory warnings—triple the average of peer banks—yet management dragged its feet while regulators were too slow to force a fix. Everyone saw the smoke alarms blinking, and nobody hit the extinguisher.",
+      "textVi": "Và đây là tiết lộ gây sốc nhất từ chính báo cáo hậu kiểm của Fed: SVB đã tích tụ tới 31 cảnh báo giám sát chưa được xử lý—gấp ba lần mức trung bình của các ngân hàng cùng cỡ—nhưng ban lãnh đạo chần chừ trong khi cơ quan quản lý ra tay quá chậm. Ai cũng thấy chuông báo khói nhấp nháy, nhưng chẳng ai chịu bấm bình chữa cháy.",
+      "sfx": "paper"
+    },
+    {
+      "kind": "mascot_commentary",
+      "mascot": "deadpan",
+      "items": [
+        {
+          "icon": "bank",
+          "label": "FIRST CITIZENS DEAL",
+          "sublabel": "Bought SVB March 27",
+          "cueWord": "First Citizens"
+        },
+        {
+          "icon": "cash",
+          "label": "~$20B FDIC HIT",
+          "sublabel": "First Republic fell next",
+          "cueWord": "twenty billion"
+        }
+      ],
+      "text": "Two weeks later, First Citizens Bank stepped in to buy SVB's deposits and loans at a steep discount, leaving the FDIC's insurance fund with an estimated twenty-billion-dollar tab paid through fees on other banks. Worse, investor jitters lingered—and two months later in May, First Republic Bank collapsed even bigger.",
+      "textVi": "Hai tuần sau, ngân hàng First Citizens nhảy vào mua lại tiền gửi và khoản vay của SVB với giá chiết khấu sâu, để lại cho quỹ bảo hiểm FDIC khoản hóa đơn ước tính khoảng 20 tỷ đô phải bù đắp bằng phí thu từ các ngân hàng khác. Tệ hơn, tâm lý bất an vẫn dai dẳng—và hai tháng sau vào tháng 5, First Republic Bank sụp đổ với quy mô còn lớn hơn.",
+      "sfx": "whoosh",
+      "mediaQuery": {
+        "query": "Federal Reserve Building North Carolina Charlotte"
+      }
+    },
+    {
+      "kind": "comic_skit",
+      "backdrop": "office",
+      "interactionCueWord": "bonuses",
+      "actors": [
+        {
+          "role": "victim",
+          "mood": "panic",
+          "speech": "You got bonuses HOURS before collapse?!",
+          "speechCueWord": "bonuses"
+        },
+        {
+          "role": "trader",
+          "mood": "sad",
+          "flipX": true,
+          "cueWord": "CEO",
+          "speechCueWord": "Congress",
+          "speech": "Look—it was scheduled a year ago..."
+        }
+      ],
+      "text": "Outrage boiled over when filings showed SVB handed out annual employee bonuses just hours before regulators seized the bank—and its CEO had sold millions in stock under a pre-scheduled plan days earlier. Congress dragged banking leaders before cameras, demanding to know how basic risk management broke so badly.",
+      "textVi": "Sự phẫn nộ bùng lên khi hồ sơ cho thấy SVB vẫn phát thưởng thường niên cho nhân viên chỉ vài giờ trước khi cơ quan quản lý tịch thu ngân hàng—còn CEO của họ đã bán hàng triệu đô cổ phiếu theo lịch trình định sẵn vài ngày trước đó. Quốc hội Mỹ triệu tập lãnh đạo ngân hàng ra điều trần trước ống kính, chất vấn vì sao khâu quản trị rủi ro cơ bản lại sụp đổ thảm hại đến thế.",
+      "sfx": "buzzer",
+      "interactionLabel": "CONGRESS HEARINGS",
+      "interactionIcon": "warning",
+      "interactionColor": "red"
+    },
+    {
+      "kind": "bullet_breakdown",
+      "backdrop": "light_paper",
+      "mascot": "pointing",
+      "bullets": [
+        {
+          "text": "Never keep business payroll above $250K in 1 bank",
+          "cueWord": "two-hundred-fifty"
+        },
+        {
+          "text": "Check whether your bank relies on one industry",
+          "cueWord": "industry"
+        },
+        {
+          "text": "Watch bond losses hidden in Held-to-Maturity",
+          "cueWord": "hidden"
+        },
+        {
+          "text": "Social media turns slow rumors into 24-hour runs",
+          "cueWord": "social media"
+        }
+      ],
+      "text": "So what can you actually learn from SVB's forty-eight-hour meltdown? First, never park business payroll or life savings above the two-hundred-fifty-thousand-dollar insured cap at one bank. Second, check if your bank depends on one tight-knit industry. Third, watch for hidden bond losses. And fourth, remember social media can trigger a twenty-four-hour bank run.",
+      "textVi": "Vậy bạn rút ra được bài học thực tế gì từ cú sập 48 giờ của SVB? Thứ nhất, đừng bao giờ để toàn bộ quỹ lương doanh nghiệp hay tiền tiết kiệm lớn vượt mức bảo hiểm 250.000 đô tại một ngân hàng duy nhất. Thứ hai, hãy kiểm tra xem ngân hàng của bạn có phụ thuộc vào duy nhất một ngành nghề không. Thứ ba, cảnh giác với các khoản lỗ trái phiếu ẩn. Và thứ tư, nhớ rằng mạng xã hội có thể kích hoạt cuộc rút tiền hàng loạt chỉ trong 24 giờ.",
+      "sfx": "thud"
+    },
+    {
+      "kind": "recap_cards",
+      "items": [
+        {
+          "icon": "document",
+          "label": "$91B LONG BOND TRAP",
+          "cueWord": "long-term"
+        },
+        {
+          "icon": "fire",
+          "label": "$42B RUN IN 24 HOURS",
+          "cueWord": "forty-two"
+        },
+        {
+          "icon": "shield",
+          "label": "FDIC SEIZURE & RESCUE",
+          "cueWord": "FDIC"
+        }
+      ],
+      "text": "To recap in three beats: SVB gambled ninety-one billion dollars on long-term bonds right before rapid rate hikes, got drained of forty-two billion dollars in twenty-four hours via smartphone group chats, and ended in an FDIC seizure and emergency Sunday rescue. Want to see how FTX lost eight billion in ten days? Watch that breakdown next, drop a comment, and hit subscribe.",
+      "textVi": "Tóm gọn lại trong ba nhịp: SVB đánh cược 91 tỷ đô vào trái phiếu dài hạn ngay trước đợt tăng lãi suất thần tốc, bị rút cạn 42 tỷ đô trong 24 giờ qua các nhóm chat trên điện thoại, và kết thúc bằng việc FDIC tiếp quản cùng gói cứu trợ khẩn cấp tối Chủ nhật. Muốn xem cách FTX làm bốc hơi 8 tỷ đô trong 10 ngày? Hãy xem tiếp video giải mã đó ngay bên cạnh, bình luận ý kiến và bấm đăng ký kênh nhé.",
+      "sfx": "pop"
+    }
+  ]
+}
