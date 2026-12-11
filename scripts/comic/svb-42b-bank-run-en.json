@@ -20,7 +20,7 @@
   ],
   "chapters": [
     {
-      "title": "Friday Payroll Is Frozen",
+      "title": "$42 Billion Gone in 24 Hours",
       "scene": 0
     },
     {
@@ -54,45 +54,46 @@
   ],
   "scenes": [
     {
+      "kind": "stock_cutaway",
+      "headline": "MARCH 9, 2023",
+      "headlineCueWord": "March ninth",
+      "subline": "$42 BILLION GONE IN 24 HOURS",
+      "sublineCueWord": "forty-two billion",
+      "mascot": "shocked",
+      "mascotCueWord": "one million",
+      "mediaQuery": {
+        "query": "San Francisco Financial District skyline"
+      },
+      "text": "Thursday, March ninth, twenty twenty-three. Forty-two billion dollars vanished from Silicon Valley Bank in twenty-four hours—one million dollars drained every single second.",
+      "textVi": "Thứ Năm, ngày 9 tháng 3 năm 2023. 42 tỷ đô la đã bốc hơi khỏi Silicon Valley Bank chỉ trong 24 giờ—tức 1 triệu đô bị rút cạn mỗi giây.",
+      "sfx": "boom"
+    },
+    {
       "kind": "comic_skit",
       "backdrop": "bank_counter",
-      "interactionCueWord": "payroll",
+      "interactionCueWord": "locked",
       "actors": [
         {
           "role": "engineer",
           "mood": "panic",
-          "speech": "I need to wire Friday payroll right now!",
-          "speechCueWord": "Friday"
+          "speech": "Where is our Friday payroll?",
+          "speechCueWord": "payroll"
         },
         {
           "role": "trader",
           "mood": "smug",
           "flipX": true,
-          "cueWord": "clerk",
+          "cueWord": "sixteenth-largest",
           "speechCueWord": "bonds",
-          "speech": "Relax—we locked it in 10-year bonds!"
+          "speech": "Safe—locked in 10-year bonds!"
         }
       ],
-      "text": "Imagine walking into your business bank on Thursday afternoon to wire Friday payroll for your entire company. When you ask for your cash, the clerk smiles, points to a pile of locked ten-year government bonds, and says your money is perfectly safe—just not available today.",
-      "textVi": "Hãy tưởng tượng bạn bước vào ngân hàng doanh nghiệp vào chiều thứ Năm để chuyển tiền lương thứ Sáu cho toàn bộ công ty. Khi bạn hỏi rút tiền mặt, nhân viên quầy mỉm cười, chỉ vào chồng trái phiếu chính phủ kỳ hạn 10 năm đang bị khóa và bảo tiền của bạn hoàn toàn an toàn—chỉ là hôm nay chưa lấy ra được.",
-      "sfx": "pop",
-      "interactionLabel": "CASH LOCKED 10 YRS",
+      "text": "By Friday morning, tech startups couldn't even wire payroll—because America's sixteenth-largest bank had locked customer cash into long-term bonds that just crashed in value.",
+      "textVi": "Đến sáng thứ Sáu, các startup công nghệ thậm chí không thể chuyển tiền lương—bởi ngân hàng lớn thứ 16 nước Mỹ đã khóa chặt tiền gửi của khách vào trái phiếu dài hạn vừa lao dốc mất giá.",
+      "sfx": "alarm",
+      "interactionLabel": "PAYROLL FROZEN",
       "interactionIcon": "lock",
       "interactionColor": "yellow"
-    },
-    {
-      "kind": "stock_cutaway",
-      "headline": "MARCH 2023",
-      "subline": "$42 BILLION PULLED IN 24 HOURS",
-      "sublineCueWord": "forty-two billion",
-      "mascot": "shocked",
-      "mascotCueWord": "seize",
-      "mediaQuery": {
-        "query": "San Francisco Financial District skyline"
-      },
-      "text": "That exact nightmare hit Silicon Valley Bank in March twenty twenty-three. Over just twenty-four chaotic hours, nervous customers yanked forty-two billion dollars out of America's sixteenth-largest bank—triggering a full collapse and leaving federal regulators no choice but to seize the entire two-hundred-nine-billion-dollar institution within forty-eight hours.",
-      "textVi": "Cơn ác mộng đó đã giáng xuống Silicon Valley Bank vào tháng 3 năm 2023. Chỉ trong vỏn vẹn 24 giờ hỗn loạn, khách hàng hoảng loạn đã rút phăng 42 tỷ đô khỏi ngân hàng lớn thứ 16 nước Mỹ—châm ngòi cho cú sụp đổ hoàn toàn và buộc cơ quan quản lý liên bang phải tiếp quản toàn bộ định chế trị giá 209 tỷ đô này trong vòng 48 giờ.",
-      "sfx": "boom"
     },
     {
       "kind": "mascot_commentary",
@@ -106,19 +107,19 @@
         },
         {
           "icon": "fire",
-          "label": "24-HOUR DIGITAL RUN",
-          "sublabel": "$1M drained per second",
-          "cueWord": "twenty-four"
+          "label": "FATAL PRESS RELEASE",
+          "sublabel": "March 8 panic spark",
+          "cueWord": "March eighth"
         },
         {
           "icon": "shield",
-          "label": "SUNDAY RESCUE",
-          "sublabel": "Every deposit saved",
-          "cueWord": "Sunday"
+          "label": "48-HOUR COLLAPSE",
+          "sublabel": "$209B bank seized",
+          "cueWord": "seized"
         }
       ],
-      "text": "How did a respected, heavily regulated American bank—not some shady crypto casino—implode over boring government bonds? How did modern group chats drain forty-two billion dollars in twenty-four hours? And why did Washington step in on Sunday night to guarantee every single dollar? Let's break down the facts simply, based on Federal Reserve and FDIC reports.",
-      "textVi": "Làm sao một ngân hàng Mỹ danh tiếng, được quản lý chặt chẽ—chứ chẳng phải sòng bạc crypto mờ ám nào—lại sụp đổ chỉ vì những tờ trái phiếu chính phủ nhàm chán? Làm thế nào các nhóm chat thời đại số rút cạn 42 tỷ đô trong 24 giờ? Và vì sao Washington phải can thiệp vào tối Chủ nhật để bảo lãnh từng đồng tiền gửi? Hãy cùng bóc tách sự thật một cách dễ hiểu dựa trên báo cáo của Cục Dự trữ Liên bang và FDIC.",
+      "text": "Not a crypto casino. Not a shady startup. A forty-year-old regulated U.S. bank blew itself up with boring government bonds—and one March eighth press release triggered a forty-eight-hour collapse until regulators seized everything.",
+      "textVi": "Không phải sòng bạc crypto. Không phải startup mờ ám. Một ngân hàng Mỹ 40 năm tuổi chịu giám sát chặt chẽ lại tự nổ tung vì trái phiếu chính phủ nhàm chán—và chỉ một thông cáo báo chí ngày 8 tháng 3 đã châm ngòi cú sụp đổ trong 48 giờ cho tới khi cơ quan quản lý tiếp quản toàn bộ.",
       "sfx": "whoosh",
       "mediaQuery": {
         "query": "Silicon Valley Santa Clara California aerial"
@@ -149,8 +150,8 @@
           "cueWord": "two hundred nine"
         }
       ],
-      "text": "First, Silicon Valley Bank wasn't some tiny neighborhood credit union. Founded in nineteen eighty-three in Santa Clara, California, SVB grew into the financial backbone of American tech—banking roughly half of all venture-backed startups in the United States and climbing to two hundred nine billion dollars in assets as America's sixteenth-largest bank.",
-      "textVi": "Đầu tiên, Silicon Valley Bank không phải một hợp tác xã tín dụng nhỏ bé nào cả. Thành lập năm 1983 tại Santa Clara, California, SVB đã vươn lên thành xương sống tài chính của giới công nghệ Mỹ—phục vụ khoảng một nửa số startup được quỹ đầu tư mạo hiểm rót vốn tại Hoa Kỳ và đạt quy mô tài sản 209 tỷ đô, đứng thứ 16 toàn nước Mỹ.",
+      "text": "Silicon Valley Bank wasn't some tiny neighborhood credit union. Founded in nineteen eighty-three in Santa Clara, California, SVB grew into the financial backbone of American tech—banking roughly half of all venture-backed startups in the United States and climbing to two hundred nine billion dollars in assets as America's sixteenth-largest bank.",
+      "textVi": "Silicon Valley Bank không phải một hợp tác xã tín dụng nhỏ bé nào cả. Thành lập năm 1983 tại Santa Clara, California, SVB đã vươn lên thành xương sống tài chính của giới công nghệ Mỹ—phục vụ khoảng một nửa số startup được quỹ đầu tư mạo hiểm rót vốn tại Hoa Kỳ và đạt quy mô tài sản 209 tỷ đô, đứng thứ 16 toàn nước Mỹ.",
       "sfx": "pop"
     },
     {
