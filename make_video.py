@@ -412,8 +412,17 @@ def word_frames(audio, text, lang, speech_frames):
     if not _whisper or not words:
         return even
     audio16 = np.interp(np.arange(0, len(audio), SAMPLE_RATE / 16000), np.arange(len(audio)), audio).astype(np.float32)
-    segments, _ = _whisper.transcribe(audio16, language=lang, word_timestamps=True)  # no initial_prompt: whisper then skips words it thinks were already said
-    heard = [(h, w.start) for s in segments for w in s.words for h in _words(w.word)]
+    try:
+        segments, _ = _whisper.transcribe(audio16, language=lang, word_timestamps=True)  # no initial_prompt: whisper then skips words it thinks were already said
+        heard = [(h, w.start) for s in segments for w in s.words for h in _words(w.word)]
+    except RuntimeError as e:
+        if not any(tok in str(e).lower() for tok in ("cublas", "cuda", "cudnn")):
+            raise
+        print(f"warning: whisper CUDA failed ({e}); falling back to CPU int8")
+        from faster_whisper import WhisperModel
+        _whisper = WhisperModel("small", device="cpu", compute_type="int8")
+        segments, _ = _whisper.transcribe(audio16, language=lang, word_timestamps=True)
+        heard = [(h, w.start) for s in segments for w in s.words for h in _words(w.word)]
     times = {}
     for a, b, n in difflib.SequenceMatcher(None, words, [h for h, _ in heard], autojunk=False).get_matching_blocks():
         times.update({a + k: heard[b + k][1] for k in range(n)})
