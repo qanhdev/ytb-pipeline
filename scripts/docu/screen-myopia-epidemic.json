@@ -1,7 +1,7 @@
 {
   "title": "Why 5 Billion People Will Need Glasses by 2050 | The Screen Myopia Trap",
-  "theme": "clinical_editorial",
-  "composition": "ClinicalEditorialEngine",
+  "theme": "hybrid_logically_clinical",
+  "composition": "DocuEngine",
   "slug": "screen_myopia_epidemic",
   "voice": "am_michael",
   "pinnedComment": "How many hours a day do you spend indoors on screens versus outside in real daylight? Let us know below.",
@@ -123,6 +123,7 @@
     },
     {
       "kind": "web_card",
+      "style": "clinical",
       "mood": "mystery",
       "cueWord": "four point seven",
       "source": "HOLDEN ET AL. • OPHTHALMOLOGY (MAY 2016)",
@@ -153,6 +154,7 @@
     },
     {
       "kind": "compare_bars",
+      "style": "clinical",
       "mood": "mystery",
       "sfx": "whoosh",
       "cueWord": "thirty times",
@@ -270,6 +272,7 @@
     },
     {
       "kind": "web_card",
+      "style": "clinical",
       "mood": "tense",
       "sfx": "boom",
       "cueWord": "blindness",
@@ -316,6 +319,7 @@
     },
     {
       "kind": "swiss_cheese",
+      "style": "clinical",
       "mood": "sad",
       "cutCues": ["Taiwan"],
       "text": "When Taiwan introduced two hours of daily outdoor time in schools, rising childhood myopia rates slowed and began reversing—showing daylight and early clinical control actually work.",

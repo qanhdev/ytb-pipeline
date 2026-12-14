@@ -436,20 +436,28 @@ def main():
     if args.no_render:
         return
 
+    thumb_cfg = script.get("thumbnail") if isinstance(script.get("thumbnail"), dict) else {}
+    for key in ("mediaSrc", "centerPhotoSrc"):
+        rel_src = thumb_cfg.get(key)
+        if isinstance(rel_src, str) and rel_src.startswith("docu/media/"):
+            thumb_dest = MEDIA_DIR / Path(rel_src).name
+            if not thumb_dest.exists() or thumb_dest.stat().st_size <= 20000:
+                fetch_wikimedia_image(thumb_dest.stem.replace("_", " "), thumb_dest)
+
     remotion_bin = ROOT / "node_modules" / ".bin" / ("remotion.cmd" if sys.platform == "win32" else "remotion")
     remotion_cmd = [str(remotion_bin)] if remotion_bin.exists() else ["npx", "remotion"]
     out_mp4 = ROOT / "out" / f"{slug}.mp4"
     thumb_out = ROOT / "out" / f"{slug}_thumb.png"
     subprocess.run(
-        remotion_cmd + ["still", "src/index.ts", "DocuThumbnail", str(thumb_out)],
+        remotion_cmd + ["still", "src/index.ts", "DocuThumbnail", str(thumb_out), "--log=warn"],
         cwd=ROOT,
         check=True,
         shell=(sys.platform == "win32"),
     )
     print(f"Rendered thumbnail: {thumb_out}")
-    print(f"Rendering video with composition: {composition}")
+    print(f"Rendering video with composition: {composition} ({total_frames} frames)...")
     subprocess.run(
-        remotion_cmd + ["render", "src/index.ts", composition, str(out_mp4)],
+        remotion_cmd + ["render", "src/index.ts", composition, str(out_mp4), "--log=warn"],
         cwd=ROOT,
         check=True,
         shell=(sys.platform == "win32"),
@@ -477,7 +485,7 @@ def main():
         ]
     for name, frm in preview_map:
         subprocess.run(
-            remotion_cmd + ["still", "src/index.ts", composition, f"out/{name}", f"--frame={frm}"],
+            remotion_cmd + ["still", "src/index.ts", composition, f"out/{name}", f"--frame={frm}", "--log=warn"],
             cwd=ROOT,
             check=True,
             shell=(sys.platform == "win32"),

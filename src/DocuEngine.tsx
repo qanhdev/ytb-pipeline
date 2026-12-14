@@ -11,7 +11,7 @@ import {
 	useCurrentFrame,
 	useVideoConfig,
 } from 'remotion';
-import {ClinicalEditorialEngine} from './ClinicalEditorialEngine';
+import {ClinicalEditorialEngine, ClinicalEditorialSceneWrapper} from './ClinicalEditorialEngine';
 
 export type CameraPreset = 'wide' | 'push_in' | 'pull_out' | 'crop_left' | 'crop_right' | 'crop_detail';
 
@@ -108,6 +108,7 @@ export type DocuScene = {
 	from: number;
 	duration: number;
 	mood?: 'tense' | 'mystery' | 'sad' | 'silence';
+	style?: 'docu' | 'clinical';
 	media?: DocuMedia;
 	mediaList?: DocuMedia[];
 	eyebrow?: string;
@@ -2703,12 +2704,16 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 	if (props.theme === 'clinical_editorial') {
 		return <ClinicalEditorialEngine {...props} />;
 	}
-	const { audio, durationInFrames, scenes } = props;
+	const { title, audio, durationInFrames, scenes } = props;
 	const frame = useCurrentFrame();
 	let activeMood: 'tense' | 'mystery' | 'sad' | 'silence' = 'mystery';
+	let isClinicalActive = false;
 	for (const s of scenes) {
-		if (s.from <= frame && s.mood) {
-			activeMood = s.mood;
+		if (s.from <= frame) {
+			if (s.mood) {
+				activeMood = s.mood;
+			}
+			isClinicalActive = s.style === 'clinical';
 		}
 	}
 
@@ -2746,49 +2751,58 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 							<Audio src={staticFile(`sfx/${scene.sfx}.wav`)} volume={0.18} />
 						</Sequence>
 					) : null}
-					<BeatCameraWrapper beats={scene.beats}>
-						{scene.kind === 'hook_3s' ? (
-							<SceneHook3s scene={scene} />
-						) : scene.kind === 'media_hero' ? (
-							<SceneMediaHero scene={scene} />
-						) : scene.kind === 'big_stat' ? (
-							<SceneBigStat scene={scene} />
-						) : scene.kind === 'terminal' ? (
-							<SceneTerminal scene={scene} />
-						) : scene.kind === 'loss_chart' ? (
-							<SceneLossChart scene={scene} />
-						) : scene.kind === 'silence_twist' ? (
-							<SceneSilenceTwist scene={scene} />
-						) : scene.kind === 'document' ? (
-							<SceneDocument scene={scene} />
-						) : scene.kind === 'swiss_cheese' ? (
-							<SceneSwissCheese scene={scene} />
-						) : scene.kind === 'expected_vs_reality' ? (
-							<SceneExpectedVsReality scene={scene} />
-						) : scene.kind === 'flow_sim' ? (
-							<SceneFlowSim scene={scene} />
-						) : scene.kind === 'timeline_zoom' ? (
-							<SceneTimelineZoom scene={scene} />
-						) : scene.kind === 'editorial_vox' ? (
-							<SceneEditorialVox scene={scene} />
-						) : scene.kind === 'archive_lemmino' ? (
-							<SceneArchiveLemmino scene={scene} />
-						) : scene.kind === 'parallax_noir' ? (
-							<SceneParallaxNoir scene={scene} />
-						) : scene.kind === 'kinetic_statement' ? (
-							<SceneKineticStatement scene={scene} />
-						) : scene.kind === 'compare_bars' ? (
-							<SceneCompareBars scene={scene} />
-						) : scene.kind === 'web_card' ? (
-							<SceneWebCard scene={scene} />
-						) : (
-							<SceneTitleCard scene={scene} />
-						)}
-					</BeatCameraWrapper>
+					{scene.style === 'clinical' ? (
+						<ClinicalEditorialSceneWrapper
+							scene={scene}
+							sceneIndex={i}
+							totalScenes={scenes.length}
+							title={title || 'Document Investigation'}
+						/>
+					) : (
+						<BeatCameraWrapper beats={scene.beats}>
+							{scene.kind === 'hook_3s' ? (
+								<SceneHook3s scene={scene} />
+							) : scene.kind === 'media_hero' ? (
+								<SceneMediaHero scene={scene} />
+							) : scene.kind === 'big_stat' ? (
+								<SceneBigStat scene={scene} />
+							) : scene.kind === 'terminal' ? (
+								<SceneTerminal scene={scene} />
+							) : scene.kind === 'loss_chart' ? (
+								<SceneLossChart scene={scene} />
+							) : scene.kind === 'silence_twist' ? (
+								<SceneSilenceTwist scene={scene} />
+							) : scene.kind === 'document' ? (
+								<SceneDocument scene={scene} />
+							) : scene.kind === 'swiss_cheese' ? (
+								<SceneSwissCheese scene={scene} />
+							) : scene.kind === 'expected_vs_reality' ? (
+								<SceneExpectedVsReality scene={scene} />
+							) : scene.kind === 'flow_sim' ? (
+								<SceneFlowSim scene={scene} />
+							) : scene.kind === 'timeline_zoom' ? (
+								<SceneTimelineZoom scene={scene} />
+							) : scene.kind === 'editorial_vox' ? (
+								<SceneEditorialVox scene={scene} />
+							) : scene.kind === 'archive_lemmino' ? (
+								<SceneArchiveLemmino scene={scene} />
+							) : scene.kind === 'parallax_noir' ? (
+								<SceneParallaxNoir scene={scene} />
+							) : scene.kind === 'kinetic_statement' ? (
+								<SceneKineticStatement scene={scene} />
+							) : scene.kind === 'compare_bars' ? (
+								<SceneCompareBars scene={scene} />
+							) : scene.kind === 'web_card' ? (
+								<SceneWebCard scene={scene} />
+							) : (
+								<SceneTitleCard scene={scene} />
+							)}
+						</BeatCameraWrapper>
+					)}
 				</Sequence>
 			))}
 
-			<DocumentaryPolish activeMood={activeMood} />
+			{!isClinicalActive ? <DocumentaryPolish activeMood={activeMood} /> : null}
 		</AbsoluteFill>
 	);
 };

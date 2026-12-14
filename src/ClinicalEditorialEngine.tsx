@@ -2278,6 +2278,70 @@ const SceneTitleCard: React.FC<{scene: DocuScene; isFirst: boolean}> = ({scene, 
 /* -------------------------------------------------------------------------- */
 /*  MAIN ENGINE                                                               */
 /* -------------------------------------------------------------------------- */
+const renderClinicalScene = (scene: DocuScene, isFirst: boolean): React.ReactNode => {
+	if (scene.kind === 'kinetic_statement') {
+		return <SceneKineticStatement scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'big_stat') {
+		return <SceneBigStat scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'compare_bars') {
+		return <SceneCompareBars scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'media_hero') {
+		return <SceneMediaHero scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'web_card' || scene.kind === 'document') {
+		return <SceneJournalClipping scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'expected_vs_reality') {
+		return <SceneExpectedVsReality scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'flow_sim') {
+		return <SceneFlowSim scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'loss_chart') {
+		return <SceneLossChart scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'timeline_zoom') {
+		return <SceneTimelineZoom scene={scene} isFirst={isFirst} />;
+	}
+	if (scene.kind === 'swiss_cheese') {
+		return <SceneSwissCheese scene={scene} isFirst={isFirst} />;
+	}
+	return <SceneTitleCard scene={scene} isFirst={isFirst} />;
+};
+
+export const ClinicalEditorialSceneWrapper: React.FC<{
+	scene: DocuScene;
+	sceneIndex: number;
+	totalScenes: number;
+	title: string;
+}> = ({scene, sceneIndex, totalScenes, title}) => {
+	const localFrame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const globalFrame = (scene.from || 0) + localFrame;
+	const driftX = noise2D('ce-rostrum-x', globalFrame * 0.012, 0) * 3.5;
+	const driftY = noise2D('ce-rostrum-y', 0, globalFrame * 0.012) * 2.5;
+
+	return (
+		<AbsoluteFill style={{backgroundColor: PALETTE.paper, overflow: 'hidden'}}>
+			<EditorialChrome
+				frame={globalFrame}
+				fps={fps}
+				sceneIndex={sceneIndex}
+				totalScenes={totalScenes}
+				eyebrow={scene.eyebrow || ''}
+				title={title || 'Document Investigation'}
+			/>
+			<AbsoluteFill style={{transform: `translate(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px)`}}>
+				{renderClinicalScene(scene, sceneIndex === 0)}
+			</AbsoluteFill>
+			<PaperTextureOverlay frame={globalFrame} />
+		</AbsoluteFill>
+	);
+};
+
 export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 	title,
 	audio,
@@ -2345,30 +2409,7 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 								<Audio src={staticFile(`sfx/${scene.sfx}.wav`)} volume={0.18} />
 							</Sequence>
 						) : null}
-
-						{scene.kind === 'kinetic_statement' ? (
-							<SceneKineticStatement scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'big_stat' ? (
-							<SceneBigStat scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'compare_bars' ? (
-							<SceneCompareBars scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'media_hero' ? (
-							<SceneMediaHero scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'web_card' || scene.kind === 'document' ? (
-							<SceneJournalClipping scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'expected_vs_reality' ? (
-							<SceneExpectedVsReality scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'flow_sim' ? (
-							<SceneFlowSim scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'loss_chart' ? (
-							<SceneLossChart scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'timeline_zoom' ? (
-							<SceneTimelineZoom scene={scene} isFirst={i === 0} />
-						) : scene.kind === 'swiss_cheese' ? (
-							<SceneSwissCheese scene={scene} isFirst={i === 0} />
-						) : (
-							<SceneTitleCard scene={scene} isFirst={i === 0} />
-						)}
+						{renderClinicalScene(scene, i === 0)}
 					</Sequence>
 				))}
 			</AbsoluteFill>
