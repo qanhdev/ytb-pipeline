@@ -11,6 +11,7 @@ import {
 	useCurrentFrame,
 	useVideoConfig,
 } from 'remotion';
+import {ClinicalEditorialEngine} from './ClinicalEditorialEngine';
 
 export type CameraPreset = 'wide' | 'push_in' | 'pull_out' | 'crop_left' | 'crop_right' | 'crop_detail';
 
@@ -76,6 +77,14 @@ export type DocuTimelineEvent = {
 	severity?: 'info' | 'warn' | 'critical';
 };
 
+export type DocuCompareBar = {
+	label: string;
+	value: number;
+	display: string;
+	sub?: string;
+	accent?: 'red' | 'blue' | 'amber' | 'green';
+};
+
 export type DocuScene = {
 	kind:
 	| 'hook_3s'
@@ -92,6 +101,9 @@ export type DocuScene = {
 	| 'editorial_vox'
 	| 'archive_lemmino'
 	| 'parallax_noir'
+	| 'kinetic_statement'
+	| 'compare_bars'
+	| 'web_card'
 	| 'title_card';
 	from: number;
 	duration: number;
@@ -126,12 +138,14 @@ export type DocuScene = {
 	cutFrames?: number[];
 	beats?: number[];
 	glossary?: DocuGlossary;
+	compareBars?: DocuCompareBar[];
 	overlayMap?: 'nyse_link' | 'smars_nodes';
 	voxMode?: 'single_8' | 'all_8';
 };
 
 export type DocuManifest = {
 	title: string;
+	theme?: 'dark_noir' | 'clinical_editorial';
 	fps: number;
 	durationInFrames: number;
 	audio: string;
@@ -2420,7 +2434,276 @@ const BeatCameraWrapper: React.FC<{ beats?: number[]; children: React.ReactNode 
 	);
 };
 
-export const DocuEngine: React.FC<DocuManifest> = ({ audio, durationInFrames, scenes }) => {
+// 15. Logically Answered style: Giant center kinetic statement over blurred/dimmed moving B-roll
+const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const opacity = useFadeEnvelope(scene.duration);
+	const lines = scene.lines && scene.lines.length > 0 ? scene.lines : [scene.headline || 'YET, NO PROFIT.'];
+	const cuts = scene.cutFrames && scene.cutFrames.length > 0
+		? scene.cutFrames
+		: lines.slice(1).map((_, idx) => Math.floor(((idx + 1) / lines.length) * scene.duration * 0.72));
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={0.42}
+				grayscale={18}
+				hideCredit
+			/>
+			<AbsoluteFill
+				style={{
+					background: 'radial-gradient(circle at center, rgba(6, 8, 13, 0.35) 0%, rgba(4, 6, 10, 0.86) 100%)',
+					display: 'flex',
+					flexDirection: 'column',
+					alignItems: 'center',
+					justifyContent: 'center',
+					padding: '0 110px',
+					textAlign: 'center',
+				}}
+			>
+				{scene.eyebrow ? (
+					<div
+						style={{
+							fontFamily: MONO,
+							fontSize: 24,
+							fontWeight: 700,
+							letterSpacing: 3.5,
+							color: '#facc15',
+							backgroundColor: 'rgba(15, 23, 42, 0.75)',
+							border: '1px solid rgba(250, 204, 21, 0.45)',
+							padding: '8px 22px',
+							borderRadius: 6,
+							marginBottom: 28,
+						}}
+					>
+						{scene.eyebrow}
+					</div>
+				) : null}
+
+				<div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
+					{lines.map((ln, idx) => {
+						const startF = idx === 0 ? 0 : cuts[idx - 1] ?? Math.floor((idx / lines.length) * scene.duration * 0.65);
+						const visible = frame >= startF;
+						const pop = spring({ frame: Math.max(0, frame - startF), fps, config: { damping: 14, stiffness: 180 } });
+						const isAlert = idx === lines.length - 1 && lines.length > 1;
+						return (
+							<div
+								key={idx}
+								style={{
+									fontFamily: SANS,
+									fontSize: lines.length >= 3 ? 78 : 96,
+									fontWeight: 900,
+									lineHeight: 1.05,
+									letterSpacing: -2,
+									color: isAlert ? '#ff3b30' : '#ffffff',
+									textShadow: isAlert ? '0 8px 42px rgba(255, 59, 48, 0.55)' : '0 8px 36px rgba(0,0,0,0.85)',
+									opacity: visible ? pop : 0,
+									transform: `scale(${visible ? interpolate(pop, [0, 1], [0.88, 1]) : 0.88})`,
+								}}
+							>
+								{ln}
+							</div>
+						);
+					})}
+				</div>
+
+				{scene.subline ? (
+					<div style={{ fontFamily: MONO, fontSize: 26, color: '#cbd5e1', letterSpacing: 2, marginTop: 32 }}>
+						{scene.subline}
+					</div>
+				) : null}
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+// 16. Logically Answered style: Animated comparison bars (e.g. Indoor 300 Lux vs Outdoor 10,000+ Lux)
+const SceneCompareBars: React.FC<{ scene: DocuScene }> = ({ scene }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const opacity = useFadeEnvelope(scene.duration);
+	const bars = scene.compareBars && scene.compareBars.length > 0
+		? scene.compareBars
+		: [
+			{ label: 'BASELINE', value: 25, display: '25%', accent: 'blue' as const },
+			{ label: 'CURRENT', value: 85, display: '85%', accent: 'red' as const },
+		];
+	const maxVal = Math.max(1, ...bars.map((b) => b.value));
+	const palette = {
+		red: { fill: '#ef4444', glow: 'rgba(239, 68, 68, 0.45)', text: '#fca5a5' },
+		blue: { fill: '#38bdf8', glow: 'rgba(56, 189, 248, 0.35)', text: '#bae6fd' },
+		amber: { fill: '#f59e0b', glow: 'rgba(245, 158, 11, 0.4)', text: '#fde68a' },
+		green: { fill: '#22c55e', glow: 'rgba(34, 197, 94, 0.4)', text: '#bbf7d0' },
+	};
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={0.28}
+				grayscale={35}
+				hideCredit
+			/>
+			<AbsoluteFill
+				style={{
+					display: 'flex',
+					flexDirection: 'column',
+					justifyContent: 'center',
+					padding: '64px 130px',
+					background: 'radial-gradient(circle at top right, rgba(30, 41, 59, 0.45), rgba(6, 8, 13, 0.88))',
+				}}
+			>
+				{scene.eyebrow ? (
+					<div style={{ fontFamily: MONO, fontSize: 24, letterSpacing: 3, color: '#38bdf8', marginBottom: 10 }}>
+						{scene.eyebrow}
+					</div>
+				) : null}
+				<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 46 }}>
+					<div style={{ fontFamily: SANS, fontSize: 64, fontWeight: 900, color: '#f8fafc', letterSpacing: -1.5 }}>
+						{scene.headline || 'DIRECT COMPARISON'}
+					</div>
+					{scene.stat ? (
+						<div style={{ fontFamily: SANS, fontSize: 72, fontWeight: 900, color: '#ff3b30' }}>{scene.stat}</div>
+					) : null}
+				</div>
+
+				<div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
+					{bars.map((b, idx) => {
+						const startF = idx === 0 ? 6 : (scene.cueFrame ?? Math.floor(scene.duration * 0.32));
+						const grow = spring({ frame: Math.max(0, frame - startF), fps, config: { damping: 16, stiffness: 110 } });
+						const pct = Math.max(4, Math.round((b.value / maxVal) * 100 * grow));
+						const c = palette[b.accent ?? (idx === bars.length - 1 ? 'red' : 'blue')];
+						return (
+							<div key={idx} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+								<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+									<div>
+										<span style={{ fontFamily: SANS, fontSize: 34, fontWeight: 800, color: '#f1f5f9' }}>{b.label}</span>
+										{b.sub ? <span style={{ fontFamily: MONO, fontSize: 22, color: '#94a3b8', marginLeft: 18 }}>{b.sub}</span> : null}
+									</div>
+									<span style={{ fontFamily: MONO, fontSize: 42, fontWeight: 900, color: c.text }}>{b.display}</span>
+								</div>
+								<div style={{ width: '100%', height: 54, backgroundColor: 'rgba(15, 23, 42, 0.9)', borderRadius: 10, border: '1px solid rgba(148, 163, 184, 0.2)', overflow: 'hidden' }}>
+									<div
+										style={{
+											width: `${pct}%`,
+											height: '100%',
+											backgroundColor: c.fill,
+											boxShadow: `0 0 28px ${c.glow}`,
+											borderRadius: 10,
+										}}
+									/>
+								</div>
+							</div>
+						);
+					})}
+				</div>
+
+				{scene.subline ? (
+					<div style={{ fontFamily: MONO, fontSize: 24, color: '#94a3b8', marginTop: 40, letterSpacing: 1.5 }}>
+						{scene.subline}
+					</div>
+				) : null}
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+// 17. Logically Answered style: Highlighted Web / Research Cutout Card over blurred moving B-roll
+const SceneWebCard: React.FC<{ scene: DocuScene }> = ({ scene }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const opacity = useFadeEnvelope(scene.duration);
+	const cardIn = spring({ frame: frame - 4, fps, config: { damping: 16 } });
+	const cue = scene.cueFrame ?? Math.floor(scene.duration * 0.35);
+	const hlWidth = interpolate(frame, [cue, cue + 24], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+	const excerpt = scene.excerpt || '';
+	const phrase = scene.highlight || '';
+	const idx = phrase ? excerpt.toLowerCase().indexOf(phrase.toLowerCase()) : -1;
+	const pre = idx >= 0 ? excerpt.slice(0, idx) : excerpt;
+	const mid = idx >= 0 ? excerpt.slice(idx, idx + phrase.length) : '';
+	const post = idx >= 0 ? excerpt.slice(idx + phrase.length) : '';
+	const hlColor = scene.highlightColor === 'red' ? 'rgba(239, 68, 68, 0.38)' : 'rgba(250, 204, 21, 0.72)';
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={0.35}
+				grayscale={25}
+				hideCredit
+			/>
+			<AbsoluteFill
+				style={{
+					backdropFilter: 'blur(8px)',
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					padding: '0 140px',
+				}}
+			>
+				<div
+					style={{
+						width: '100%',
+						maxWidth: 1520,
+						backgroundColor: '#fefefe',
+						border: '6px solid #facc15',
+						borderRadius: 14,
+						padding: '44px 56px',
+						boxShadow: '0 32px 80px rgba(0, 0, 0, 0.78)',
+						opacity: cardIn,
+						transform: `scale(${interpolate(cardIn, [0, 1], [0.94, 1])})`,
+					}}
+				>
+					<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18, borderBottom: '2px solid #e2e8f0', paddingBottom: 14 }}>
+						<span style={{ fontFamily: MONO, fontSize: 22, fontWeight: 800, color: '#0f172a', letterSpacing: 1.5 }}>
+							{scene.source || 'PEER-REVIEWED RECORD'}
+						</span>
+						<span style={{ fontFamily: MONO, fontSize: 20, fontWeight: 700, color: '#b91c1c', backgroundColor: '#fee2e2', padding: '5px 14px', borderRadius: 4 }}>
+							{scene.date || scene.stamp || 'VERIFIED SOURCE'}
+						</span>
+					</div>
+					{scene.headline ? (
+						<div style={{ fontFamily: SANS, fontSize: 42, fontWeight: 900, color: '#0f172a', marginBottom: 20, lineHeight: 1.15 }}>
+							{scene.headline}
+						</div>
+					) : null}
+					<div style={{ fontFamily: SERIF, fontSize: 38, lineHeight: 1.48, color: '#1e293b' }}>
+						{pre}
+						{mid ? (
+							<span
+								style={{
+									backgroundImage: `linear-gradient(120deg, ${hlColor} 0%, ${hlColor} 100%)`,
+									backgroundRepeat: 'no-repeat',
+									backgroundSize: `${hlWidth}% 100%`,
+									padding: '2px 6px',
+									fontWeight: 700,
+								}}
+							>
+								{mid}
+							</span>
+						) : null}
+						{post}
+					</div>
+				</div>
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+export const DocuEngine: React.FC<DocuManifest> = (props) => {
+	if (props.theme === 'clinical_editorial') {
+		return <ClinicalEditorialEngine {...props} />;
+	}
+	const { audio, durationInFrames, scenes } = props;
 	const frame = useCurrentFrame();
 	let activeMood: 'tense' | 'mystery' | 'sad' | 'silence' = 'mystery';
 	for (const s of scenes) {
@@ -2492,6 +2775,12 @@ export const DocuEngine: React.FC<DocuManifest> = ({ audio, durationInFrames, sc
 							<SceneArchiveLemmino scene={scene} />
 						) : scene.kind === 'parallax_noir' ? (
 							<SceneParallaxNoir scene={scene} />
+						) : scene.kind === 'kinetic_statement' ? (
+							<SceneKineticStatement scene={scene} />
+						) : scene.kind === 'compare_bars' ? (
+							<SceneCompareBars scene={scene} />
+						) : scene.kind === 'web_card' ? (
+							<SceneWebCard scene={scene} />
 						) : (
 							<SceneTitleCard scene={scene} />
 						)}

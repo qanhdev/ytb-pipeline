@@ -42,16 +42,35 @@ if sys.platform == "win32":
 import numpy as np
 import soundfile as sf
 
-FPS = 30
-SAMPLE_RATE = 24000  # Kokoro, Edge (24 kHz mp3) and Gemini TTS all produce this rate
-KOKORO_SAY = {"Peirce": "pˈɜɹs", "Astor": "ˈæstəɹ"}  # names Kokoro mispronounces
-PAD_SECONDS = 0.5  # silence after each scene so cuts don't feel rushed
 ROOT = Path(__file__).parent
+
+
+def load_dotenv(env_path: Path = ROOT / ".env") -> None:
+    """Populate os.environ from a local .env file without overriding explicit shell vars."""
+    if not env_path.exists():
+        return
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and val != "":
+            os.environ.setdefault(key, val)
+
+
+load_dotenv()
+
+FPS = int(os.environ.get("DOCU_FPS", "30"))
+SAMPLE_RATE = int(os.environ.get("TTS_SAMPLE_RATE", "24000"))  # Kokoro, Edge (24 kHz mp3) and Gemini TTS all produce this rate
+KOKORO_SAY = {"Peirce": "pˈɜɹs", "Astor": "ˈæstəɹ"}  # names Kokoro mispronounces
+PAD_SECONDS = float(os.environ.get("PAD_SECONDS", "0.5"))  # silence after each scene so cuts don't feel rushed
 
 # Per-language defaults. `rate` is spoken words per minute (Vietnamese: syllables), measured on samples.
 LANGS = {
-    "en": {"tts": "kokoro", "voice": "am_michael", "friendVoice": "am_puck", "friend": "Milo", "rate": 150, "captionWords": 6},
-    "vi": {"tts": "edge", "voice": "vi-VN-HoaiMyNeural", "friendVoice": "vi-VN-NamMinhNeural", "friend": "Tùng", "rate": 175, "captionWords": 9},
+    "en": {"tts": "kokoro", "voice": os.environ.get("DOCU_VOICE", "am_michael"), "friendVoice": os.environ.get("EN_FRIEND_VOICE", "am_puck"), "friend": "Milo", "rate": 150, "captionWords": 6},
+    "vi": {"tts": "edge", "voice": os.environ.get("VI_VOICE", "vi-VN-HoaiMyNeural"), "friendVoice": os.environ.get("VI_FRIEND_VOICE", "vi-VN-NamMinhNeural"), "friend": "Tùng", "rate": 175, "captionWords": 9},
 }
 GEMINI_TTS_MODEL = "gemini-2.5-flash-preview-tts"  # 3.8 TTS read the style prefix aloud and has tighter rate limits
 # Delivery notes for Gemini TTS, sent in front of each line (2.5 follows them without reading them out).

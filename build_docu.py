@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -20,7 +21,10 @@ ROOT = Path(__file__).parent
 DOCU_DIR = ROOT / "public" / "docu"
 MEDIA_DIR = DOCU_DIR / "media"
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-FPS = 30
+FPS = int(os.environ.get("DOCU_FPS", "30"))
+MEDIA_WIDTH = int(os.environ.get("DOCU_MEDIA_WIDTH", "1280"))
+MEDIA_HEIGHT = int(os.environ.get("DOCU_MEDIA_HEIGHT", "720"))
+CLIP_SECONDS = int(os.environ.get("PIXABAY_CLIP_SECONDS", "18"))
 HEADERS = {"User-Agent": "DocuEngineBuilder/1.0 (local-dev)"}
 
 VOICE_PRESETS = {
@@ -63,6 +67,79 @@ def fetch_wikimedia_image(query: str, dest: Path) -> bool:
     return False
 
 
+def _normalize_video_clip(raw_path: Path, dest: Path, start_sec: int = 0) -> bool:
+    """Trim, loop to CLIP_SECONDS, strip audio, and normalize to H.264 MP4 for DocuEngine."""
+    for ss in dict.fromkeys((str(start_sec), "0")):
+        try:
+            cmd = [
+                mv.FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
+                "-ss", ss, "-stream_loop", "-1", "-i", str(raw_path),
+                "-t", str(CLIP_SECONDS),
+                "-vf", f"scale={MEDIA_WIDTH}:{MEDIA_HEIGHT}:force_original_aspect_ratio=increase,crop={MEDIA_WIDTH}:{MEDIA_HEIGHT}",
+                "-r", str(FPS),
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
+                "-an", "-movflags", "+faststart", str(dest),
+            ]
+            subprocess.run(cmd, check=True)
+            if dest.exists() and dest.stat().st_size > 100000:
+                return True
+        except Exception:
+            dest.unlink(missing_ok=True)
+    return False
+
+
+def fetch_pixabay_video(query: str, dest: Path) -> bool:
+    """Fetch a commercial-safe landscape HD MP4 from Pixabay API when PIXABAY_API_KEY is set."""
+    if dest.exists() and dest.stat().st_size > 100000:
+        return True
+    api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not api_key or not query.strip():
+        return False
+    orientation = os.environ.get("PIXABAY_ORIENTATION", "horizontal").strip() or "horizontal"
+    pref_quality = os.environ.get("PIXABAY_VIDEO_QUALITY", "large").strip() or "large"
+    start_sec = int(os.environ.get("PIXABAY_CLIP_START_SEC", "0"))
+    api_url = (
+        "https://pixabay.com/api/videos/?"
+        f"key={urllib.parse.quote(api_key)}&q={urllib.parse.quote(query)}"
+        f"&orientation={urllib.parse.quote(orientation)}&per_page=8&safesearch=true"
+    )
+    try:
+        res = None
+        for attempt in range(2):
+            try:
+                res = json.loads(urllib.request.urlopen(urllib.request.Request(api_url, headers=HEADERS), timeout=20).read().decode("utf-8"))
+                break
+            except Exception:
+                if attempt == 1:
+                    raise
+        quality_order = list(dict.fromkeys([pref_quality, "large", "medium", "small"]))
+        for hit in res.get("hits", []):
+            videos = hit.get("videos") or {}
+            dl_url = None
+            for q_name in quality_order:
+                v = videos.get(q_name) or {}
+                if v.get("url") and int(v.get("width") or 0) >= int(v.get("height") or 0):
+                    dl_url = v["url"]
+                    break
+            if not dl_url:
+                continue
+            raw_path = dest.with_suffix(".raw.mp4")
+            try:
+                with urllib.request.urlopen(urllib.request.Request(dl_url, headers=HEADERS), timeout=45) as resp, open(raw_path, "wb") as out_f:
+                    out_f.write(resp.read())
+                ok = _normalize_video_clip(raw_path, dest, start_sec=start_sec)
+                raw_path.unlink(missing_ok=True)
+                if ok:
+                    print(f"  [video] {dest.name} <- pixabay/{hit.get('id')} ({dest.stat().st_size // 1024} KB)")
+                    return True
+            except Exception:
+                raw_path.unlink(missing_ok=True)
+                dest.unlink(missing_ok=True)
+    except Exception as e:
+        print(f"  [warn] pixabay video search failed for {query!r}: {e}")
+    return False
+
+
 def fetch_archive_video(query: str, dest: Path, archive_id: str | None = None, start_sec: int = 10) -> bool:
     """Fetch a verified Internet Archive public-domain video clip (by archiveId or strict title search) and normalize to 1280x720 30fps H.264."""
     if dest.exists() and dest.stat().st_size > 100000:
@@ -96,25 +173,9 @@ def fetch_archive_video(query: str, dest: Path, archive_id: str | None = None, s
                 req = urllib.request.Request(dl_url, headers=HEADERS)
                 with urllib.request.urlopen(req, timeout=45) as resp, open(raw_path, "wb") as out_f:
                     out_f.write(resp.read())
-                # Skip past opening title slates (`-ss start_sec` when clip is long enough, fallback 0) and loop 18s
-                for ss in (str(start_sec), "0"):
-                    try:
-                        cmd = [
-                            mv.FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
-                            "-ss", ss, "-stream_loop", "-1", "-i", str(raw_path),
-                            "-t", "18",
-                            "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
-                            "-r", "30",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
-                            "-an", "-movflags", "+faststart", str(dest),
-                        ]
-                        subprocess.run(cmd, check=True)
-                        if dest.exists() and dest.stat().st_size > 100000:
-                            break
-                    except Exception:
-                        dest.unlink(missing_ok=True)
+                ok = _normalize_video_clip(raw_path, dest, start_sec=start_sec)
                 raw_path.unlink(missing_ok=True)
-                if dest.exists() and dest.stat().st_size > 100000:
+                if ok:
                     print(f"  [video] {dest.name} <- archive.org/{ident} ({dest.stat().st_size // 1024} KB)")
                     return True
             except Exception:
@@ -142,7 +203,14 @@ def resolve_media(scene: dict) -> dict | None:
         return obj
     if kind == "video":
         mp4 = MEDIA_DIR / f"{slug}.mp4"
-        if fetch_archive_video(query, mp4, archive_id=mq.get("archiveId"), start_sec=int(mq.get("clipStartSec", 10))):
+        archive_id = mq.get("archiveId")
+        clip_start = int(mq.get("clipStartSec", 10))
+        got_video = (
+            fetch_archive_video(query, mp4, archive_id=archive_id, start_sec=clip_start)
+            if archive_id
+            else (fetch_pixabay_video(query, mp4) or fetch_archive_video(query, mp4, start_sec=clip_start))
+        )
+        if got_video:
             return pack({"type": "video", "src": f"docu/media/{mp4.name}", "startSec": 0, "credit": credit})
         fb_q = mq.get("fallbackQuery") or query
         jpg = MEDIA_DIR / f"{slugify(fb_q)}.jpg"
@@ -170,13 +238,19 @@ def main():
     parser.add_argument("--no-render", action="store_true")
     parser.add_argument("--voice-ref", default=None, help="Voice preset (noir_deep | investigator_crisp) or path to reference audio")
     parser.add_argument("--out-slug", default=None, help="Override output file slug (e.g. knight_docu_3min_noir_deep)")
+    parser.add_argument("--composition", default=None, choices=["DocuEngine", "ClinicalEditorialEngine"], help="Remotion composition id")
     args = parser.parse_args()
 
     script_path = ROOT / args.script
     script = json.loads(script_path.read_text(encoding="utf-8"))
     slug = args.out_slug or script.get("slug") or script_path.stem
-    voice = script.get("voice", "am_michael")
-    voice_ref = args.voice_ref or script.get("voiceRef")
+    composition = (
+        args.composition
+        or script.get("composition")
+        or ("ClinicalEditorialEngine" if script.get("theme") == "clinical_editorial" else os.environ.get("DOCU_COMPOSITION", "DocuEngine"))
+    )
+    voice = script.get("voice", os.environ.get("DOCU_VOICE", "am_michael"))
+    voice_ref = args.voice_ref or script.get("voiceRef") or os.environ.get("DOCU_VOICE_REF") or None
     if voice_ref:
         voice_ref = VOICE_PRESETS.get(voice_ref, voice_ref)
     raw_scenes = script["scenes"]
@@ -202,7 +276,7 @@ def main():
             print(f"Synthesizing cloned narration ({len(full_text.split())} words) from {ref_path.name} with Chatterbox...")
             blocks_json = DOCU_DIR / f"{slug}_{text_hash}_blocks.json"
             blocks_json.write_text(json.dumps([s["text"].strip() for s in raw_scenes], indent=2), encoding="utf-8")
-            venv_cb = Path(r"C:\Users\phama\.venvs\voice-clone\Scripts\python.exe")
+            venv_cb = Path(os.environ.get("VOICE_CLONE_PYTHON", r"C:\Users\phama\.venvs\voice-clone\Scripts\python.exe"))
             cb_python = sys.executable if importlib.util.find_spec("chatterbox") is not None else str(venv_cb)
             subprocess.run([cb_python, str(ROOT / "tts_chatterbox.py"), str(ref_path), str(blocks_json), str(wav_path)], check=True)
             audio, _ = sf.read(wav_path, dtype="float32")
@@ -326,6 +400,7 @@ def main():
 
     manifest = {
         "title": script["title"],
+        **({"theme": script["theme"]} if script.get("theme") else {}),
         "fps": FPS,
         "durationInFrames": total_frames,
         "audio": f"docu/{wav_path.name}",
@@ -345,11 +420,15 @@ def main():
 
     chapters = [f"{fmt_ts(starts[c['scene']])} {c['title']}" for c in script.get("chapters", []) if 0 <= c.get("scene", -1) < len(starts)]
     facts = "\n".join(f"- {f}" for f in script.get("factCheck", []))
+    pinned = script.get(
+        "pinnedComment",
+        "Which failure in this chain surprised you most—leaving dead test code for 9 years, ignoring 97 alerts, or hitting rollback?",
+    )
     yt_pack = (
         f"TITLE:\n{script['title']}\n\n"
         f"DESCRIPTION:\n{script.get('description', '')}\n\nSources & Verification:\n{facts}\n\n"
         f"CHAPTERS:\n" + "\n".join(chapters) + "\n\n"
-        "PINNED COMMENT:\nWhich failure in this chain surprised you most—leaving dead test code for 9 years, ignoring 97 alerts, or hitting rollback?\n"
+        f"PINNED COMMENT:\n{pinned}\n"
     )
     (ROOT / "out" / f"{slug}_youtube.txt").write_text(yt_pack, encoding="utf-8")
     print(f"Built manifest: {total_frames / FPS:.1f}s ({total_frames} frames) | scenes={len(scenes_out)} | words={len(all_words)}")
@@ -368,8 +447,9 @@ def main():
         shell=(sys.platform == "win32"),
     )
     print(f"Rendered thumbnail: {thumb_out}")
+    print(f"Rendering video with composition: {composition}")
     subprocess.run(
-        remotion_cmd + ["render", "src/index.ts", "DocuEngine", str(out_mp4)],
+        remotion_cmd + ["render", "src/index.ts", composition, str(out_mp4)],
         cwd=ROOT,
         check=True,
         shell=(sys.platform == "win32"),
@@ -397,7 +477,7 @@ def main():
         ]
     for name, frm in preview_map:
         subprocess.run(
-            remotion_cmd + ["still", "src/index.ts", "DocuEngine", f"out/{name}", f"--frame={frm}"],
+            remotion_cmd + ["still", "src/index.ts", composition, f"out/{name}", f"--frame={frm}"],
             cwd=ROOT,
             check=True,
             shell=(sys.platform == "win32"),

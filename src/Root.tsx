@@ -4,11 +4,26 @@ import {Episode, EpisodeProps, overlapBefore, SceneData} from './Episode';
 import {Thumbnail, ThumbnailProps} from './Thumbnail';
 import {DocuPrototype, DocuPrototypeProps} from './DocuPrototype';
 import {DocuEngine, DocuManifest} from './DocuEngine';
+import {ClinicalEditorialEngine} from './ClinicalEditorialEngine';
 import {DocuThumbnail, DocuThumbnailProps} from './DocuThumbnail';
 import {ComicExplainer, ComicManifest} from './ComicExplainer';
 import {ComicThumbnail, ComicThumbnailProps} from './ComicThumbnail';
 import {ShortEpisode, ShortManifest} from './ShortEpisode';
 import {StylePreview1, StylePreview2, StylePreview3} from './StylePreviews';
+import {ClinicalEditorialDemo} from './ClinicalEditorialDemo';
+
+const loadDocuManifestMetadata = async ({props}: {props: DocuManifest}) => {
+	try {
+		const manifest = await fetch(staticFile('docu/manifest.json')).then((r) => r.json());
+		return {
+			fps: manifest.fps ?? 30,
+			durationInFrames: manifest.durationInFrames ?? 5400,
+			props: manifest as DocuManifest,
+		};
+	} catch {
+		return {props};
+	}
+};
 
 // Scenes and durations come from public/manifest.json, written by make_video.py.
 export const Root: React.FC = () => (
@@ -157,18 +172,26 @@ export const Root: React.FC = () => (
 					scenes: [],
 				} as DocuManifest
 			}
-			calculateMetadata={async ({props}) => {
-				try {
-					const manifest = await fetch(staticFile('docu/manifest.json')).then((r) => r.json());
-					return {
-						fps: manifest.fps ?? 30,
-						durationInFrames: manifest.durationInFrames ?? 5400,
-						props: manifest as DocuManifest,
-					};
-				} catch {
-					return {props};
-				}
-			}}
+			calculateMetadata={loadDocuManifestMetadata}
+		/>
+
+		<Composition
+			id="ClinicalEditorialEngine"
+			component={ClinicalEditorialEngine}
+			width={1920}
+			height={1080}
+			fps={30}
+			durationInFrames={5400}
+			defaultProps={
+				{
+					title: 'Clinical Editorial Investigation',
+					fps: 30,
+					durationInFrames: 5400,
+					audio: 'docu/narration_3min.wav',
+					scenes: [],
+				} as DocuManifest
+			}
+			calculateMetadata={loadDocuManifestMetadata}
 		/>
 
 		<Composition
@@ -362,6 +385,15 @@ export const Root: React.FC = () => (
 		<Composition
 			id="StylePreview3"
 			component={StylePreview3}
+			width={1280}
+			height={720}
+			fps={30}
+			durationInFrames={360}
+		/>
+
+		<Composition
+			id="ClinicalEditorialDemo"
+			component={ClinicalEditorialDemo}
 			width={1280}
 			height={720}
 			fps={30}
