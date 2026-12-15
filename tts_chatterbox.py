@@ -22,6 +22,9 @@ def prepare_ref_wav(src: Path, dest: Path) -> None:
 
 
 def synthesize(ref_wav: Path, blocks: list[str], device: str) -> np.ndarray:
+    import perth
+    if getattr(perth, "PerthImplicitWatermarker", None) is None:
+        perth.PerthImplicitWatermarker = perth.DummyWatermarker
     print(f"[chatterbox] Loading model on device={device} ({len(blocks)} blocks)...")
     model = ChatterboxTTS.from_pretrained(device=device)
     breath = np.zeros(int(0.25 * TARGET_SR), dtype=np.float32)
