@@ -1,0 +1,616 @@
+{
+  "title": "Why Every Phone Ping Feels Like an Emergency | The Notification Stress Trap",
+  "theme": "hybrid_logically_clinical",
+  "editStyle": "vox_paper",
+  "composition": "DocuEngine",
+  "slug": "notification_stress_trap",
+  "voice": "am_michael",
+  "voiceRef": "voices/voice_vip1.mp3",
+  "pinnedComment": "How many notifications do you get before lunch—and have you tried batching alerts or turning off red badges yet?",
+  "description": "The average smartphone owner receives nearly 96 notifications or unlocks their phone almost 100 times a day. Research shows even hearing a single two-second buzz—without ever unlocking the screen—damages complex focus almost as severely as answering a live phone call. Using everyday analogies alongside FSU, UBC, and UCI research, this investigation explains why tiny red badges trigger real stress hormones and how scheduled batching restores calm focus.",
+  "factCheck": [
+    "Cary Stothart, Ainsley Mitchum & Courtney Yehnert, Journal of Experimental Psychology: Human Perception and Performance (2015): Simply receiving a notification without touching the phone increased attention-task errors roughly threefold—nearly matching actually answering a call or text.",
+    "Kostadin Kushlev, Jason Proulx & Elizabeth W. Dunn, CHI (2016): Two-week UBC field experiment showed smartphone alerts measurably increased inattention and hyperactivity symptoms compared to keeping notifications silenced.",
+    "Michelle Drouin, Daren H. Kaiser & Daniel A. Miller, Computers in Human Behavior (2012): 'Phantom vibration syndrome' reported by ~89% of surveyed undergraduates.",
+    "Nick Fitz, Kostadin Kushlev, Rory Jagannathan, Terrence Lewis, Devang Paliwal & Dan Ariely, Computers in Human Behavior (2019): Batching smartphone notifications into three scheduled deliveries per day lowered perceived stress and boosted mood compared to constant instant alerts."
+  ],
+  "chapters": [
+    { "title": "The Tiny Buzz That Breaks Flow", "scene": 0 },
+    { "title": "Act I — The Toast Smoke Alarm", "scene": 4 },
+    { "title": "Act II — 96 Knocks on Your Door", "scene": 12 },
+    { "title": "Act III — The Phantom Pocket Buzz", "scene": 20 },
+    { "title": "Act IV — Hijacking Your Calendar", "scene": 29 },
+    { "title": "Act V — Moving the Mailbox Outside", "scene": 34 }
+  ],
+  "thumbnail": {
+    "layout": "editorial_split",
+    "badge": "TECH DISEASE SERIES",
+    "headline": "96 PINGS",
+    "subline": "A DAY ON HIGH ALERT",
+    "proof": "1 BUZZ HURTS FOCUS LIKE A CALL",
+    "centerPhotoSrc": "docu/media/person_checking_smartphone.jpg"
+  },
+  "scenes": [
+    {
+      "kind": "broll_lower_third",
+      "mood": "tense",
+      "sfx": "boom",
+      "eyebrow": "THE MICRO-INTERRUPTION",
+      "headline": "IT TAKES ONE SECOND TO PING.",
+      "subline": "THE COST TO YOUR NERVOUS SYSTEM LASTS ALL DAY.",
+      "mediaQuery": {
+        "type": "video",
+        "query": "smartphone vibrating wooden desk",
+        "fallbackQuery": "mobile phone lighting up desk"
+      },
+      "text": "You are finally settled into your work when your phone lights up on the corner of your desk. You do not even unlock it. It is just a pizza coupon or a group-chat meme—yet something inside your shoulders tightens instantly."
+    },
+    {
+      "kind": "split_screen",
+      "mood": "tense",
+      "cutCues": ["peaceful desk"],
+      "leftLabel": "QUIET FOCUS",
+      "rightLabel": "ALERT LOOP",
+      "mediaListQueries": [
+        { "type": "video", "query": "calm desk reading coffee", "fallbackQuery": "quiet morning notebook coffee" },
+        { "type": "video", "query": "woman distracted phone office", "fallbackQuery": "office worker checking phone" }
+      ],
+      "text": "On one side is a peaceful desk where an hour of solid thinking feels effortless. On the other is a steady drip of little chimes, vibrations, and red dots—leaving people exhausted at five p.m. even when they barely stood up from their chair."
+    },
+    {
+      "kind": "stat_over_broll",
+      "mood": "tense",
+      "cueWord": "ninety-six times",
+      "stat": "96 PINGS",
+      "headline": "AVERAGE DAILY PHONE CHECKS & ALERTS",
+      "subline": "NEARLY ONCE EVERY TEN WAKING MINUTES",
+      "mediaQuery": {
+        "type": "video",
+        "query": "crowded commuters holding phones",
+        "fallbackQuery": "subway riders checking mobiles"
+      },
+      "text": "Across surveys of modern smartphone users, the average person checks their device or fields alerts roughly ninety-six times every single day—once roughly every ten minutes from morning coffee until midnight."
+    },
+    {
+      "kind": "quote_overlay",
+      "mood": "mystery",
+      "cueWord": "pick up",
+      "source": "STOTHART ET AL. • FLORIDA STATE UNIVERSITY (2015)",
+      "excerpt": "Simply hearing or feeling a notification—without ever picking up the phone—disrupted performance nearly as much as answering an actual call or replying to a text.",
+      "highlight": "without ever picking up the phone",
+      "highlightColor": "yellow",
+      "mediaQuery": {
+        "type": "video",
+        "query": "person ignoring ringing phone",
+        "fallbackQuery": "cell phone glowing table"
+      },
+      "text": "And psychologists uncovered a surprising twist: you do not even have to pick up the phone to pay the price. Simply knowing an unread alert just arrived breaks your concentration almost as badly as answering a live call."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["smoke alarm"],
+      "text": "To see why a harmless pizza coupon feels urgent, picture your kitchen smoke alarm screaming at full volume just because you slightly browned a slice of toast. The sound was built for house fires—your nervous system reacts before your logic catches up.",
+      "mediaListQueries": [
+        { "type": "video", "query": "toaster burning bread smoke", "fallbackQuery": "kitchen toast smoke morning" },
+        { "type": "video", "query": "kitchen alarm flashing ceiling", "fallbackQuery": "smoke detector ceiling house" }
+      ]
+    },
+    {
+      "kind": "broll_lower_third",
+      "mood": "mystery",
+      "eyebrow": "ACT I  •  THE EVOLUTIONARY MISMATCH",
+      "headline": "YOUR SURVIVAL WIRING CAN'T TELL PING FROM DANGER.",
+      "subline": "ANCIENT CORTISOL SPIKES FOR TRIVIAL MESSAGES",
+      "mediaQuery": {
+        "type": "video",
+        "query": "forest campfire evening night",
+        "fallbackQuery": "night woods quiet wilderness"
+      },
+      "text": "For almost all of human history, a sudden crisp sound or flash of red meant only one thing: pay attention immediately or get hurt. Your brain evolved an automatic alert circuit—one that triggers before you even read a single word."
+    },
+    {
+      "kind": "split_screen",
+      "mood": "tense",
+      "cutCues": ["red dot"],
+      "leftLabel": "LOW-PRIORITY DATA",
+      "rightLabel": "EMERGENCY RED",
+      "mediaListQueries": [
+        { "type": "video", "query": "paper mail envelope table", "fallbackQuery": "postal letters wooden desk" },
+        { "type": "video", "query": "ambulance siren flashing lights", "fallbackQuery": "red warning light emergency" }
+      ],
+      "text": "Software designers knew this instinct well. That is why unread badges across almost every app are painted bright emergency red instead of soft gray or calm blue. That tiny red dot tricks an ancient alarm system into treating casual chatter like urgent news."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["unknown"],
+      "text": "And because every envelope on your screen hides a mystery—it could be your boss, a bank warning, an old friend, or a half-price delivery code—your brain refuses to ignore the unknown until you open it.",
+      "mediaListQueries": [
+        { "type": "video", "query": "opening smartphone message screen", "fallbackQuery": "reading text message close up" },
+        { "type": "video", "query": "worried man checking phone", "fallbackQuery": "anxious person staring screen" }
+      ]
+    },
+    {
+      "kind": "expected_vs_reality",
+      "style": "clinical",
+      "mood": "tense",
+      "sfx": "whoosh",
+      "cueWord": "false alarms",
+      "eyebrow": "ACT I  •  THE TOAST SMOKE ALARM",
+      "headline": "What Your Brain Expects vs. What Arrives on Screen",
+      "glossary": {
+        "term": "ORIENTING RESPONSE",
+        "definition": "An involuntary reflex where sudden sounds or flashing visuals pull human attention away from whatever task you were doing."
+      },
+      "left": {
+        "tag": "WHAT THE BRAIN EXPECTS",
+        "title": "A GENUINE EMERGENCY",
+        "steps": [
+          "Sudden sharp chime breaks quiet air",
+          "Bright red marker demands action",
+          "Stress chemistry sharpens alertness",
+          "Problem gets solved and alarm shuts off"
+        ],
+        "verdict": "BUILT FOR RARE CRISES",
+        "status": "ok"
+      },
+      "right": {
+        "tag": "WHAT ACTUALLY PINGS",
+        "title": "96 MINI FALSE ALARMS",
+        "steps": [
+          "Coupon, like, or meme triggers chime",
+          "Red badge stays glowing in corner",
+          "Stress signal fires with no physical release",
+          "Next ping hits before heart rate settles"
+        ],
+        "verdict": "CHRONIC LOW-GRADE TENSION",
+        "status": "fail"
+      },
+      "text": "When an alarm only goes off once a month, your heart rate spikes, you handle the crisis, and everything cools down. When your phone stages ninety-six false alarms a day, the alarm bell never really stops ringing."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["adrenaline"],
+      "text": "Your body dumps tiny sips of adrenaline and cortisol for an email you cannot even answer while driving. Sitting still in traffic with an alert brain leaves all that alert chemistry sloshing around with nowhere to go.",
+      "mediaListQueries": [
+        { "type": "video", "query": "driver stuck city traffic", "fallbackQuery": "hands steering wheel traffic" },
+        { "type": "video", "query": "person deep breath stressful desk", "fallbackQuery": "tired worker rubbing forehead" }
+      ]
+    },
+    {
+      "kind": "stat_over_broll",
+      "mood": "tense",
+      "cueWord": "zero physical outlet",
+      "stat": "96X / DAY",
+      "headline": "MICRO-SPIKES WITH ZERO PHYSICAL OUTLET",
+      "subline": "UNRESOLVED CURIOSITY KEEPS CORTISOL ELEVATED",
+      "mediaQuery": {
+        "type": "video",
+        "query": "office glass building busy lobby",
+        "fallbackQuery": "workers walking modern hallway"
+      },
+      "text": "Over weeks and months, those ninety-six tiny spikes with zero physical outlet turn normal afternoons into chronic background exhaustion—making even simple decisions feel surprisingly heavy."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["lottery"],
+      "text": "Think about why we keep opening the lock screen anyway. Ninety-four times out of ninety-six, the alert is boring junk mail or a group joke. Yet two times out of ninety-six, it brings exciting news from someone you love—and that tiny random lottery keeps you hooked.",
+      "mediaListQueries": [
+        { "type": "video", "query": "opening wrapped cardboard box", "fallbackQuery": "unboxing surprise parcel hands" },
+        { "type": "video", "query": "woman smiling phone good news", "fallbackQuery": "happy young woman smartphone" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["knocked"],
+      "text": "Imagine trying to write a clean budget report if someone walked up and knocked loudly on your office door every ten minutes. Even if you shouted 'come back later' through the wood, half your morning would still lie in pieces.",
+      "mediaListQueries": [
+        { "type": "video", "query": "knocking wooden office door", "fallbackQuery": "hand knocking closed door" },
+        { "type": "video", "query": "messy financial papers spreadsheet", "fallbackQuery": "reviewing printed reports desk" }
+      ]
+    },
+    {
+      "kind": "web_card",
+      "style": "clinical",
+      "mood": "tense",
+      "cueWord": "three times",
+      "source": "STOTHART ET AL. • J. EXPERIMENTAL PSYCHOLOGY (2015)",
+      "date": "212 PARTICIPANTS • ATTENTION TEST",
+      "headline": "Ignoring a Buzz Hurts Almost as Much as Answering It",
+      "excerpt": "Participants who received a brief alert without looking at their phone were roughly three times more likely to make mistakes on a demanding focus task than quiet controls.",
+      "highlight": "three times more likely to make mistakes",
+      "highlightColor": "red",
+      "mediaQuery": {
+        "type": "video",
+        "query": "college students taking exam",
+        "fallbackQuery": "university lecture hall students"
+      },
+      "text": "In a twenty fifteen Florida State study, volunteers doing a tricky focus test were split into groups. Those whose phones merely buzzed untouched made roughly three times more errors—just wondering who messaged stole their mental bandwidth."
+    },
+    {
+      "kind": "stat_over_broll",
+      "mood": "tense",
+      "cueWord": "triple",
+      "stat": "3X ERRORS",
+      "headline": "MISTAKE RATE WHEN A SILENT BUZZ IS IGNORED",
+      "subline": "STOTHART ET AL. • UNOPENED NOTIFICATIONS STILL BREAK FLOW",
+      "mediaQuery": {
+        "type": "video",
+        "query": "accountant checking errors laptop",
+        "fallbackQuery": "man staring computer spreadsheet"
+      },
+      "text": "Think about that number: triple the mistakes, even when the volunteer kept strong willpower and never touched the screen. Resisting a ping still burns active brainpower."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["kitchen timer"],
+      "text": "It works like trying to read a mystery novel while a kitchen timer sits ticking loudly right beside your elbow. Part of your mind stays busy bracing for the bell rather than absorbing the paragraph.",
+      "mediaListQueries": [
+        { "type": "video", "query": "red kitchen timer ticking", "fallbackQuery": "cooking timer kitchen counter" },
+        { "type": "video", "query": "person struggling read book", "fallbackQuery": "reader distracted desk lamp" }
+      ]
+    },
+    {
+      "kind": "quote_overlay",
+      "mood": "mystery",
+      "cueWord": "hyperactive",
+      "source": "KUSHLEV ET AL. • UNIVERSITY OF BRITISH COLUMBIA (2016)",
+      "excerpt": "Participants keeping smartphone alerts active reported significantly higher levels of inattention and hyperactivity—both of which dropped sharply during silent weeks.",
+      "highlight": "higher levels of inattention and hyperactivity",
+      "highlightColor": "yellow",
+      "mediaQuery": {
+        "type": "video",
+        "query": "restless man tapping desk",
+        "fallbackQuery": "person fidgeting pen office"
+      },
+      "text": "Researchers at the University of British Columbia tested this in everyday life over two weeks. When adults kept notifications enabled, they reported measurable drops in focus and jumps in restless, hyperactive feelings."
+    },
+    {
+      "kind": "compare_bars",
+      "style": "clinical",
+      "mood": "tense",
+      "sfx": "whoosh",
+      "cueWord": "silent week",
+      "eyebrow": "ACT II  •  UBC FIELD EXPERIMENT",
+      "headline": "WHAT HAPPENED WHEN ALERTS WERE TURNED OFF",
+      "stat": "MEASURABLE CALM",
+      "subline": "SAME PEOPLE • SAME PHONES • ONLY ALERT SOUNDS CHANGED",
+      "compareBars": [
+        { "label": "ALERTS MAXIMIZED", "sub": "Instant Buzz & Popups", "value": 82, "display": "HIGH RESTLESSNESS", "accent": "red" },
+        { "label": "ALERTS SILENCED", "sub": "Checked on Own Schedule", "value": 34, "display": "CALM & FOCUSED", "accent": "green" }
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "peaceful woman working garden",
+        "fallbackQuery": "relaxed coffee morning patio"
+      },
+      "text": "Notice what flipped during the silent week: nobody threw away their phone. They kept calling friends and checking messages—they simply stopped letting the device tap them on the shoulder first."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["calm butler"],
+      "text": "Instead of acting like a calm butler who holds your letters on a tray until lunch, modern alerts burst straight into every dinner conversation, meeting, and quiet walk—demanding an answer right now.",
+      "mediaListQueries": [
+        { "type": "video", "query": "friends dinner ignoring phone", "fallbackQuery": "restaurant dinner table phones" },
+        { "type": "video", "query": "business meeting distracted worker", "fallbackQuery": "conference room laptop ping" }
+      ]
+    },
+    {
+      "kind": "broll_lower_third",
+      "mood": "mystery",
+      "eyebrow": "THE INVISIBLE COST",
+      "headline": "NOTIFICATIONS STEAL INITIATIVE BEFORE YOU CHOOSE.",
+      "subline": "OTHERS' PRIORITIES DECIDE YOUR NEXT MINUTE",
+      "mediaQuery": {
+        "type": "video",
+        "query": "calendar planner pen hands",
+        "fallbackQuery": "daily planner notebook pen"
+      },
+      "text": "Every alert hands control of your next five minutes to whoever pushed 'send'—whether that is a co-worker, a newsletter bot, or a shopping app running a flash sale."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["hallucinate"],
+      "text": "Keep an alert machine pressed against your leg long enough and something eerie starts happening: your brain begins to hallucinate vibrations that never happened at all.",
+      "mediaListQueries": [
+        { "type": "video", "query": "hand reaching jeans pocket", "fallbackQuery": "pulling phone out pocket" },
+        { "type": "video", "query": "empty dark smartphone screen", "fallbackQuery": "blank phone display table" }
+      ]
+    },
+    {
+      "kind": "stat_over_broll",
+      "mood": "tense",
+      "cueWord": "nine out of ten",
+      "stat": "89% FELT IT",
+      "headline": "PHANTOM VIBRATION SYNDROME IN SURVEYED USERS",
+      "subline": "DROUIN ET AL. • NERVES MISFIRE FROM CONSTANT ANTICIPATION",
+      "mediaQuery": {
+        "type": "video",
+        "query": "university campus walking students",
+        "fallbackQuery": "students walking sidewalk phones"
+      },
+      "text": "Survey studies found nearly nine out of ten heavy phone users regularly experience phantom vibration syndrome—feeling a distinct buzz against their thigh, pulling out the phone, and finding a completely blank screen."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["doorbell"],
+      "text": "It is like waiting eagerly all afternoon for an important delivery. Every slight creak of the floorboards or gust of wind outside makes you swear you just heard the doorbell chime, even when the porch is empty.",
+      "mediaListQueries": [
+        { "type": "video", "query": "empty front porch house", "fallbackQuery": "wooden front door doorbell" },
+        { "type": "video", "query": "person peering out blinds", "fallbackQuery": "looking out window blinds" }
+      ]
+    },
+    {
+      "kind": "split_screen",
+      "mood": "tense",
+      "cutCues": ["false alarms"],
+      "leftLabel": "PHANTOM TWITCH",
+      "rightLabel": "ZERO MESSAGES",
+      "mediaListQueries": [
+        { "type": "video", "query": "checking pocket walking street", "fallbackQuery": "man checking jeans pocket" },
+        { "type": "video", "query": "locked smartphone clock screen", "fallbackQuery": "phone lock screen empty" }
+      ],
+      "text": "When your skin and nervous system expect dozens of alerts every day, even the normal brush of cotton jeans against your leg gets misread as a social signal. Your body becomes tuned to false alarms."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["four thousand"],
+      "text": "Think of a car parked in a driveway whose driver holds the gas pedal at four thousand revolutions per minute all afternoon. The car never drives anywhere, yet the engine burns fuel and wears down faster.",
+      "mediaListQueries": [
+        { "type": "video", "query": "car dashboard rpm gauge", "fallbackQuery": "speedometer car engine revving" },
+        { "type": "video", "query": "parked car idling exhaust", "fallbackQuery": "modern sedan driveway idle" }
+      ]
+    },
+    {
+      "kind": "loss_chart",
+      "style": "clinical",
+      "mood": "tense",
+      "cueWord": "late afternoon",
+      "text": "Trace how daily interruption load wears focus down from nine a.m. to late afternoon: a rested morning mind loses crisp clarity with every batch of unfiltered pings, hitting mental fog well before evening.",
+      "eyebrow": "ACT III  •  CUMULATIVE ALERT FATIGUE",
+      "headline": "FOCUS RESERVE ACROSS A 96-PING WORKDAY",
+      "stat": "-62% CLARITY",
+      "unit": "%",
+      "points": [
+        { "x": "9 AM", "y": 95, "label": "95% Sharp" },
+        { "x": "11 AM", "y": 72, "label": "72%" },
+        { "x": "2 PM", "y": 51, "label": "51%", "alert": true },
+        { "x": "5 PM", "y": 33, "label": "33% Fog", "alert": true }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["fridge"],
+      "text": "Every single ping forces a tiny yes-or-no verdict: answer now, save for later, swipe away, or mute. Making ninety-six miniature choices drains your mental fuel tank before dinner—which is why after a busy screen day, you stare into an open fridge too tired to cook anything healthy.",
+      "mediaListQueries": [
+        { "type": "video", "query": "tired shopper grocery aisle", "fallbackQuery": "supermarket shelves confused customer" },
+        { "type": "video", "query": "person staring open refrigerator", "fallbackQuery": "open fridge kitchen night" }
+      ]
+    },
+    {
+      "kind": "quote_overlay",
+      "mood": "tense",
+      "cueWord": "always on",
+      "source": "OCCUPATIONAL STRESS RESEARCH",
+      "excerpt": "Being constantly reachable creates the biological feeling of never leaving the office—keeping evening stress hormones elevated hours after dinner.",
+      "highlight": "never leaving the office",
+      "highlightColor": "red",
+      "mediaQuery": {
+        "type": "video",
+        "query": "man checking email sofa night",
+        "fallbackQuery": "working laptop evening couch"
+      },
+      "text": "Even worse, always-on chat badges blur the line between work and home. Receiving one work message at eight p.m. pulls your nervous system straight back onto the clock hours after your shift ended."
+    },
+    {
+      "kind": "broll_lower_third",
+      "mood": "silence",
+      "eyebrow": "THE REAL TRAP",
+      "headline": "IT ISN'T ONE MESSAGE. IT IS THE EXPECTATION OF ONE.",
+      "subline": "HYPER-VIGILANCE NEVER POWERS DOWN",
+      "mediaQuery": {
+        "type": "video",
+        "query": "woman staring laptop dark desk",
+        "fallbackQuery": "night desk monitor glow"
+      },
+      "text": "That is why turning off your laptop is no longer enough—if your phone can still summon you in half a second, your nervous system never fully stands down from guard duty."
+    },
+    {
+      "kind": "timeline_zoom",
+      "style": "clinical",
+      "mood": "tense",
+      "sfx": "whoosh",
+      "cueWord": "everything",
+      "text": "Look at how fast this crept into daily life: push alerts launched in two thousand nine, bright red number badges followed right after, twenty seventeen brought instant work chats into pockets, and today everything from coffee shops to weather apps demands instant taps.",
+      "eyebrow": "ACT IV  •  HOW ALERTS TOOK OVER",
+      "headline": "FROM RARE URGENCY TO 96 DAILY TAPS",
+      "timelineEvents": [
+        { "time": "2009", "title": "PUSH ALERTS LAUNCH", "detail": "Built for urgent SMS & breaking messages when screen locked.", "severity": "warn" },
+        { "time": "2012", "title": "RED BADGE COUNTS", "detail": "Unread counters trigger urge to clear messy inbox dots.", "severity": "warn" },
+        { "time": "2017", "title": "ALWAYS-ON WORK CHAT", "detail": "Office expectations follow workers home after hours.", "severity": "critical" },
+        { "time": "TODAY", "title": "EVERY APP PINGS", "detail": "Shopping, games, and social feeds fight for lock screen.", "severity": "critical" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["dinner table"],
+      "text": "Watch any family dinner table on a Friday night. One phone buzzes, three heads instinctively glance downward, and a warm story gets cut off mid-sentence while everyone checks whose pocket made the noise.",
+      "mediaListQueries": [
+        { "type": "video", "query": "family dinner table smartphone", "fallbackQuery": "parents kids kitchen dinner" },
+        { "type": "video", "query": "conversation interrupted phone", "fallbackQuery": "two friends cafe mobile alert" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["delivery discount"],
+      "text": "And most of those pings were never written by a friend at all. Marketing teams specifically schedule promo notifications at five p.m. commutes and nine p.m. couch hours—borrowing the urgency of a human text just to advertise a delivery discount.",
+      "mediaListQueries": [
+        { "type": "video", "query": "online shopping app smartphone", "fallbackQuery": "credit card phone shopping" },
+        { "type": "video", "query": "commuters evening train phones", "fallbackQuery": "evening bus passengers mobiles" }
+      ]
+    },
+    {
+      "kind": "split_screen",
+      "mood": "tense",
+      "cutCues": ["calm reply"],
+      "leftLabel": "REAL CONVERSATION",
+      "rightLabel": "BOT PROMO NOISE",
+      "mediaListQueries": [
+        { "type": "video", "query": "friends smiling cafe talk", "fallbackQuery": "warm coffee shop chat" },
+        { "type": "video", "query": "scrolling spam notifications screen", "fallbackQuery": "phone cluttered notifications" }
+      ],
+      "text": "When spam promotions and true human friends share the exact same chime, sound, and lock-screen spot, your brain treats every promo alert with the emotional weight of a loved one calling—leaving zero energy for a calm reply later."
+    },
+    {
+      "kind": "broll_lower_third",
+      "mood": "mystery",
+      "eyebrow": "TECH DISEASE SERIES",
+      "headline": "ENJOY CLEAR, CALM BREAKDOWNS LIKE THIS?",
+      "subline": "SUBSCRIBE BELOW — NOW LET'S SEE HOW TO FIX IT",
+      "mediaQuery": {
+        "type": "video",
+        "query": "man writing notes quiet desk",
+        "fallbackQuery": "clean wooden desk lamp"
+      },
+      "text": "If you enjoy breakdowns that turn messy tech habits into plain everyday sense, subscribe below so you catch the next episode. Now, how do you get your calm back without throwing away your smartphone?"
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["mailbox"],
+      "text": "Think about regular paper mail. Nobody nails their mailbox straight onto their forehead so every flyer slaps them across the eyes the second the carrier drops it off. You keep the mailbox out by the driveway and check it once a day.",
+      "mediaListQueries": [
+        { "type": "video", "query": "house mailbox driveway morning", "fallbackQuery": "suburban home postbox grass" },
+        { "type": "video", "query": "collecting letters postbox hand", "fallbackQuery": "opening mailbox paper envelopes" }
+      ]
+    },
+    {
+      "kind": "web_card",
+      "style": "clinical",
+      "mood": "sad",
+      "cueWord": "three scheduled",
+      "source": "FITZ ET AL. • COMPUTERS IN HUMAN BEHAVIOR (2019)",
+      "date": "DUKE / ARIELY BATCHING TRIAL",
+      "headline": "Checking Messages in 3 Daily Batches Cuts Stress",
+      "excerpt": "People whose notifications arrived in three scheduled batches per day felt significantly less stressed, more attentive, and more in control than those receiving instant alerts.",
+      "highlight": "three scheduled batches per day",
+      "highlightColor": "yellow",
+      "mediaQuery": {
+        "type": "video",
+        "query": "calm morning tea garden",
+        "fallbackQuery": "relaxed woman drinking tea"
+      },
+      "text": "Researchers tested this exact mailbox rule with Dan Ariely in two thousand nineteen. Volunteers whose pings arrived in just three scheduled batches a day felt calmer, slept better, and surprisingly worried less about missing out than people getting constant instant chimes."
+    },
+    {
+      "kind": "split_screen",
+      "mood": "sad",
+      "cutCues": ["batching"],
+      "leftLabel": "INSTANT PING CHAOS",
+      "rightLabel": "3 DAILY BATCHES",
+      "mediaListQueries": [
+        { "type": "video", "query": "overwhelmed woman desk papers", "fallbackQuery": "stressed worker holding head" },
+        { "type": "video", "query": "happy man finishing laptop work", "fallbackQuery": "calm developer smiling office" }
+      ],
+      "text": "Look at the contrast: instant delivery tricks you into reacting piecemeal ninety-six times. Batching lets you answer the exact same number of real messages in three focused fifteen-minute blocks—with unbroken peace in between."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["unread badge"],
+      "text": "Even changing tiny phone settings works immediately. Turn off lock-screen previews and sound chimes for every app except real phone calls from family. Switch off red unread badge numbers so an icon never shouts at you while you open maps or a timer.",
+      "mediaListQueries": [
+        { "type": "video", "query": "turning off smartphone settings", "fallbackQuery": "hand adjusting phone settings" },
+        { "type": "video", "query": "phone silent mode wooden table", "fallbackQuery": "quiet desk smartphone face up" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["favorite-contacts"],
+      "text": "People often fear missing a real family crisis if they silence their device. That takes thirty seconds to solve: use your phone's favorite-contacts override so urgent calls from parents, kids, or your partner always ring loudly, while every group chat stays quiet until you look.",
+      "mediaListQueries": [
+        { "type": "video", "query": "smiling mother daughter video call", "fallbackQuery": "happy family phone call" },
+        { "type": "video", "query": "person hiking peaceful mountain", "fallbackQuery": "hiker calm nature trail" }
+      ]
+    },
+    {
+      "kind": "swiss_cheese",
+      "style": "clinical",
+      "mood": "sad",
+      "sfx": "whoosh",
+      "eyebrow": "ACT V  •  CALM SETTINGS CHECKLIST",
+      "headline": "FOUR MOVES THAT SILENCE THE 96-PING ALARM",
+      "layers": [
+        { "title": "STEP 01 • HUMANS ONLY", "sub": "Allow chimes only for live calls & family favorites." },
+        { "title": "STEP 02 • KILL RED DOTS", "sub": "Disable unread red badge numbers on all apps." },
+        { "title": "STEP 03 • BATCH AT 3 TIMES", "sub": "Check group chats at 10 AM, 2 PM, and 6 PM." },
+        { "title": "STEP 04 • SLEEP SCHEDULE", "sub": "Auto Do-Not-Disturb from 9 PM to 7 AM daily." }
+      ],
+      "text": "Four tiny phone switches fix ninety percent of notification stress: allow sounds only for real human calls, delete every red unread badge, check messages in three daily batches, and lock night Do-Not-Disturb on automatically."
+    },
+    {
+      "kind": "broll_lower_third",
+      "mood": "sad",
+      "eyebrow": "THE FIRST QUIET AFTERNOON",
+      "headline": "NOTICE HOW FAST YOUR SHOULDERS DROP BY DAY THREE.",
+      "subline": "NO MORE CHASING PHANTOM PINGS",
+      "mediaQuery": {
+        "type": "video",
+        "query": "man relaxing balcony sunset",
+        "fallbackQuery": "peaceful sunset porch coffee"
+      },
+      "text": "Give those settings three days. The first afternoon feels strangely silent—then by day three, your shoulders drop, your reading deepens, and you stop feeling pulled around by a piece of glass."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["first two hours"],
+      "text": "Imagine claiming just the first two hours of your morning back. With notifications parked quietly outside your workspace, a project that used to drag miserably until midnight wraps up neatly before lunch—leaving your evenings free for real life offline.",
+      "mediaListQueries": [
+        { "type": "video", "query": "morning writer wooden study", "fallbackQuery": "fountain pen notebook morning light" },
+        { "type": "video", "query": "runner sunrise nature park", "fallbackQuery": "outdoor morning exercise jog" }
+      ]
+    },
+    {
+      "kind": "kinetic_statement",
+      "mood": "sad",
+      "cutCues": ["siren"],
+      "lines": [
+        "YOUR PHONE IS A MAILBOX.",
+        "STOP WEARING IT LIKE A SIREN."
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "warm sunlight window curtains",
+        "fallbackQuery": "sunlight clean living room"
+      },
+      "text": "Your phone was supposed to be a quiet mailbox in your pocket—not a flashing emergency siren strapped to your attention every waking hour."
+    },
+    {
+      "kind": "title_card",
+      "mood": "sad",
+      "text": "Silencing daytime pings calms your focus—but what happens at night when glowing screens trick your body clock into thinking midnight is noon? Watch that episode next.",
+      "mediaQuery": {
+        "type": "video",
+        "query": "moonlight night city skyline",
+        "fallbackQuery": "quiet starry sky midnight"
+      },
+      "eyebrow": "TECH DISEASE SERIES  •  WATCH NEXT",
+      "headline": "THE NOTIFICATION STRESS TRAP",
+      "subline": "WHY MIDNIGHT SCREENS CAUSE SOCIAL JETLAG NEXT"
+    }
+  ]
+}

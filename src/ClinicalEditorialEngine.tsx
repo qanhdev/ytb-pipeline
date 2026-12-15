@@ -18,6 +18,7 @@ import {noise2D} from '@remotion/noise';
 import {loadFont as loadNewsreader} from '@remotion/google-fonts/Newsreader';
 import {loadFont as loadIBMPlexMono} from '@remotion/google-fonts/IBMPlexMono';
 import type {DocuManifest, DocuMedia, DocuScene} from './DocuEngine';
+import {type EditStyleId, getEditStyle} from './editStyles';
 
 const {fontFamily: FONT_SERIF} = loadNewsreader('normal', {
 	weights: ['400', '600', '700'],
@@ -2163,14 +2164,31 @@ export const ClinicalEditorialSceneWrapper: React.FC<{
 	sceneIndex: number;
 	totalScenes: number;
 	title: string;
-}> = ({scene, sceneIndex, totalScenes: _totalScenes, title: _title}) => {
+	editStyle?: EditStyleId;
+}> = ({scene, sceneIndex, totalScenes: _totalScenes, title: _title, editStyle}) => {
 	const localFrame = useCurrentFrame();
 	const globalFrame = (scene.from || 0) + localFrame;
+	const styleCfg = getEditStyle(editStyle);
 	const driftX = noise2D('ce-rostrum-x', globalFrame * 0.012, 0) * 3.5;
 	const driftY = noise2D('ce-rostrum-y', 0, globalFrame * 0.012) * 2.5;
 
 	return (
-		<AbsoluteFill style={{backgroundColor: PALETTE.paper, overflow: 'hidden'}}>
+		<AbsoluteFill
+			style={
+				{
+					backgroundColor: styleCfg.paperBg,
+					overflow: 'hidden',
+					'--ce-paper': styleCfg.paperBg,
+					'--ce-card': styleCfg.paperCard,
+					'--ce-ink': styleCfg.paperInk,
+					'--ce-accent': styleCfg.paperAccent,
+					'--ce-highlight': styleCfg.highlightBg,
+				} as React.CSSProperties
+			}
+		>
+			{editStyle && editStyle !== 'logically_hybrid' ? (
+				<div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 6, backgroundColor: styleCfg.paperAccent, zIndex: 35}} />
+			) : null}
 			<AbsoluteFill style={{transform: `translate(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px)`}}>
 				{renderClinicalScene(scene, sceneIndex === 0)}
 			</AbsoluteFill>
@@ -2181,11 +2199,13 @@ export const ClinicalEditorialSceneWrapper: React.FC<{
 
 export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 	title: _title,
+	editStyle,
 	audio,
 	durationInFrames,
 	scenes,
 }) => {
 	const frame = useCurrentFrame();
+	const styleCfg = getEditStyle(editStyle);
 
 	const driftX = noise2D('ce-rostrum-x', frame * 0.012, 0) * 3.5;
 	const driftY = noise2D('ce-rostrum-y', 0, frame * 0.012) * 2.5;
@@ -2203,7 +2223,22 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 	}
 
 	return (
-		<AbsoluteFill style={{backgroundColor: PALETTE.paper, overflow: 'hidden'}}>
+		<AbsoluteFill
+			style={
+				{
+					backgroundColor: styleCfg.paperBg,
+					overflow: 'hidden',
+					'--ce-paper': styleCfg.paperBg,
+					'--ce-card': styleCfg.paperCard,
+					'--ce-ink': styleCfg.paperInk,
+					'--ce-accent': styleCfg.paperAccent,
+					'--ce-highlight': styleCfg.highlightBg,
+				} as React.CSSProperties
+			}
+		>
+			{editStyle && editStyle !== 'logically_hybrid' ? (
+				<div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 6, backgroundColor: styleCfg.paperAccent, zIndex: 35}} />
+			) : null}
 			{audio ? <Audio src={staticFile(audio)} /> : null}
 
 			{musicRuns.map((run, i) => (

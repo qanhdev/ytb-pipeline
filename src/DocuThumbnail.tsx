@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 
 export type DocuThumbnailProps = {
-	layout?: 'fern_evidence' | 'forensic';
+	layout?: 'fern_evidence' | 'forensic' | 'editorial_split';
 	headline: string;
 	subline?: string;
 	badge?: string;
@@ -421,10 +421,96 @@ const FernEvidenceThumbnail: React.FC<DocuThumbnailProps> = ({
 	);
 };
 
+const EditorialSplitThumbnail: React.FC<DocuThumbnailProps> = ({
+	headline = '47 SECONDS',
+	subline = 'YOUR NEW ATTENTION SPAN',
+	badge = 'INVESTIGATION',
+	proof,
+	mediaSrc,
+	centerPhotoSrc,
+}) => {
+	const photo = centerPhotoSrc || mediaSrc;
+	const len = headline.trim().length;
+	const headSize = len <= 7 ? 128 : len <= 12 ? 98 : 76;
+
+	return (
+		<AbsoluteFill style={{backgroundColor: '#F8F7F2', display: 'flex', flexDirection: 'row'}}>
+			<div
+				style={{
+					width: 680,
+					height: '100%',
+					padding: '54px 52px',
+					boxSizing: 'border-box',
+					display: 'flex',
+					flexDirection: 'column',
+					justifyContent: 'space-between',
+				}}
+			>
+				<div
+					style={{
+						alignSelf: 'flex-start',
+						fontFamily: MONO,
+						fontSize: 19,
+						fontWeight: 800,
+						letterSpacing: 2,
+						backgroundColor: '#111827',
+						color: '#FDE047',
+						padding: '8px 16px',
+					}}
+				>
+					{badge}
+				</div>
+
+				<div>
+					<div
+						style={{
+							fontFamily: BLACK_SANS,
+							fontSize: headSize,
+							lineHeight: 0.94,
+							letterSpacing: -3,
+							color: '#0F172A',
+							marginBottom: 22,
+						}}
+					>
+						{headline}
+					</div>
+					{subline ? (
+						<div style={{display: 'inline-block', backgroundColor: '#FDE047', padding: '10px 18px'}}>
+							<span style={{fontFamily: SANS, fontSize: 34, fontWeight: 900, color: '#111827', letterSpacing: -0.5}}>
+								{subline}
+							</span>
+						</div>
+					) : null}
+				</div>
+
+				{proof ? (
+					<div style={{fontFamily: MONO, fontSize: 22, fontWeight: 700, color: '#1D4ED8', borderTop: '3px solid #111827', paddingTop: 14}}>
+						{proof}
+					</div>
+				) : <div />}
+			</div>
+
+			<div style={{width: 6, height: '100%', backgroundColor: '#111827'}} />
+
+			<div style={{flex: 1, height: '100%', position: 'relative', overflow: 'hidden', backgroundColor: '#0F172A'}}>
+				{photo ? (
+					<Img
+						src={staticFile(photo)}
+						style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'contrast(1.08) saturate(1.05)'}}
+					/>
+				) : null}
+			</div>
+		</AbsoluteFill>
+	);
+};
+
 /**
- * Forensic Dark-Documentary 1280x720 Thumbnail (supports both `fern_evidence` real-photo style and `forensic` telemetry panel).
+ * Forensic Dark-Documentary 1280x720 Thumbnail (supports both `fern_evidence`, `editorial_split`, and `forensic` telemetry panel).
  */
 export const DocuThumbnail: React.FC<DocuThumbnailProps> = (props) => {
+	if (props.layout === 'editorial_split') {
+		return <EditorialSplitThumbnail {...props} />;
+	}
 	if ((props.layout ?? 'fern_evidence') === 'fern_evidence') {
 		return <FernEvidenceThumbnail {...props} />;
 	}

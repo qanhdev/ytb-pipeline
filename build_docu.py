@@ -22,6 +22,8 @@ DOCU_DIR = ROOT / "public" / "docu"
 MEDIA_DIR = DOCU_DIR / "media"
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 _MEDIA_IDS_PATH = MEDIA_DIR / ".media_ids.json"
+_LAST_STYLE_PATH = DOCU_DIR / ".last_video_style.json"
+EDIT_STYLES = ("logically_hybrid", "vox_paper", "cinema_split", "noir_dossier")
 FPS = int(os.environ.get("DOCU_FPS", "30"))
 MEDIA_WIDTH = int(os.environ.get("DOCU_MEDIA_WIDTH", "1280"))
 MEDIA_HEIGHT = int(os.environ.get("DOCU_MEDIA_HEIGHT", "720"))
@@ -341,6 +343,31 @@ def resolve_media_list(
     return items
 
 
+def resolve_edit_style(
+    slug: str,
+    explicit_style: str | None,
+    last_state_path: Path = _LAST_STYLE_PATH,
+) -> str:
+    """Pick or rotate editStyle so consecutive videos with different slugs never reuse the same preset."""
+    try:
+        last = json.loads(last_state_path.read_text(encoding="utf-8"))
+        if not isinstance(last, dict):
+            last = {}
+    except Exception:
+        last = {}
+    prev_slug = last.get("slug")
+    prev_style = last.get("editStyle")
+    if explicit_style:
+        if prev_slug and prev_slug != slug and prev_style == explicit_style:
+            print(f"[Style Audit] warning: editStyle={explicit_style!r} matches previous video ({prev_slug})")
+        return explicit_style
+    if prev_slug and prev_slug != slug and prev_style in EDIT_STYLES:
+        return EDIT_STYLES[(EDIT_STYLES.index(prev_style) + 1) % len(EDIT_STYLES)]
+    if prev_slug == slug and prev_style in EDIT_STYLES:
+        return prev_style
+    return EDIT_STYLES[0]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", nargs="?", default="scripts/docu/knight-capital-3min.json")
@@ -348,11 +375,14 @@ def main():
     parser.add_argument("--voice-ref", default=None, help="Voice preset (noir_deep | investigator_crisp) or path to reference audio")
     parser.add_argument("--out-slug", default=None, help="Override output file slug (e.g. knight_docu_3min_noir_deep)")
     parser.add_argument("--composition", default=None, choices=["DocuEngine", "ClinicalEditorialEngine"], help="Remotion composition id")
+    parser.add_argument("--edit-style", default=None, choices=EDIT_STYLES, help="Visual edit style preset for this video")
     args = parser.parse_args()
 
     script_path = ROOT / args.script
     script = json.loads(script_path.read_text(encoding="utf-8"))
     slug = args.out_slug or script.get("slug") or script_path.stem
+    edit_style = resolve_edit_style(slug, args.edit_style or script.get("editStyle"))
+    print(f"[EditStyle] using preset={edit_style}")
     composition = (
         args.composition
         or script.get("composition")
@@ -531,6 +561,7 @@ def main():
     manifest = {
         "title": script["title"],
         **({"theme": script["theme"]} if script.get("theme") else {}),
+        "editStyle": edit_style,
         "fps": FPS,
         "durationInFrames": total_frames,
         "audio": f"docu/{wav_path.name}",
@@ -538,6 +569,14 @@ def main():
         "scenes": scenes_out,
     }
     (DOCU_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    thumb_layout = (script.get("thumbnail") or {}).get("layout", "fern_evidence") if isinstance(script.get("thumbnail"), dict) else "fern_evidence"
+    try:
+        _LAST_STYLE_PATH.write_text(
+            json.dumps({"slug": slug, "editStyle": edit_style, "thumbLayout": thumb_layout}, indent=2),
+            encoding="utf-8",
+        )
+    except Exception as e:
+        print(f"  [warn] failed saving {_LAST_STYLE_PATH.name}: {e}")
 
     # Write YouTube CC (.srt) and Metadata Pack (_youtube.txt)
     (ROOT / "out").mkdir(exist_ok=True)

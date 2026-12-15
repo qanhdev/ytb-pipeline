@@ -12,6 +12,7 @@ import {
 	useVideoConfig,
 } from 'remotion';
 import {ClinicalEditorialEngine, ClinicalEditorialSceneWrapper} from './ClinicalEditorialEngine';
+import {EditStyleConfig, EditStyleId, getEditStyle} from './editStyles';
 
 export type CameraPreset = 'wide' | 'push_in' | 'pull_out' | 'crop_left' | 'crop_right' | 'crop_detail';
 
@@ -105,6 +106,10 @@ export type DocuScene = {
 	| 'compare_bars'
 	| 'web_card'
 	| 'raw_broll'
+	| 'split_screen'
+	| 'broll_lower_third'
+	| 'quote_overlay'
+	| 'stat_over_broll'
 	| 'title_card';
 	from: number;
 	duration: number;
@@ -112,6 +117,8 @@ export type DocuScene = {
 	style?: 'docu' | 'clinical';
 	media?: DocuMedia;
 	mediaList?: DocuMedia[];
+	leftLabel?: string;
+	rightLabel?: string;
 	eyebrow?: string;
 	headline?: string;
 	subline?: string;
@@ -148,6 +155,7 @@ export type DocuScene = {
 export type DocuManifest = {
 	title: string;
 	theme?: 'dark_noir' | 'clinical_editorial';
+	editStyle?: EditStyleId;
 	fps: number;
 	durationInFrames: number;
 	audio: string;
@@ -171,15 +179,18 @@ const useFadeEnvelope = (duration: number, skipFadeIn = false) => {
 	return Math.min(fadeIn, fadeOut);
 };
 
-// Mood-reactive atmosphere + subtle volumetric light + 2.35:1 cinema letterbox.
-const DocumentaryPolish: React.FC<{ activeMood?: 'tense' | 'mystery' | 'sad' | 'silence' }> = ({
+// Mood-reactive atmosphere + subtle volumetric light + configurable letterbox.
+const DocumentaryPolish: React.FC<{ activeMood?: 'tense' | 'mystery' | 'sad' | 'silence'; styleCfg?: EditStyleConfig }> = ({
 	activeMood = 'mystery',
+	styleCfg,
 }) => {
+	const cfg = styleCfg ?? getEditStyle();
 	const frame = useCurrentFrame();
 	const pulse = (Math.sin(frame / 10) + 1) / 2;
 
-	const vignetteAlpha =
+	const baseVignette =
 		activeMood === 'silence' ? 0.72 : activeMood === 'sad' ? 0.40 : activeMood === 'tense' ? 0.36 : 0.32;
+	const vignetteAlpha = Math.min(0.88, baseVignette * cfg.vignetteScale);
 
 	return (
 		<AbsoluteFill style={{ pointerEvents: 'none', zIndex: 40 }}>
@@ -207,7 +218,7 @@ const DocumentaryPolish: React.FC<{ activeMood?: 'tense' | 'mystery' | 'sad' | '
 			)}
 			<AbsoluteFill
 				style={{
-					background: `radial-gradient(ellipse at center, transparent ${activeMood === 'silence' ? '42%' : '64%'}, rgba(3, 5, 10, ${vignetteAlpha}) 100%)`,
+					background: `radial-gradient(ellipse at center, transparent ${activeMood === 'silence' ? '42%' : '64%'}, rgba(3, 5, 10, ${vignetteAlpha.toFixed(3)}) 100%)`,
 				}}
 			/>
 			<AbsoluteFill
@@ -217,8 +228,12 @@ const DocumentaryPolish: React.FC<{ activeMood?: 'tense' | 'mystery' | 'sad' | '
 						'repeating-radial-gradient(circle at 17% 32%, rgba(255,255,255,0.6) 0 1px, transparent 1px 3px), repeating-radial-gradient(circle at 83% 68%, rgba(255,255,255,0.45) 0 1px, transparent 1px 4px)',
 				}}
 			/>
-			<div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 48, backgroundColor: '#040508' }} />
-			<div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 48, backgroundColor: '#040508' }} />
+			{cfg.letterboxPx > 0 ? (
+				<>
+					<div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: cfg.letterboxPx, backgroundColor: '#040508' }} />
+					<div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: cfg.letterboxPx, backgroundColor: '#040508' }} />
+				</>
+			) : null}
 		</AbsoluteFill>
 	);
 };
@@ -2437,7 +2452,7 @@ const BeatCameraWrapper: React.FC<{ beats?: number[]; children: React.ReactNode 
 };
 
 // 15. Logically Answered style: Clean flat kinetic statement over visible moving B-roll
-const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
+const SceneKineticStatement: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }> = ({ scene, styleCfg }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
 	const opacity = useFadeEnvelope(scene.duration);
@@ -2477,12 +2492,12 @@ const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 							<div
 								key={idx}
 								style={{
-									fontFamily: SANS,
+									fontFamily: styleCfg.titleFont,
 									fontSize: lines.length >= 3 ? 78 : 96,
 									fontWeight: 900,
 									lineHeight: 1.05,
 									letterSpacing: -2,
-									color: isAlert ? '#ef4444' : '#ffffff',
+									color: isAlert ? styleCfg.accent : '#ffffff',
 									textShadow: '0 4px 16px rgba(0, 0, 0, 0.65)',
 									opacity: visible ? pop : 0,
 									transform: `scale(${visible ? interpolate(pop, [0, 1], [0.88, 1]) : 0.88})`,
@@ -2513,6 +2528,268 @@ const SceneRawBroll: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 			/>
 		</AbsoluteFill>
 	);
+};
+
+// 19. Dual-frame side-by-side real video split screen
+const SceneSplitScreen: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }> = ({ scene, styleCfg }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const opacity = useFadeEnvelope(scene.duration);
+	const items = scene.mediaList && scene.mediaList.length > 0 ? scene.mediaList : scene.media ? [scene.media] : [];
+	const leftMedia = items[0];
+	const rightMedia = items[1] || items[0];
+	const leftTxt = scene.leftLabel || leftMedia?.credit;
+	const rightTxt = scene.rightLabel || (items[1] ? items[1].credit : undefined);
+	const dividerH = spring({ frame, fps, config: { damping: 18 } });
+
+	const renderHalf = (m: DocuMedia | undefined, side: 'left' | 'right', label?: string) => (
+		<div style={{ flex: 1, position: 'relative', overflow: 'hidden', height: '100%' }}>
+			{m ? (
+				<SingleMediaShot
+					media={m}
+					duration={scene.duration}
+					shotIndex={side === 'left' ? 0 : 1}
+					brightness={1.0}
+					grayscale={0}
+					fadeInFrames={0}
+					hideCredit
+				/>
+			) : null}
+			{label ? (
+				<div
+					style={{
+						position: 'absolute',
+						top: styleCfg.letterboxPx + 28,
+						left: side === 'left' ? 32 : undefined,
+						right: side === 'right' ? 32 : undefined,
+						fontFamily: MONO,
+						fontSize: 18,
+						fontWeight: 700,
+						letterSpacing: 1.5,
+						color: '#f8fafc',
+						backgroundColor: 'rgba(6, 8, 13, 0.72)',
+						borderLeft: side === 'left' ? `3px solid ${styleCfg.accent}` : undefined,
+						borderRight: side === 'right' ? `3px solid ${styleCfg.secondary}` : undefined,
+						padding: '8px 14px',
+						zIndex: 15,
+					}}
+				>
+					{label}
+				</div>
+			) : null}
+		</div>
+	);
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity, display: 'flex', flexDirection: 'row' }}>
+			{renderHalf(leftMedia, 'left', leftTxt)}
+			<div style={{ width: 3, height: `${Math.round(dividerH * 100)}%`, backgroundColor: styleCfg.accent, alignSelf: 'center', zIndex: 20 }} />
+			{renderHalf(rightMedia, 'right', rightTxt)}
+		</AbsoluteFill>
+	);
+};
+
+// 20. Broadcast lower-third caption over full natural footage
+const SceneBrollLowerThird: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }> = ({ scene, styleCfg }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const opacity = useFadeEnvelope(scene.duration);
+	const barIn = spring({ frame: Math.max(0, frame - 6), fps, config: { damping: 16, stiffness: 150 } });
+	const bottomY = styleCfg.letterboxPx + 54;
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={0.96}
+				grayscale={0}
+				hideCredit
+			/>
+			<div
+				style={{
+					position: 'absolute',
+					left: 72,
+					bottom: bottomY,
+					maxWidth: 1120,
+					backgroundColor: 'rgba(6, 10, 18, 0.84)',
+					borderLeft: `6px solid ${styleCfg.accent}`,
+					padding: '22px 32px',
+					opacity: barIn,
+					transform: `translateY(${interpolate(barIn, [0, 1], [24, 0])}px)`,
+					zIndex: 20,
+				}}
+			>
+				{scene.eyebrow ? (
+					<div style={{ fontFamily: MONO, fontSize: 18, fontWeight: 700, letterSpacing: 2, color: styleCfg.accent, marginBottom: 6 }}>
+						{scene.eyebrow}
+					</div>
+				) : null}
+				{scene.headline ? (
+					<div style={{ fontFamily: styleCfg.titleFont, fontSize: 42, fontWeight: 900, lineHeight: 1.12, color: '#ffffff' }}>
+						{scene.headline}
+					</div>
+				) : null}
+				{scene.subline ? (
+					<div style={{ fontFamily: SANS, fontSize: 22, color: '#cbd5e1', marginTop: 8 }}>
+						{scene.subline}
+					</div>
+				) : null}
+			</div>
+		</AbsoluteFill>
+	);
+};
+
+// 21. Scrimmed full-bleed quote overlay with animated highlight
+const SceneQuoteOverlay: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }> = ({ scene, styleCfg }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const opacity = useFadeEnvelope(scene.duration);
+	const inSp = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 18 } });
+	const cue = scene.cueFrame ?? Math.floor(scene.duration * 0.35);
+	const hlWidth = interpolate(frame, [cue, cue + 24], [0, 100], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+	const excerpt = scene.excerpt || scene.headline || '';
+	const phrase = scene.highlight || '';
+	const idx = phrase ? excerpt.toLowerCase().indexOf(phrase.toLowerCase()) : -1;
+	const pre = idx >= 0 ? excerpt.slice(0, idx) : excerpt;
+	const mid = idx >= 0 ? excerpt.slice(idx, idx + phrase.length) : '';
+	const post = idx >= 0 ? excerpt.slice(idx + phrase.length) : '';
+	const hlColor = scene.highlightColor === 'red' ? 'rgba(239, 68, 68, 0.45)' : styleCfg.highlightBg;
+	const useDarkTextOnHl = scene.highlightColor !== 'red';
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={0.85}
+				grayscale={10}
+				hideCredit
+			/>
+			<AbsoluteFill
+				style={{
+					background: 'linear-gradient(90deg, rgba(6,8,13,0.90) 0%, rgba(6,8,13,0.68) 54%, rgba(6,8,13,0.12) 100%)',
+					display: 'flex',
+					flexDirection: 'column',
+					justifyContent: 'center',
+					padding: `${styleCfg.letterboxPx + 64}px 120px`,
+					zIndex: 15,
+				}}
+			>
+				<div style={{ maxWidth: 1040, opacity: inSp, transform: `translateY(${interpolate(inSp, [0, 1], [24, 0])}px)` }}>
+					<div style={{ fontFamily: SERIF, fontSize: 112, lineHeight: 0.7, color: styleCfg.accent, marginBottom: 12 }}>“</div>
+					<div style={{ fontFamily: SERIF, fontSize: 44, lineHeight: 1.42, color: '#f8fafc', fontWeight: 500 }}>
+						{pre}
+						{mid ? (
+							<span
+								style={{
+									backgroundImage: `linear-gradient(${hlColor}, ${hlColor})`,
+									backgroundRepeat: 'no-repeat',
+									backgroundSize: `${hlWidth}% 100%`,
+									padding: '2px 6px',
+									fontWeight: 700,
+									color: useDarkTextOnHl && hlWidth > 40 ? '#0f172a' : '#f8fafc',
+								}}
+							>
+								{mid}
+							</span>
+						) : null}
+						{post}
+					</div>
+					{scene.source ? (
+						<div style={{ fontFamily: MONO, fontSize: 20, letterSpacing: 1.8, color: '#cbd5e1', marginTop: 28 }}>
+							— {scene.source}
+						</div>
+					) : null}
+				</div>
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+// 22. Giant stat + accent underline floating directly over full-bleed footage
+const SceneStatOverBroll: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }> = ({ scene, styleCfg }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const opacity = useFadeEnvelope(scene.duration);
+	const cue = Math.max(0, (scene.cueFrame ?? 14) - 8);
+	const pop = spring({ frame: Math.max(0, frame - cue), fps, config: { damping: 15, stiffness: 160 } });
+	const bottomPad = styleCfg.letterboxPx + 74;
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={0.82}
+				grayscale={0}
+				hideCredit
+			/>
+			<AbsoluteFill
+				style={{
+					background: 'linear-gradient(180deg, rgba(6,8,13,0) 42%, rgba(6,8,13,0.88) 100%)',
+					display: 'flex',
+					flexDirection: 'column',
+					justifyContent: 'flex-end',
+					padding: `0 110px ${bottomPad}px`,
+					zIndex: 15,
+				}}
+			>
+				<div style={{ opacity: pop, transform: `translateY(${interpolate(pop, [0, 1], [28, 0])}px)` }}>
+					{scene.stat ? (
+						<div
+							style={{
+								fontFamily: styleCfg.titleFont,
+								fontSize: scene.stat.length > 8 ? 116 : 156,
+								fontWeight: 900,
+								lineHeight: 0.94,
+								letterSpacing: -3,
+								color: '#ffffff',
+								textShadow: '0 6px 24px rgba(0, 0, 0, 0.7)',
+							}}
+						>
+							{scene.stat}
+						</div>
+					) : null}
+					<div
+						style={{
+							width: `${Math.round(pop * 160)}px`,
+							height: 6,
+							backgroundColor: styleCfg.accent,
+							marginTop: 18,
+							marginBottom: 18,
+						}}
+					/>
+					{scene.headline ? (
+						<div style={{ fontFamily: SANS, fontSize: 40, fontWeight: 800, color: '#f1f5f9', maxWidth: 1180 }}>
+							{scene.headline}
+						</div>
+					) : null}
+					{scene.subline ? (
+						<div style={{ fontFamily: MONO, fontSize: 21, color: '#cbd5e1', marginTop: 10 }}>
+							{scene.subline}
+						</div>
+					) : null}
+				</div>
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+const SceneTransitionWrapper: React.FC<{
+	transition: EditStyleConfig['transition'];
+	isFirst: boolean;
+	children: React.ReactNode;
+}> = ({ transition, isFirst, children }) => {
+	const frame = useCurrentFrame();
+	if (isFirst || transition === 'fade') return <>{children}</>;
+	const t = interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+	const tx = transition === 'slide_left' ? interpolate(t, [0, 1], [72, 0]) : 0;
+	const ty = transition === 'slide_up' ? interpolate(t, [0, 1], [48, 0]) : 0;
+	return <AbsoluteFill style={{ transform: `translate(${tx}px, ${ty}px)` }}>{children}</AbsoluteFill>;
 };
 
 // 16. Logically Answered style: Animated comparison bars (e.g. Indoor 300 Lux vs Outdoor 10,000+ Lux)
@@ -2697,7 +2974,8 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 	if (props.theme === 'clinical_editorial') {
 		return <ClinicalEditorialEngine {...props} />;
 	}
-	const { title, audio, durationInFrames, scenes } = props;
+	const { title, audio, durationInFrames, scenes, editStyle } = props;
+	const styleCfg = getEditStyle(editStyle);
 	const frame = useCurrentFrame();
 	let activeMood: 'tense' | 'mystery' | 'sad' | 'silence' = 'mystery';
 	let isClinicalActive = false;
@@ -2750,54 +3028,65 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 							sceneIndex={i}
 							totalScenes={scenes.length}
 							title={title || 'Document Investigation'}
+							editStyle={editStyle}
 						/>
 					) : (
-						<BeatCameraWrapper beats={scene.beats}>
-							{scene.kind === 'hook_3s' ? (
-								<SceneHook3s scene={scene} />
-							) : scene.kind === 'media_hero' ? (
-								<SceneMediaHero scene={scene} />
-							) : scene.kind === 'big_stat' ? (
-								<SceneBigStat scene={scene} />
-							) : scene.kind === 'terminal' ? (
-								<SceneTerminal scene={scene} />
-							) : scene.kind === 'loss_chart' ? (
-								<SceneLossChart scene={scene} />
-							) : scene.kind === 'silence_twist' ? (
-								<SceneSilenceTwist scene={scene} />
-							) : scene.kind === 'document' ? (
-								<SceneDocument scene={scene} />
-							) : scene.kind === 'swiss_cheese' ? (
-								<SceneSwissCheese scene={scene} />
-							) : scene.kind === 'expected_vs_reality' ? (
-								<SceneExpectedVsReality scene={scene} />
-							) : scene.kind === 'flow_sim' ? (
-								<SceneFlowSim scene={scene} />
-							) : scene.kind === 'timeline_zoom' ? (
-								<SceneTimelineZoom scene={scene} />
-							) : scene.kind === 'editorial_vox' ? (
-								<SceneEditorialVox scene={scene} />
-							) : scene.kind === 'archive_lemmino' ? (
-								<SceneArchiveLemmino scene={scene} />
-							) : scene.kind === 'parallax_noir' ? (
-								<SceneParallaxNoir scene={scene} />
-							) : scene.kind === 'kinetic_statement' ? (
-								<SceneKineticStatement scene={scene} />
-							) : scene.kind === 'compare_bars' ? (
-								<SceneCompareBars scene={scene} />
-							) : scene.kind === 'web_card' ? (
-								<SceneWebCard scene={scene} />
-							) : scene.kind === 'raw_broll' ? (
-								<SceneRawBroll scene={scene} />
-							) : (
-								<SceneTitleCard scene={scene} />
-							)}
-						</BeatCameraWrapper>
+						<SceneTransitionWrapper transition={styleCfg.transition} isFirst={i === 0}>
+							<BeatCameraWrapper beats={scene.beats}>
+								{scene.kind === 'hook_3s' ? (
+									<SceneHook3s scene={scene} />
+								) : scene.kind === 'media_hero' ? (
+									<SceneMediaHero scene={scene} />
+								) : scene.kind === 'big_stat' ? (
+									<SceneBigStat scene={scene} />
+								) : scene.kind === 'terminal' ? (
+									<SceneTerminal scene={scene} />
+								) : scene.kind === 'loss_chart' ? (
+									<SceneLossChart scene={scene} />
+								) : scene.kind === 'silence_twist' ? (
+									<SceneSilenceTwist scene={scene} />
+								) : scene.kind === 'document' ? (
+									<SceneDocument scene={scene} />
+								) : scene.kind === 'swiss_cheese' ? (
+									<SceneSwissCheese scene={scene} />
+								) : scene.kind === 'expected_vs_reality' ? (
+									<SceneExpectedVsReality scene={scene} />
+								) : scene.kind === 'flow_sim' ? (
+									<SceneFlowSim scene={scene} />
+								) : scene.kind === 'timeline_zoom' ? (
+									<SceneTimelineZoom scene={scene} />
+								) : scene.kind === 'editorial_vox' ? (
+									<SceneEditorialVox scene={scene} />
+								) : scene.kind === 'archive_lemmino' ? (
+									<SceneArchiveLemmino scene={scene} />
+								) : scene.kind === 'parallax_noir' ? (
+									<SceneParallaxNoir scene={scene} />
+								) : scene.kind === 'kinetic_statement' ? (
+									<SceneKineticStatement scene={scene} styleCfg={styleCfg} />
+								) : scene.kind === 'compare_bars' ? (
+									<SceneCompareBars scene={scene} />
+								) : scene.kind === 'web_card' ? (
+									<SceneWebCard scene={scene} />
+								) : scene.kind === 'raw_broll' ? (
+									<SceneRawBroll scene={scene} />
+								) : scene.kind === 'split_screen' ? (
+									<SceneSplitScreen scene={scene} styleCfg={styleCfg} />
+								) : scene.kind === 'broll_lower_third' ? (
+									<SceneBrollLowerThird scene={scene} styleCfg={styleCfg} />
+								) : scene.kind === 'quote_overlay' ? (
+									<SceneQuoteOverlay scene={scene} styleCfg={styleCfg} />
+								) : scene.kind === 'stat_over_broll' ? (
+									<SceneStatOverBroll scene={scene} styleCfg={styleCfg} />
+								) : (
+									<SceneTitleCard scene={scene} />
+								)}
+							</BeatCameraWrapper>
+						</SceneTransitionWrapper>
 					)}
 				</Sequence>
 			))}
 
-			{!isClinicalActive ? <DocumentaryPolish activeMood={activeMood} /> : null}
+			{!isClinicalActive ? <DocumentaryPolish activeMood={activeMood} styleCfg={styleCfg} /> : null}
 		</AbsoluteFill>
 	);
 };
