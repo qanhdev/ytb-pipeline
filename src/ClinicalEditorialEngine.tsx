@@ -128,75 +128,6 @@ const PaperTextureOverlay: React.FC<{frame: number}> = ({frame: _frame}) => {
 	);
 };
 
-const EditorialChrome: React.FC<{
-	frame: number;
-	fps: number;
-	sceneIndex: number;
-	totalScenes: number;
-	eyebrow: string;
-	title: string;
-}> = ({frame, fps, sceneIndex, totalScenes, eyebrow, title}) => {
-	const totalSec = Math.floor(frame / fps);
-	const mins = Math.floor(totalSec / 60)
-		.toString()
-		.padStart(2, '0');
-	const secs = (totalSec % 60).toString().padStart(2, '0');
-	const framesRem = (frame % fps).toString().padStart(2, '0');
-	const figNum = String(sceneIndex + 1).padStart(2, '0');
-	const figTotal = String(Math.max(1, totalScenes)).padStart(2, '0');
-
-	return (
-		<div style={{position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 25}}>
-			<div
-				style={{
-					position: 'absolute',
-					top: 42,
-					left: 84,
-					right: 84,
-					borderBottom: `1.5px solid ${PALETTE.ink}`,
-					paddingBottom: 10,
-					display: 'flex',
-					justifyContent: 'space-between',
-					alignItems: 'center',
-					fontFamily: FONT_MONO,
-					fontSize: 15,
-					fontWeight: 600,
-					letterSpacing: 1.6,
-					color: PALETTE.ink,
-				}}
-			>
-				<span>
-					FIG. {figNum}/{figTotal}
-				</span>
-				<span style={{color: PALETTE.crimson}}>{eyebrow || 'TECH-DISEASE INVESTIGATION'}</span>
-				<span style={{color: PALETTE.inkMuted}}>
-					REC 00:{mins}:{secs}:{framesRem}
-				</span>
-			</div>
-
-			<div
-				style={{
-					position: 'absolute',
-					bottom: 38,
-					left: 84,
-					right: 84,
-					borderTop: `1px solid ${PALETTE.rule}`,
-					paddingTop: 10,
-					display: 'flex',
-					justifyContent: 'space-between',
-					fontFamily: FONT_MONO,
-					fontSize: 13.5,
-					letterSpacing: 1.2,
-					color: PALETTE.inkMuted,
-				}}
-			>
-				<span>{title.toUpperCase().slice(0, 72)}</span>
-				<span>CLINICAL EDITORIAL ARCHIVE</span>
-			</div>
-		</div>
-	);
-};
-
 const useSceneFade = (duration: number, isFirst = false): number => {
 	const frame = useCurrentFrame();
 	const fadeIn = isFirst ? 1 : interpolate(frame, [0, FADE_FRAMES], [0, 1], {extrapolateRight: 'clamp'});
@@ -310,26 +241,6 @@ const EditorialMediaPlate: React.FC<{
 					<RoughShape drawable={borderDrawable} />
 				</svg>
 			</div>
-
-			{active.credit ? (
-				<div
-					style={{
-						display: 'flex',
-						justifyContent: 'space-between',
-						fontFamily: FONT_MONO,
-						fontSize: 13.5,
-						letterSpacing: 1.1,
-						color: PALETTE.inkMuted,
-					}}
-				>
-					<span>ARCHIVE PLATE • {active.credit}</span>
-					{items.length > 1 ? (
-						<span>
-							CLIP {activeIdx + 1}/{items.length}
-						</span>
-					) : null}
-				</div>
-			) : null}
 		</div>
 	);
 };
@@ -1101,7 +1012,7 @@ const SceneJournalClipping: React.FC<{scene: DocuScene; isFirst: boolean}> = ({s
 					transform: `translateY(${cardY}px) rotate(-0.25deg)`,
 					display: 'flex',
 					flexDirection: 'column',
-					justifyContent: 'space-between',
+					justifyContent: 'flex-start',
 				}}
 			>
 				<svg
@@ -1176,23 +1087,6 @@ const SceneJournalClipping: React.FC<{scene: DocuScene; isFirst: boolean}> = ({s
 					>
 						“{renderHighlightedExcerpt(scene.excerpt || '', scene.highlight, hiProg, scene.highlightColor)}”
 					</div>
-				</div>
-
-				<div
-					style={{
-						display: 'flex',
-						justifyContent: 'space-between',
-						fontFamily: FONT_MONO,
-						fontSize: 14,
-						color: PALETTE.inkMuted,
-						borderTop: `1px solid ${PALETTE.rule}`,
-						paddingTop: 14,
-					}}
-				>
-					<span>DOCUMENT EVIDENCE EXCERPT</span>
-					<span style={{color: PALETTE.crimson, fontWeight: 600}}>
-						{scene.stamp || 'VERIFIED CITATION'}
-					</span>
 				</div>
 			</div>
 
@@ -2134,19 +2028,6 @@ const SceneSwissCheese: React.FC<{scene: DocuScene; isFirst: boolean}> = ({scene
 									{layer.sub}
 								</div>
 							</div>
-							<div
-								style={{
-									position: 'relative',
-									zIndex: 2,
-									borderTop: `1px solid ${PALETTE.rule}`,
-									paddingTop: 14,
-									fontFamily: FONT_MONO,
-									fontSize: 13.5,
-									color: PALETTE.inkMuted,
-								}}
-							>
-								LAYER 0{idx + 1} • CLINICAL INTERVENTION
-							</div>
 						</div>
 					);
 				})}
@@ -2282,23 +2163,14 @@ export const ClinicalEditorialSceneWrapper: React.FC<{
 	sceneIndex: number;
 	totalScenes: number;
 	title: string;
-}> = ({scene, sceneIndex, totalScenes, title}) => {
+}> = ({scene, sceneIndex, totalScenes: _totalScenes, title: _title}) => {
 	const localFrame = useCurrentFrame();
-	const {fps} = useVideoConfig();
 	const globalFrame = (scene.from || 0) + localFrame;
 	const driftX = noise2D('ce-rostrum-x', globalFrame * 0.012, 0) * 3.5;
 	const driftY = noise2D('ce-rostrum-y', 0, globalFrame * 0.012) * 2.5;
 
 	return (
 		<AbsoluteFill style={{backgroundColor: PALETTE.paper, overflow: 'hidden'}}>
-			<EditorialChrome
-				frame={globalFrame}
-				fps={fps}
-				sceneIndex={sceneIndex}
-				totalScenes={totalScenes}
-				eyebrow={scene.eyebrow || ''}
-				title={title || 'Document Investigation'}
-			/>
 			<AbsoluteFill style={{transform: `translate(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px)`}}>
 				{renderClinicalScene(scene, sceneIndex === 0)}
 			</AbsoluteFill>
@@ -2308,25 +2180,15 @@ export const ClinicalEditorialSceneWrapper: React.FC<{
 };
 
 export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
-	title,
+	title: _title,
 	audio,
 	durationInFrames,
 	scenes,
 }) => {
 	const frame = useCurrentFrame();
-	const {fps} = useVideoConfig();
 
 	const driftX = noise2D('ce-rostrum-x', frame * 0.012, 0) * 3.5;
 	const driftY = noise2D('ce-rostrum-y', 0, frame * 0.012) * 2.5;
-
-	let activeIndex = 0;
-	let activeEyebrow = '';
-	for (let i = 0; i < scenes.length; i++) {
-		if (scenes[i].from <= frame) {
-			activeIndex = i;
-			if (scenes[i].eyebrow) activeEyebrow = scenes[i].eyebrow || '';
-		}
-	}
 
 	const musicRuns: {from: number; duration: number; mood: string}[] = [];
 	for (const s of scenes) {
@@ -2349,15 +2211,6 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 					<Audio src={staticFile(`music/${run.mood}.mp3`)} loop volume={0.14} />
 				</Sequence>
 			))}
-
-			<EditorialChrome
-				frame={frame}
-				fps={fps}
-				sceneIndex={activeIndex}
-				totalScenes={scenes.length}
-				eyebrow={activeEyebrow}
-				title={title || 'Document Investigation'}
-			/>
 
 			<AbsoluteFill style={{transform: `translate(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px)`}}>
 				{scenes.map((scene, i) => (

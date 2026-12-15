@@ -21,6 +21,7 @@ ROOT = Path(__file__).parent
 DOCU_DIR = ROOT / "public" / "docu"
 MEDIA_DIR = DOCU_DIR / "media"
 MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+_MEDIA_IDS_PATH = MEDIA_DIR / ".media_ids.json"
 FPS = int(os.environ.get("DOCU_FPS", "30"))
 MEDIA_WIDTH = int(os.environ.get("DOCU_MEDIA_WIDTH", "1280"))
 MEDIA_HEIGHT = int(os.environ.get("DOCU_MEDIA_HEIGHT", "720"))
@@ -42,12 +43,36 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")[:48]
 
 
-def fetch_wikimedia_image(query: str, dest: Path) -> bool:
+def _load_media_ids() -> dict[str, str]:
+    try:
+        data = json.loads(_MEDIA_IDS_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_media_ids(media_ids: dict[str, str]) -> None:
+    try:
+        _MEDIA_IDS_PATH.write_text(json.dumps(media_ids, indent=2, sort_keys=True), encoding="utf-8")
+    except Exception as e:
+        print(f"  [warn] failed saving {_MEDIA_IDS_PATH.name}: {e}")
+
+
+def fetch_wikimedia_image(
+    query: str,
+    dest: Path,
+    used_ids: set[str] | None = None,
+    media_ids: dict[str, str] | None = None,
+) -> bool:
     if dest.exists() and dest.stat().st_size > 20000:
-        return True
+        asset_id = (media_ids or {}).get(dest.name) or f"file:{dest.name}"
+        if used_ids is None or asset_id not in used_ids:
+            if used_ids is not None:
+                used_ids.add(asset_id)
+            return True
     api = (
         "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
-        f"&gsrnamespace=6&gsrsearch={urllib.parse.quote(query)}&gsrlimit=6"
+        f"&gsrnamespace=6&gsrsearch={urllib.parse.quote(query)}&gsrlimit=15"
         "&prop=imageinfo&iiprop=url|mime&iiurlwidth=1920&format=json"
     )
     try:
@@ -57,12 +82,20 @@ def fetch_wikimedia_image(query: str, dest: Path) -> bool:
             info = (p.get("imageinfo") or [{}])[0]
             mime = info.get("mime", "")
             img_url = info.get("thumburl") or info.get("url")
-            if img_url and mime in ("image/jpeg", "image/png"):
-                raw = urllib.request.urlopen(urllib.request.Request(img_url, headers=HEADERS), timeout=20).read()
-                if len(raw) > 20000:
-                    dest.write_bytes(raw)
-                    print(f"  [image] {dest.name} ({len(raw) // 1024} KB)")
-                    return True
+            if not img_url or mime not in ("image/jpeg", "image/png"):
+                continue
+            asset_id = f"wikimedia:{p.get('pageid') or img_url}"
+            if used_ids is not None and asset_id in used_ids:
+                continue
+            raw = urllib.request.urlopen(urllib.request.Request(img_url, headers=HEADERS), timeout=20).read()
+            if len(raw) > 20000:
+                dest.write_bytes(raw)
+                if used_ids is not None:
+                    used_ids.add(asset_id)
+                if media_ids is not None:
+                    media_ids[dest.name] = asset_id
+                print(f"  [image] {dest.name} ({len(raw) // 1024} KB)")
+                return True
     except Exception as e:
         print(f"  [warn] image fetch failed for {query!r}: {e}")
     return False
@@ -89,10 +122,19 @@ def _normalize_video_clip(raw_path: Path, dest: Path, start_sec: int = 0) -> boo
     return False
 
 
-def fetch_pixabay_video(query: str, dest: Path) -> bool:
+def fetch_pixabay_video(
+    query: str,
+    dest: Path,
+    used_ids: set[str] | None = None,
+    media_ids: dict[str, str] | None = None,
+) -> bool:
     """Fetch a commercial-safe landscape HD MP4 from Pixabay API when PIXABAY_API_KEY is set."""
     if dest.exists() and dest.stat().st_size > 100000:
-        return True
+        asset_id = (media_ids or {}).get(dest.name) or f"file:{dest.name}"
+        if used_ids is None or asset_id not in used_ids:
+            if used_ids is not None:
+                used_ids.add(asset_id)
+            return True
     api_key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not api_key or not query.strip():
         return False
@@ -102,7 +144,7 @@ def fetch_pixabay_video(query: str, dest: Path) -> bool:
     api_url = (
         "https://pixabay.com/api/videos/?"
         f"key={urllib.parse.quote(api_key)}&q={urllib.parse.quote(query)}"
-        f"&orientation={urllib.parse.quote(orientation)}&per_page=8&safesearch=true"
+        f"&orientation={urllib.parse.quote(orientation)}&per_page=20&safesearch=true"
     )
     try:
         res = None
@@ -115,6 +157,9 @@ def fetch_pixabay_video(query: str, dest: Path) -> bool:
                     raise
         quality_order = list(dict.fromkeys([pref_quality, "large", "medium", "small"]))
         for hit in res.get("hits", []):
+            asset_id = f"pixabay:{hit.get('id')}"
+            if used_ids is not None and asset_id in used_ids:
+                continue
             videos = hit.get("videos") or {}
             dl_url = None
             for q_name in quality_order:
@@ -131,7 +176,11 @@ def fetch_pixabay_video(query: str, dest: Path) -> bool:
                 ok = _normalize_video_clip(raw_path, dest, start_sec=start_sec)
                 raw_path.unlink(missing_ok=True)
                 if ok:
-                    print(f"  [video] {dest.name} <- pixabay/{hit.get('id')} ({dest.stat().st_size // 1024} KB)")
+                    if used_ids is not None:
+                        used_ids.add(asset_id)
+                    if media_ids is not None:
+                        media_ids[dest.name] = asset_id
+                    print(f"  [video] {dest.name} <- {asset_id} ({dest.stat().st_size // 1024} KB)")
                     return True
             except Exception:
                 raw_path.unlink(missing_ok=True)
@@ -141,14 +190,25 @@ def fetch_pixabay_video(query: str, dest: Path) -> bool:
     return False
 
 
-def fetch_archive_video(query: str, dest: Path, archive_id: str | None = None, start_sec: int = 10) -> bool:
+def fetch_archive_video(
+    query: str,
+    dest: Path,
+    archive_id: str | None = None,
+    start_sec: int = 10,
+    used_ids: set[str] | None = None,
+    media_ids: dict[str, str] | None = None,
+) -> bool:
     """Fetch a verified Internet Archive public-domain video clip (by archiveId or strict title search) and normalize to 1280x720 30fps H.264."""
     if dest.exists() and dest.stat().st_size > 100000:
-        return True
+        asset_id = (media_ids or {}).get(dest.name) or f"file:{dest.name}"
+        if used_ids is None or asset_id not in used_ids:
+            if used_ids is not None:
+                used_ids.add(asset_id)
+            return True
     search_url = (
         "https://archive.org/advancedsearch.php?"
         f"q=title:({urllib.parse.quote(query)})+AND+mediatype:movies"
-        "&fl[]=identifier,title&sort[]=downloads+desc&rows=6&page=1&output=json"
+        "&fl[]=identifier,title&sort[]=downloads+desc&rows=15&page=1&output=json"
     )
     try:
         if archive_id:
@@ -157,6 +217,9 @@ def fetch_archive_video(query: str, dest: Path, archive_id: str | None = None, s
             res = json.loads(urllib.request.urlopen(urllib.request.Request(search_url, headers=HEADERS), timeout=15).read().decode("utf-8"))
             idents = [d["identifier"] for d in res.get("response", {}).get("docs", []) if d.get("identifier")]
         for ident in idents:
+            asset_id = f"archive:{ident}"
+            if used_ids is not None and asset_id in used_ids:
+                continue
             meta_url = f"https://archive.org/metadata/{ident}/files"
             meta = json.loads(urllib.request.urlopen(urllib.request.Request(meta_url, headers=HEADERS), timeout=15).read().decode("utf-8"))
             mp4s = [
@@ -177,7 +240,11 @@ def fetch_archive_video(query: str, dest: Path, archive_id: str | None = None, s
                 ok = _normalize_video_clip(raw_path, dest, start_sec=start_sec)
                 raw_path.unlink(missing_ok=True)
                 if ok:
-                    print(f"  [video] {dest.name} <- archive.org/{ident} ({dest.stat().st_size // 1024} KB)")
+                    if used_ids is not None:
+                        used_ids.add(asset_id)
+                    if media_ids is not None:
+                        media_ids[dest.name] = asset_id
+                    print(f"  [video] {dest.name} <- {asset_id} ({dest.stat().st_size // 1024} KB)")
                     return True
             except Exception:
                 raw_path.unlink(missing_ok=True)
@@ -187,9 +254,40 @@ def fetch_archive_video(query: str, dest: Path, archive_id: str | None = None, s
     return False
 
 
-def resolve_media(scene: dict) -> dict | None:
+def _next_dest(
+    base_slug: str,
+    ext: str,
+    used_srcs: set[str] | None,
+    used_ids: set[str] | None,
+    media_ids: dict[str, str] | None,
+) -> Path:
+    idx = 1
+    while True:
+        suffix = "" if idx == 1 else f"_{idx}"
+        cand = MEDIA_DIR / f"{base_slug}{suffix}{ext}"
+        src_rel = f"docu/media/{cand.name}"
+        cached_id = (media_ids or {}).get(cand.name)
+        src_taken = used_srcs is not None and src_rel in used_srcs
+        id_taken = used_ids is not None and cached_id is not None and cached_id in used_ids
+        if not src_taken and not id_taken:
+            return cand
+        idx += 1
+
+
+def resolve_media(
+    scene: dict,
+    used_srcs: set[str] | None = None,
+    used_ids: set[str] | None = None,
+    media_ids: dict[str, str] | None = None,
+) -> dict | None:
     if scene.get("media"):
-        return scene["media"]
+        m = scene["media"]
+        src = m.get("src")
+        if src and used_srcs is not None:
+            if src in used_srcs:
+                raise ValueError(f"Duplicate hardcoded media src in video: {src}")
+            used_srcs.add(src)
+        return m
     mq = scene.get("mediaQuery")
     if not mq:
         return None
@@ -201,33 +299,43 @@ def resolve_media(scene: dict) -> dict | None:
     def pack(obj):
         if preset:
             obj["cameraPreset"] = preset
+        if used_srcs is not None and obj.get("src"):
+            used_srcs.add(obj["src"])
         return obj
     if kind == "video":
-        mp4 = MEDIA_DIR / f"{slug}.mp4"
+        mp4 = _next_dest(slug, ".mp4", used_srcs, used_ids, media_ids)
         archive_id = mq.get("archiveId")
         clip_start = int(mq.get("clipStartSec", 10))
         got_video = (
-            fetch_archive_video(query, mp4, archive_id=archive_id, start_sec=clip_start)
+            fetch_archive_video(query, mp4, archive_id=archive_id, start_sec=clip_start, used_ids=used_ids, media_ids=media_ids)
             if archive_id
-            else (fetch_pixabay_video(query, mp4) or fetch_archive_video(query, mp4, start_sec=clip_start))
+            else (
+                fetch_pixabay_video(query, mp4, used_ids=used_ids, media_ids=media_ids)
+                or fetch_archive_video(query, mp4, start_sec=clip_start, used_ids=used_ids, media_ids=media_ids)
+            )
         )
         if got_video:
             return pack({"type": "video", "src": f"docu/media/{mp4.name}", "startSec": 0, "credit": credit})
         fb_q = mq.get("fallbackQuery") or query
-        jpg = MEDIA_DIR / f"{slugify(fb_q)}.jpg"
-        if fetch_wikimedia_image(fb_q, jpg):
+        jpg = _next_dest(slugify(fb_q), ".jpg", used_srcs, used_ids, media_ids)
+        if fetch_wikimedia_image(fb_q, jpg, used_ids=used_ids, media_ids=media_ids):
             return pack({"type": "image", "src": f"docu/media/{jpg.name}", "credit": credit})
         return None
-    jpg = MEDIA_DIR / f"{slug}.jpg"
-    if fetch_wikimedia_image(query, jpg):
+    jpg = _next_dest(slug, ".jpg", used_srcs, used_ids, media_ids)
+    if fetch_wikimedia_image(query, jpg, used_ids=used_ids, media_ids=media_ids):
         return pack({"type": "image", "src": f"docu/media/{jpg.name}", "credit": credit})
     return None
 
 
-def resolve_media_list(scene: dict) -> list[dict]:
+def resolve_media_list(
+    scene: dict,
+    used_srcs: set[str] | None = None,
+    used_ids: set[str] | None = None,
+    media_ids: dict[str, str] | None = None,
+) -> list[dict]:
     items = []
     for mq in scene.get("mediaListQueries", []):
-        m = resolve_media({"mediaQuery": mq})
+        m = resolve_media({"mediaQuery": mq}, used_srcs=used_srcs, used_ids=used_ids, media_ids=media_ids)
         if m:
             items.append(m)
     return items
@@ -256,9 +364,16 @@ def main():
         voice_ref = VOICE_PRESETS.get(voice_ref, voice_ref)
     raw_scenes = script["scenes"]
 
-    print(f"Resolving real archival media for {len(raw_scenes)} scenes...")
-    resolved_media = [resolve_media(s) for s in raw_scenes]
-    resolved_lists = [resolve_media_list(s) for s in raw_scenes]
+    print(f"Resolving unique archival media for {len(raw_scenes)} scenes...")
+    used_srcs: set[str] = set()
+    used_ids: set[str] = set()
+    media_ids = _load_media_ids()
+    resolved_media = []
+    resolved_lists = []
+    for s in raw_scenes:
+        resolved_media.append(resolve_media(s, used_srcs=used_srcs, used_ids=used_ids, media_ids=media_ids))
+        resolved_lists.append(resolve_media_list(s, used_srcs=used_srcs, used_ids=used_ids, media_ids=media_ids))
+    _save_media_ids(media_ids)
 
     # Synthesize narration (Chatterbox voice clone if voiceRef is set, else Kokoro / Edge-TTS)
     full_text = " ".join(s["text"].strip() for s in raw_scenes)
@@ -398,6 +513,20 @@ def main():
     if long_docu:
         sample = ", ".join(f"#{idx}({d}s)" for idx, d in long_docu[:6])
         print(f"  [INFO] Auto-beats injected for >12s scenes: {sample}")
+
+    seen_srcs: set[str] = set()
+    dups: list[str] = []
+    for sc in scenes_out:
+        candidates = ([sc["media"]] if sc.get("media") else []) + sc.get("mediaList", [])
+        for m in candidates:
+            src = m.get("src")
+            if not src:
+                continue
+            if src in seen_srcs:
+                dups.append(src)
+            seen_srcs.add(src)
+    if dups:
+        raise RuntimeError(f"Duplicate media src in manifest: {dups}")
 
     manifest = {
         "title": script["title"],

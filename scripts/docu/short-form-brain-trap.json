@@ -1,0 +1,576 @@
+{
+  "title": "Why 15-Second Videos Are Rewiring Your Brain | The Short-Form Dopamine Trap",
+  "theme": "hybrid_logically_clinical",
+  "composition": "DocuEngine",
+  "slug": "short_form_brain_trap",
+  "voice": "am_michael",
+  "voiceRef": "voices/voice_vip1.mp3",
+  "pinnedComment": "Did you open an app for five minutes today and look up an hour later? Tell us what habit helped you break the endless scroll.",
+  "description": "In 2004, office workers averaged 150 seconds on a single computer screen before switching tasks. Today that number has dropped to just 47 seconds. Using everyday analogies alongside peer-reviewed psychology and neuroscience studies, this investigation unpacks why 15-second video feeds work like pocket slot machines—and how to reset your focus without quitting technology.",
+  "factCheck": [
+    "Gloria Mark (UC Irvine, Attention Span, 2023): Observed workplace screen attention averaged ~150 seconds in 2004, ~75 seconds in 2012, and ~47 seconds in recent observations; switching tasks carries an average ~23 minutes 15 seconds cost to return to the original focus state.",
+    "Wolfram Schultz (1997/1998): Midbrain dopamine neurons fire primarily on reward prediction and uncertainty—peaking during anticipation before an uncertain swipe rather than sustained satisfaction afterward.",
+    "Adrian F. Ward et al., Journal of the Association for Consumer Research (2017): 'Brain Drain: The Mere Presence of One's Own Smartphone Reduces Available Cognitive Capacity' — even a silent, face-down smartphone on the desk measurably lowered working memory and fluid intelligence scores.",
+    "Eyal Ophir, Clifford Nass & Anthony D. Wagner, PNAS (2009): Heavy media multitaskers performed worse at filtering irrelevant distractions and switching tasks efficiently compared to light multitaskers."
+  ],
+  "chapters": [
+    { "title": "Where Did Your Attention Go?", "scene": 0 },
+    { "title": "Act I — The Pocket Slot Machine", "scene": 4 },
+    { "title": "Act II — Why Slow Tasks Hurt", "scene": 11 },
+    { "title": "Act III — The 23-Minute Focus Tax", "scene": 19 },
+    { "title": "Act IV — Midnight Feeds & Memory", "scene": 28 },
+    { "title": "Act V — Resetting Your Brake Pedal", "scene": 33 }
+  ],
+  "thumbnail": {
+    "layout": "fern_evidence",
+    "visual": "crash_chart",
+    "badge": "TECH DISEASE INVESTIGATION",
+    "headline": "47 SECONDS",
+    "subline": "YOUR NEW ATTENTION SPAN",
+    "proof": "DOWN FROM 150 SEC IN 2004",
+    "mediaSrc": "docu/media/slot_machine_casino_lights.jpg",
+    "centerPhotoSrc": "docu/media/smartphone_thumb_scroll_night.jpg",
+    "evidenceQuote": "Even a face-down phone silently sitting on your desk drains working memory—because your brain spends fuel ignoring the next swipe.",
+    "highlightPhrase": "drains working memory",
+    "evidenceSource": "Mark (2023) • Ward et al. (2017)",
+    "centerLabel": "DROP: 150s → 47s"
+  },
+  "scenes": [
+    {
+      "kind": "kinetic_statement",
+      "mood": "tense",
+      "sfx": "boom",
+      "cutCues": ["five minutes"],
+      "lines": [
+        "YOU OPENED ONE VIDEO.",
+        "AN HOUR JUST VANISHED."
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "man scrolling phone bed",
+        "fallbackQuery": "man holding smartphone dark bed",
+        "credit": "MODERN HABIT • ENDLESS FEED"
+      },
+      "text": "You tell yourself you will watch just one quick video before getting back to work. Five minutes becomes forty-five, your eyes feel glazed, and yet your thumb keeps flicking upward without permission."
+    },
+    {
+      "kind": "big_stat",
+      "mood": "tense",
+      "cueWord": "forty-seven seconds",
+      "cutCues": ["computer screen", "switching"],
+      "text": "Researchers tracking real people at their desks found our average time on a single computer screen before switching away has collapsed to just forty-seven seconds.",
+      "mediaListQueries": [
+        { "type": "video", "query": "woman working computer desk", "fallbackQuery": "person typing office monitor", "credit": "UC IRVINE • ATTENTION TRACKING" },
+        { "type": "video", "query": "clock ticking close up", "fallbackQuery": "wall clock hands time", "credit": "FOCUS WINDOW • UNDER A MINUTE" },
+        { "type": "video", "query": "notification phone desk", "fallbackQuery": "smartphone lighting up table", "credit": "CONSTANT TASK SWITCHING" }
+      ],
+      "eyebrow": "ATTENTION TRACKING  •  UC IRVINE DATA",
+      "stat": "47 SEC",
+      "headline": "AVERAGE FOCUS BEFORE WE SWITCH SCREENS",
+      "subline": "DOWN FROM TWO AND A HALF MINUTES IN 2004"
+    },
+    {
+      "kind": "compare_bars",
+      "mood": "tense",
+      "cueWord": "seventy percent",
+      "eyebrow": "TWENTY-YEAR COLLAPSE",
+      "headline": "TIME BEFORE SWITCHING TO SOMETHING NEW",
+      "stat": "-69% DROP",
+      "subline": "EVEN WORK TASKS NOW GET INTERRUPTED EVERY MINUTE",
+      "compareBars": [
+        { "label": "2004 WORKPLACE", "sub": "Early Desktop Era", "value": 150, "display": "150 SEC", "accent": "blue" },
+        { "label": "RECENT AVERAGE", "sub": "Modern Feed Era", "value": 47, "display": "47 SEC", "accent": "red" }
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "busy office workers laptops",
+        "fallbackQuery": "modern open office computers",
+        "credit": "GLORIA MARK • LONGITUDINAL OBSERVATION"
+      },
+      "text": "Back in two thousand four, people stayed on one screen for two and a half minutes. Today, that attention window has dropped nearly seventy percent—and it is not because you suddenly became lazy."
+    },
+    {
+      "kind": "kinetic_statement",
+      "mood": "silence",
+      "sfx": "thud",
+      "cutCues": ["retrained", "app"],
+      "lines": [
+        "IT ISN'T LAZINESS.",
+        "YOUR BRAIN WAS RETRAINED."
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "young woman staring screen",
+        "fallbackQuery": "woman face lit tablet",
+        "credit": "ATTENTION DESIGN • HABIT LOOP"
+      },
+      "text": "Your brain is actually doing the exact job it was designed to do—it has simply been retrained by an app engineered to outsmart human curiosity."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["slot machine"],
+      "text": "Think about what happens when you walk past a casino slot machine. Nobody pulls the lever because every spin pays out gold. People keep pulling because the next spin might hit big—while the one after might pay nothing at all.",
+      "mediaListQueries": [
+        { "type": "video", "query": "slot machine casino", "fallbackQuery": "casino slot machines neon", "credit": "ACT I • UNPREDICTABLE REWARDS" },
+        { "type": "video", "query": "roulette wheel spinning", "fallbackQuery": "casino wheel spinning game", "credit": "UNCERTAINTY KEEPS US PULLING" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["swipe"],
+      "text": "Now look at the swipe-up video feed in your pocket. One clip is boring, the next makes you laugh out loud, the third sparks anger, and the fourth shows a puppy—every single swipe is a tiny pull on a digital lever.",
+      "mediaListQueries": [
+        { "type": "video", "query": "hand scrolling social media", "fallbackQuery": "fingers swiping mobile phone", "credit": "THE DIGITAL LEVER" },
+        { "type": "video", "query": "woman laughing at phone", "fallbackQuery": "smiling woman smartphone couch", "credit": "EMOTIONAL ROULETTE EVERY 15 SECONDS" },
+        { "type": "video", "query": "cute puppy dog grass", "fallbackQuery": "happy golden puppy outdoor", "credit": "RANDOM SURPRISE KEEPS THUMB MOVING" }
+      ]
+    },
+    {
+      "kind": "web_card",
+      "style": "clinical",
+      "mood": "mystery",
+      "cueWord": "variable",
+      "source": "B.F. SKINNER • OPERANT CONDITIONING ARCHIVE",
+      "date": "VARIABLE-RATIO SCHEDULE",
+      "headline": "Unpredictable Rewards Create the Hardest Habit to Quit",
+      "excerpt": "When an animal receives a treat after an unpredictable number of lever presses—rather than every single press—it presses faster and keeps pressing long after the treats stop.",
+      "highlight": "unpredictable number of lever presses",
+      "highlightColor": "yellow",
+      "mediaQuery": {
+        "type": "video",
+        "query": "vintage laboratory research",
+        "fallbackQuery": "classic psychology lab experiment",
+        "credit": "1950s BEHAVIORAL DISCOVERY"
+      },
+      "text": "Psychologist B.F. Skinner proved this seventy years ago. When rewards arrive on a predictable timer, animals relax. When rewards arrive on a variable surprise schedule, they cannot stop pressing the lever."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["potato chips"],
+      "text": "It is the same reason eating a whole bag of salty potato chips feels effortless compared to cooking dinner from scratch. Chips give your tongue an instant crunch-and-salt spike with zero preparation—just like fifteen-second clips hand you instant novelty.",
+      "mediaListQueries": [
+        { "type": "video", "query": "eating potato chips", "fallbackQuery": "bowl crispy potato chips", "credit": "INSTANT NOVELTY SNACKS" },
+        { "type": "video", "query": "chef cooking vegetables", "fallbackQuery": "chopping fresh kitchen food", "credit": "REAL EFFORT TAKES PATIENCE" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["before"],
+      "text": "Here is the twist most people miss: dopamine is not really the chemical of enjoying what you are watching right now. Neuroscientist Wolfram Schultz showed dopamine spikes highest right before a mystery payoff—during the hunt for the next clip.",
+      "mediaListQueries": [
+        { "type": "video", "query": "brain neural network", "fallbackQuery": "human brain nerve synapses", "credit": "NEUROSCIENCE • ANTICIPATION" },
+        { "type": "video", "query": "fingers texting smartphone", "fallbackQuery": "hands holding phone night", "credit": "DOPAMINE FIRES ON THE HUNT" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["bottom of the bowl"],
+      "text": "Old media always had natural stopping cues—a newspaper hit the last page, a TV show rolled end credits, or a soup bowl hit bottom. Infinite vertical feeds removed the bottom of the bowl completely, leaving zero natural cue to look up.",
+      "mediaListQueries": [
+        { "type": "video", "query": "reading morning newspaper", "fallbackQuery": "folded daily newspaper coffee", "credit": "NATURAL STOPPING CUES" },
+        { "type": "video", "query": "eating soup bowl spoon", "fallbackQuery": "ceramic bowl hot soup", "credit": "THE BOTTOMLESS BOWL EFFECT" }
+      ]
+    },
+    {
+      "kind": "expected_vs_reality",
+      "style": "clinical",
+      "mood": "mystery",
+      "sfx": "whoosh",
+      "cueWord": "swipe",
+      "eyebrow": "ACT I  •  THE REWARD LOOPHOLE",
+      "headline": "Why Every Swipe Feels Better Than Finishing the Video",
+      "glossary": {
+        "term": "DOPAMINE ANTICIPATION",
+        "definition": "The brain's craving signal that fires while chasing an uncertain reward—peaking before the swipe rather than after you watch."
+      },
+      "left": {
+        "tag": "EVERYDAY SLOW REWARD",
+        "title": "COOKING A REAL MEAL",
+        "steps": [
+          "Chop ingredients with steady patience",
+          "Reward arrives only after real effort",
+          "Brain feels full when plate is empty",
+          "Easy to stop when satisfied"
+        ],
+        "verdict": "NATURAL STOP SIGNAL",
+        "status": "ok"
+      },
+      "right": {
+        "tag": "SHORT-FORM FEED",
+        "title": "THE ENDLESS CHIP BAG",
+        "steps": [
+          "Novelty hits in under two seconds",
+          "Swipe guarantees a mystery next clip",
+          "Craving resets before clip even ends",
+          "Zero feeling of fullness after an hour"
+        ],
+        "verdict": "NEVER FEELS FINISHED",
+        "status": "fail"
+      },
+      "text": "Look at the gap side by side. Cooking a meal builds toward one clear finish line where your brain feels full. On a short-form feed, every swipe restarts the slot machine—so you feel restless the second you put the phone down."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["elevator"],
+      "text": "And once your brain gets used to an express elevator that shoots straight to the tenth floor in three seconds, climbing three flights of real stairs suddenly feels broken—even though your legs are completely fine.",
+      "mediaListQueries": [
+        { "type": "video", "query": "modern glass elevator", "fallbackQuery": "elevator doors building lobby", "credit": "THE EXPRESS ELEVATOR HABIT" },
+        { "type": "video", "query": "person climbing stairs", "fallbackQuery": "walking up concrete stairs", "credit": "EFFORT STARTS TO FEEL SLOWER" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["twenty seconds"],
+      "text": "That is why opening a real book, reading a long email, or starting a quiet school assignment suddenly triggers an invisible itch after twenty seconds. Nothing is wrong with the book—your brain just expects another cut.",
+      "mediaListQueries": [
+        { "type": "video", "query": "reading book wooden table", "fallbackQuery": "open book pages cafe", "credit": "ACT II • SLOW READING FRICTION" },
+        { "type": "video", "query": "frustrated student desk", "fallbackQuery": "stressed student homework paper", "credit": "INVISIBLE ITCH FOR NOVELTY" }
+      ]
+    },
+    {
+      "kind": "compare_bars",
+      "style": "clinical",
+      "mood": "tense",
+      "sfx": "whoosh",
+      "cueWord": "pacemaker",
+      "eyebrow": "PACING GAP  •  FEED VS. REAL LIFE",
+      "headline": "HOW FAST YOUR ATTENTION GETS RESET",
+      "stat": "10X FASTER",
+      "subline": "SHORT FEEDS TRAIN YOU TO EXPECT A PAYOFF EVERY FEW SECONDS",
+      "compareBars": [
+        { "label": "SHORT-FORM FEED", "sub": "Scene Cut & Novelty Rate", "value": 15, "display": "EVERY 15s", "accent": "red" },
+        { "label": "DEEP WORK / BOOK", "sub": "Natural Real-World Pace", "value": 180, "display": "3+ MIN", "accent": "green" }
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "man reading library quiet",
+        "fallbackQuery": "quiet library bookshelf reading",
+        "credit": "REAL TASKS NEED RAMP-UP TIME"
+      },
+      "text": "Think of short videos like a frantic pacemaker. When you feed yourself new jokes, faces, and music every few seconds, a chapter that takes three minutes to get interesting feels agonizingly slow."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["traffic light"],
+      "text": "Notice how quickly boredom now feels unacceptable. Waiting thirty seconds at a red traffic light, standing in line for coffee, or riding in an elevator—millions of hands reach into pockets before five quiet seconds pass.",
+      "mediaListQueries": [
+        { "type": "video", "query": "car waiting traffic light", "fallbackQuery": "city street traffic cars", "credit": "NO MORE MICRO-PAUSES" },
+        { "type": "video", "query": "coffee shop line people", "fallbackQuery": "barista cafe counter queue", "credit": "FIVE QUIET SECONDS FEEL LONG" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["double speed"],
+      "text": "You can even hear this impatience in how we consume long audio or tutorials. Millions now listen to podcasts at double speed and tap forward ten seconds whenever a speaker pauses for breath—treating normal human pacing like a buffering error.",
+      "mediaListQueries": [
+        { "type": "video", "query": "listening podcast headphones", "fallbackQuery": "person wearing headphones desk", "credit": "THE DOUBLE-SPEED HABIT" },
+        { "type": "video", "query": "fast forward video player", "fallbackQuery": "editing timeline screen laptop", "credit": "SKIPPING QUIET PAUSES" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["second screen"],
+      "text": "Even movie night has changed. Instead of watching one film from start to finish, we scroll a second screen in our lap the moment a dialogue scene slows down—splitting one story into half-remembered fragments.",
+      "mediaListQueries": [
+        { "type": "video", "query": "watching television couch", "fallbackQuery": "living room tv sofa dark", "credit": "THE SECOND-SCREEN HABIT" },
+        { "type": "video", "query": "couple couch using phones", "fallbackQuery": "two people smartphones sofa", "credit": "HALF-WATCHING TWO THINGS AT ONCE" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["shower"],
+      "text": "Yet boredom used to play an essential role. Have you noticed your best ideas pop up in the shower, on a walk, or staring out a bus window? Psychologists call that your default mode network—your brain sorting memories when nothing shouts at it.",
+      "mediaListQueries": [
+        { "type": "video", "query": "woman walking park morning", "fallbackQuery": "walking quiet tree path", "credit": "DEFAULT MODE NETWORK" },
+        { "type": "video", "query": "looking out train window", "fallbackQuery": "passenger train scenery glass", "credit": "QUIET MIND CONNECTS IDEAS" }
+      ]
+    },
+    {
+      "kind": "kinetic_statement",
+      "mood": "silence",
+      "sfx": "thud",
+      "cutCues": ["emergency"],
+      "lines": [
+        "BOREDOM USED TO BE FUEL.",
+        "NOW IT FEELS LIKE AN EMERGENCY."
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "man thinking window rain",
+        "fallbackQuery": "person looking rainy glass",
+        "credit": "UNPLUGGED THINKING TIME"
+      },
+      "text": "When every spare ten seconds gets plugged with a fifteen-second clip, that quiet sorting room never opens. Boredom stops feeling like open space and starts feeling like an emergency."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["one quick check"],
+      "text": "And the damage does not stay inside the ten minutes you spent scrolling. Take one quick check of your feed between spreadsheets, and you pay a steep hidden fee afterward.",
+      "mediaListQueries": [
+        { "type": "video", "query": "person laptop phone desk", "fallbackQuery": "office worker checking mobile", "credit": "ACT III • THE HIDDEN TAX" },
+        { "type": "video", "query": "writing notebook pen desk", "fallbackQuery": "hand writing paper notebook", "credit": "GETTING BACK INTO FLOW" }
+      ]
+    },
+    {
+      "kind": "big_stat",
+      "mood": "tense",
+      "cueWord": "twenty-three minutes",
+      "cutCues": ["mental gears"],
+      "text": "Field studies show that after an interruption—like glancing at a short video or alert—it takes an average of twenty-three minutes for your mental gears to climb all the way back into deep focus.",
+      "mediaListQueries": [
+        { "type": "video", "query": "stopwatch timer hands", "fallbackQuery": "metal stopwatch countdown", "credit": "ATTENTION RESIDUE EFFECT" },
+        { "type": "video", "query": "developer coding monitor", "fallbackQuery": "programmer screen dark office", "credit": "REBUILDING MENTAL CONTEXT" }
+      ],
+      "eyebrow": "CONTEXT SWITCHING COST  •  FIELD STUDY",
+      "stat": "23 MIN",
+      "headline": "TIME LOST RECOVERING FROM ONE BRIEF SCROLL",
+      "subline": "A 60-SECOND PEEK CAN SHATTER HALF AN HOUR OF DEEP THOUGHT"
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["faucet drips"],
+      "text": "Think of trying to balance a checkbook while a faucet drips slowly in the next room. Even if you never stand up to fix it, part of your attention keeps listening for the next drop—leaving less brainpower for the math in front of you.",
+      "mediaListQueries": [
+        { "type": "video", "query": "water tap dripping sink", "fallbackQuery": "leaking faucet water drop", "credit": "BACKGROUND MENTAL LEAK" },
+        { "type": "video", "query": "calculating numbers paper", "fallbackQuery": "desk calculator finance notes", "credit": "SPLIT WORKING MEMORY" }
+      ]
+    },
+    {
+      "kind": "web_card",
+      "style": "clinical",
+      "mood": "tense",
+      "cueWord": "face down",
+      "source": "WARD ET AL. • JOURNAL OF ASSOC. FOR CONSUMER RESEARCH (2017)",
+      "date": "800+ PARTICIPANTS • BRAIN DRAIN",
+      "headline": "Even a Silent, Face-Down Phone Shrinks Working Memory",
+      "excerpt": "Participants whose phones sat silently face-down on their desks scored measurably worse on memory and logic tests than people who left their phones in another room.",
+      "highlight": "phones sat silently face-down on their desks",
+      "highlightColor": "red",
+      "mediaQuery": {
+        "type": "video",
+        "query": "smartphone face down table",
+        "fallbackQuery": "black phone wooden table",
+        "credit": "MERE PRESENCE EFFECT"
+      },
+      "text": "In two thousand seventeen, researchers at the University of Texas confirmed this. Simply leaving your phone face down on silent beside you measurably lowered test scores—because part of your brain stays busy ignoring the temptation."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["juggling"],
+      "text": "We like to tell ourselves we are skilled multitaskers, capable of juggling chat windows, work tabs, and quick video breaks seamlessly. Stanford researchers tested that boast directly—and found the exact opposite.",
+      "mediaListQueries": [
+        { "type": "video", "query": "multiple computer monitors", "fallbackQuery": "trading desk dual screens", "credit": "STANFORD PNAS STUDY" },
+        { "type": "video", "query": "typing fast keyboard hands", "fallbackQuery": "close up mechanical keyboard", "credit": "THE MULTITASKING ILLUSION" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["bookmark"],
+      "text": "Imagine reading a novel where someone rips your bookmark out every three minutes. Each time you pick the book back up, you waste energy re-reading two pages just to recall who was talking—that is what tab switching does to complex work.",
+      "mediaListQueries": [
+        { "type": "video", "query": "bookmark pages open book", "fallbackQuery": "holding open novel book", "credit": "THE BROKEN BOOKMARK TAX" },
+        { "type": "video", "query": "messy desk sticky notes", "fallbackQuery": "sticky notes computer desk", "credit": "RELOADING LOST CONTEXT" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["junk"],
+      "text": "People who constantly juggled multiple feeds scored worse on memory, worse at switching tasks, and worst of all at tuning out junk distractions. Instead of building muscle, rapid switching leaves the mental filter loose.",
+      "mediaListQueries": [
+        { "type": "video", "query": "neon signs busy street", "fallbackQuery": "crowded city billboards night", "credit": "WEAKENED DISTRACTION FILTER" },
+        { "type": "video", "query": "student rubbing tired eyes", "fallbackQuery": "tired office worker glasses", "credit": "MENTAL FATIGUE ACCUMULATES" }
+      ]
+    },
+    {
+      "kind": "loss_chart",
+      "style": "clinical",
+      "mood": "tense",
+      "cueWord": "half a minute",
+      "text": "Trace that drop across twenty years: two and a half minutes in two thousand four, seventy-five seconds by twenty twelve, and under half a minute past the forty-seven-second mark today—every platform cut the fuse shorter.",
+      "eyebrow": "ACT III  •  SHRINKING FOCUS WINDOW",
+      "headline": "TWENTY YEARS OF SHRINKING SCREEN ATTENTION",
+      "stat": "47 SEC",
+      "unit": "s",
+      "points": [
+        { "x": "2004", "y": 150, "label": "150s" },
+        { "x": "2012", "y": 75, "label": "75s" },
+        { "x": "2020", "y": 54, "label": "54s", "alert": true },
+        { "x": "Now", "y": 47, "label": "47s", "alert": true }
+      ]
+    },
+    {
+      "kind": "kinetic_statement",
+      "mood": "silence",
+      "sfx": "thud",
+      "cutCues": ["spare minutes"],
+      "lines": [
+        "YOU AREN'T JUST LOSING TIME.",
+        "YOU'RE LOSING DEPTH."
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "deep ocean underwater light",
+        "fallbackQuery": "sunbeams deep blue ocean",
+        "credit": "THE REAL COST OF FRAGMENTATION"
+      },
+      "text": "That is the true cost. You aren't just losing spare minutes on your calendar—you are losing the ability to sit inside one hard idea long enough to master it."
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["espresso"],
+      "text": "Now bring that loop into the bedroom at eleven p.m. Scrolling emotional clips before sleep is like drinking a double espresso right before turning off the lamp—your body lies still while your brain keeps bracing for the next surprise.",
+      "mediaListQueries": [
+        { "type": "video", "query": "pouring espresso coffee cup", "fallbackQuery": "black espresso shot glass", "credit": "ACT IV • LATE-NIGHT STIMULATION" },
+        { "type": "video", "query": "lying awake bed night", "fallbackQuery": "insomnia person dark bedroom", "credit": "ALERT BRAIN ON A PILLOW" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["file cabinet"],
+      "text": "Worse still, memory does not lock in while you watch clips—it files away overnight during deep dream sleep. Think of sleep as the night crew organizing a messy file cabinet; cut that sleep short and half of what you learned disappears.",
+      "mediaListQueries": [
+        { "type": "video", "query": "sleeping peacefully bedroom", "fallbackQuery": "person sleeping white pillow", "credit": "OVERNIGHT MEMORY FILING" },
+        { "type": "video", "query": "folders office filing cabinet", "fallbackQuery": "archive folders neat shelves", "credit": "DEEP SLEEP CONSOLIDATES LEARNING" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "tense",
+      "cutCues": ["next morning"],
+      "text": "Test yourself right now: try naming three clips you watched on a feed two nights ago. Chances are you draw a blank by the next morning, because rapid flashes of outrage or laughter rarely stick around once the screen goes dark.",
+      "mediaListQueries": [
+        { "type": "video", "query": "waking up morning stretch", "fallbackQuery": "morning light bed window", "credit": "THE MORNING MEMORY BLANK" },
+        { "type": "video", "query": "writing journal coffee morning", "fallbackQuery": "diary pen coffee table", "credit": "PASSIVE CLIPS FADE QUICKLY" }
+      ]
+    },
+    {
+      "kind": "timeline_zoom",
+      "style": "clinical",
+      "mood": "tense",
+      "sfx": "whoosh",
+      "cueWord": "ninety minutes",
+      "text": "Watch how the trap tightened: pull-to-refresh arrived in two thousand nine, infinite algorithmic feeds took over in twenty sixteen, fifteen-second loops exploded in twenty twenty, and today teens average over ninety minutes a day on vertical video alone.",
+      "eyebrow": "EVOLUTION OF THE ENDLESS SCROLL",
+      "headline": "HOW THE FEED SHRANK FROM MINUTES TO SECONDS",
+      "timelineEvents": [
+        { "time": "2009", "title": "PULL-TO-REFRESH", "detail": "Gesture mimics pulling a slot handle for fresh updates.", "severity": "warn" },
+        { "time": "2016", "title": "ALGORITHMIC FEEDS", "detail": "Chronological endings vanish inside endless sorted streams.", "severity": "warn" },
+        { "time": "2020", "title": "15-SECOND VERTICAL", "detail": "Auto-playing micro-clips compress dopamine loops under 15s.", "severity": "critical" },
+        { "time": "TODAY", "title": "90+ MIN DAILY", "detail": "Reels, Shorts & Feeds compete across every waking hour.", "severity": "critical" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "mystery",
+      "cutCues": ["subscribe"],
+      "text": "Our phones may fight hard for every spare second, but channels like this exist to slow down and actually explain things clearly—so subscribe if you enjoy calm breakdowns over noise. Now, can a retrained attention span recover?",
+      "mediaListQueries": [
+        { "type": "video", "query": "friends talking coffee shop", "fallbackQuery": "people chatting warm cafe", "credit": "ACT V • SLOW CONVERSATION" },
+        { "type": "video", "query": "sunrise mountain valley calm", "fallbackQuery": "peaceful morning mountain mist", "credit": "YOUR BRAIN REMAINS ADAPTABLE" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["cookie jar"],
+      "text": "The good news is simple: the same brain plasticity that learned the quick-swipe habit can unlearn it. You do not need to smash your phone or move into a cabin—you just need friction, like moving a cookie jar off your desk onto the top shelf.",
+      "mediaListQueries": [
+        { "type": "video", "query": "wooden cabin forest peaceful", "fallbackQuery": "quiet cabin woods morning", "credit": "NO EXTREME DETOX REQUIRED" },
+        { "type": "video", "query": "glass cookie jar kitchen", "fallbackQuery": "cookies kitchen shelf counter", "credit": "ADD TINY FRICTION FIRST" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["couch"],
+      "text": "Even better than willpower is swapping what sits within arm's reach. Put a real paperback or an acoustic guitar right on the couch where your phone usually rests, so tired hands naturally grab something slow instead of a glowing slot handle.",
+      "mediaListQueries": [
+        { "type": "video", "query": "playing acoustic guitar home", "fallbackQuery": "acoustic guitar living room", "credit": "SWAP WHAT SITS NEARBY" },
+        { "type": "video", "query": "cozy sofa reading lamp", "fallbackQuery": "armchair warm reading lamp", "credit": "MAKE SLOW HABITS EASY" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["grayscale"],
+      "text": "Try charging your phone outside the bedroom overnight so your first thirty waking minutes stay yours. Turn your screen to black-and-white grayscale so bright red badges stop shouting, and leave your phone in a bag when you sit down to read.",
+      "mediaListQueries": [
+        { "type": "video", "query": "charging smartphone kitchen", "fallbackQuery": "phone charging cable outlet", "credit": "KEEP PHONES OUT OF BED" },
+        { "type": "video", "query": "black white street calm", "fallbackQuery": "monochrome minimalist desk setup", "credit": "GRAYSCALE LOWERS SCREEN PULL" }
+      ]
+    },
+    {
+      "kind": "raw_broll",
+      "mood": "sad",
+      "cutCues": ["ten-minute"],
+      "text": "Even a ten-minute daily walk without headphones lets your attention breathe again. At first those quiet minutes feel strangely long—then by day five, your focus starts holding steady through an entire chapter or project without checking the clock.",
+      "mediaListQueries": [
+        { "type": "video", "query": "person jogging morning path", "fallbackQuery": "solo walk green park", "credit": "TEN-MINUTE HEADPHONE-FREE WALK" },
+        { "type": "video", "query": "focused woman painting canvas", "fallbackQuery": "artist painting studio calm", "credit": "STEADY FOCUS RETURNS QUICKLY" }
+      ]
+    },
+    {
+      "kind": "swiss_cheese",
+      "style": "clinical",
+      "mood": "sad",
+      "sfx": "whoosh",
+      "eyebrow": "PRACTICAL RECOVERY PLAN",
+      "headline": "FOUR FRICTION MOVES THAT BREAK THE SCROLL",
+      "layers": [
+        { "title": "MOVE 01 • BEDROOM BAN", "sub": "Charge in the kitchen — protect first & last 30 min." },
+        { "title": "MOVE 02 • OTHER ROOM", "sub": "Put the phone out of reach when working or studying." },
+        { "title": "MOVE 03 • GRAYSCALE", "sub": "Strip neon badges and bright feed candy from the screen." },
+        { "title": "MOVE 04 • BOREDOM REP", "sub": "One 10-minute walk daily with zero audio or feeds." }
+      ],
+      "text": "Four tiny barriers beat raw willpower every time: keep the phone out of your bedroom, drop it in another room while working, switch on grayscale, and practice ten unstimulated minutes a day."
+    },
+    {
+      "kind": "kinetic_statement",
+      "mood": "sad",
+      "cutCues": ["overstimulated"],
+      "lines": [
+        "YOUR ATTENTION ISN'T BROKEN.",
+        "IT WAS JUST OVERSTIMULATED."
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "golden hour forest sunlight",
+        "fallbackQuery": "warm sun rays green trees",
+        "credit": "RECLAIM YOUR QUIET"
+      },
+      "text": "Your attention was never permanently broken. It was simply overstimulated by apps competing for every quiet breath—and the moment you give your mind room again, depth comes back."
+    },
+    {
+      "kind": "title_card",
+      "mood": "sad",
+      "text": "Of course, endless video feeds are only half the story. What happens when constant red notification pings keep your stress hormones elevated all afternoon? Watch that episode next.",
+      "mediaQuery": {
+        "type": "video",
+        "query": "man checking phone street",
+        "fallbackQuery": "pedestrian looking phone city",
+        "credit": "NEXT EPISODE • NOTIFICATION STRESS"
+      },
+      "eyebrow": "TECH DISEASE SERIES  •  WATCH NEXT",
+      "headline": "THE SHORT-FORM DOPAMINE TRAP",
+      "subline": "WHY NOTIFICATION PINGS KEEP YOU ON EDGE NEXT"
+    }
+  ]
+}

@@ -60,8 +60,8 @@
       "text": "By twenty fifty, nearly five billion people—almost half of humanity—will struggle to read a road sign across the street without glasses.",
       "mediaListQueries": [
         { "type": "video", "query": "woman open eye", "fallbackQuery": "human eye iris close up", "credit": "ANATOMY • HUMAN EYE" },
-        { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "GLOBAL DEMAND • CORRECTIVE LENSES" },
-        { "type": "video", "query": "eye exam doctor", "fallbackQuery": "ophthalmologist eye exam", "credit": "CLINICAL OPTOMETRY • EXAM" }
+        { "type": "video", "query": "city crowd walking", "fallbackQuery": "crowded city street pedestrians", "credit": "GLOBAL DEMAND • CORRECTIVE LENSES" },
+        { "type": "video", "query": "highway road sign", "fallbackQuery": "road sign street blur", "credit": "DISTANCE BLUR • EVERYDAY SIGN" }
       ],
       "eyebrow": "2050 PROJECTION  •  OPHTHALMOLOGY STUDY",
       "stat": "5 BILLION",
@@ -100,8 +100,8 @@
       ],
       "mediaQuery": {
         "type": "video",
-        "query": "scrolling smartphone dark",
-        "fallbackQuery": "smartphone night dark screen"
+        "query": "person looking phone",
+        "fallbackQuery": "person using smartphone indoors"
       },
       "text": "Yet, it isn't genetics. Something you stare at every single day is physically stretching your eyeball. So how are screens doing this—and why didn't our bodies stop it?"
     },
@@ -139,8 +139,8 @@
       "cutCues": ["simpler truth"],
       "text": "Everyone rushed out to buy forty-dollar blue-light glasses while sitting in a dark bedroom. But clinical trials point to a simpler truth: it isn't just what glows on your screen—it's the outdoor daylight you're skipping.",
       "mediaListQueries": [
-        { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "THE BLUE-LIGHT DISTRACTION" },
-        { "type": "video", "query": "typing laptop desk", "fallbackQuery": "laptop smartphone desk indoor", "credit": "PROLONGED INDOOR FOCUS" }
+        { "type": "video", "query": "eyeglasses desk lamp", "fallbackQuery": "eyeglasses on desk indoor", "credit": "THE BLUE-LIGHT DISTRACTION" },
+        { "type": "video", "query": "typing laptop night", "fallbackQuery": "laptop night dark room", "credit": "PROLONGED INDOOR FOCUS" }
       ]
     },
     {
@@ -209,8 +209,8 @@
       "cutCues": ["magnifying glass"],
       "text": "Imagine stretching a round soccer ball into a long rugby ball. Putting on glasses or getting laser surgery only changes the front surface—like holding a magnifying glass in front of a camera—it never shrinks the stretched eyeball back down.",
       "mediaListQueries": [
-        { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "GLASSES ONLY BEND INCOMING LIGHT" },
-        { "type": "video", "query": "eye exam doctor", "fallbackQuery": "ophthalmologist eye exam", "credit": "THE BACK WALL REMAINS STRETCHED" }
+        { "type": "video", "query": "magnifying glass lens", "fallbackQuery": "magnifying glass optical lens", "credit": "GLASSES ONLY BEND INCOMING LIGHT" },
+        { "type": "video", "query": "eyeglasses optician", "fallbackQuery": "eyeglasses optometrist store", "credit": "THE BACK WALL REMAINS STRETCHED" }
       ]
     },
     {
@@ -224,8 +224,8 @@
       ],
       "mediaQuery": {
         "type": "video",
-        "query": "woman open eye",
-        "fallbackQuery": "human eye iris close up"
+        "query": "close up iris eye",
+        "fallbackQuery": "eye pupil macro photography"
       },
       "text": "Glasses clear the blur today, yet every time your prescription jumps stronger, the physical stretch inside keeps compounding."
     },
@@ -261,8 +261,8 @@
       "highlightColor": "red",
       "mediaQuery": {
         "type": "video",
-        "query": "eye exam doctor",
-        "fallbackQuery": "ophthalmologist eye exam"
+        "query": "hospital doctor clinic",
+        "fallbackQuery": "medical eye clinic equipment"
       },
       "text": "Once stretched past twenty-six millimeters, that thin back wall can tear like worn fabric—raising lifetime odds of detachment, glaucoma, and irreversible blindness."
     },
@@ -272,8 +272,8 @@
       "cutCues": ["bedrooms"],
       "text": "Look at how fast everyday life changed: pocket smartphones arrived in two thousand seven, then twenty twenty lockdowns trapped kids inside bedrooms on screens all day—turning mild glasses into a lifelong risk.",
       "mediaListQueries": [
-        { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "2007+ • POCKET SCREENS EVERYWHERE" },
-        { "type": "video", "query": "scrolling smartphone dark", "fallbackQuery": "smartphone night dark screen", "credit": "2020+ • INDOOR LOCKDOWN HABITS" }
+        { "type": "video", "query": "child using tablet", "fallbackQuery": "child looking at tablet indoor", "credit": "2007+ • POCKET SCREENS EVERYWHERE" },
+        { "type": "video", "query": "working home laptop", "fallbackQuery": "remote work bedroom desk", "credit": "2020+ • INDOOR LOCKDOWN HABITS" }
       ]
     },
     {
@@ -282,8 +282,8 @@
       "cutCues": ["subscribe"],
       "text": "Our eyes may be under pressure, but this channel is just getting started—so if you enjoy everyday breakdowns like this, subscribe below. Now here is the good news: Taiwan proved we can bend the curve back.",
       "mediaListQueries": [
-        { "type": "video", "query": "sunlight forest trees", "fallbackQuery": "sunlight trees park outdoor", "credit": "ACT IV • NATURAL DAYLIGHT" },
-        { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "TAIWAN • 2-HOUR OUTDOOR RECESS" }
+        { "type": "video", "query": "young people coffee", "fallbackQuery": "friends talking cafe daylight", "credit": "ACT IV • NATURAL DAYLIGHT" },
+        { "type": "video", "query": "person reading smartphone", "fallbackQuery": "smartphone screen hand", "credit": "TAIWAN • 2-HOUR OUTDOOR RECESS" }
       ]
     },
     {
@@ -292,8 +292,8 @@
       "cutCues": ["twenty minutes"],
       "text": "When Taiwan required elementary kids to spend two hours outside every school day, rising nearsightedness actually started dropping. Even for adults, simple habits help: eat lunch outdoors, and every twenty minutes look out a window for twenty seconds.",
       "mediaListQueries": [
-        { "type": "video", "query": "sunlight forest trees", "fallbackQuery": "sunlight trees park outdoor", "credit": "TAIWAN RESULT • 2 HOURS OUTDOORS" },
-        { "type": "video", "query": "reading book glasses", "fallbackQuery": "library books desk", "credit": "20-20-20 RULE • BREAK CLOSE FOCUS" }
+        { "type": "video", "query": "children playing park", "fallbackQuery": "children outdoor playground", "credit": "TAIWAN RESULT • 2 HOURS OUTDOORS" },
+        { "type": "video", "query": "looking out window", "fallbackQuery": "person looking through window", "credit": "20-20-20 RULE • BREAK CLOSE FOCUS" }
       ]
     },
     {
@@ -306,8 +306,8 @@
       ],
       "mediaQuery": {
         "type": "video",
-        "query": "sunlight forest trees",
-        "fallbackQuery": "sunlight trees park outdoor"
+        "query": "sunrise golden field",
+        "fallbackQuery": "morning sunlight nature park"
       },
       "text": "Technology did not break your genes. It simply stole the outdoor sunlight your eyes needed to know when to stop growing."
     },
@@ -317,8 +317,8 @@
       "text": "And your eyes are not the only organ reacting to modern screens. Up next, what endless fifteen-second feeds are doing to your brain's reward circuit—watch this video next.",
       "mediaQuery": {
         "type": "video",
-        "query": "scrolling smartphone dark",
-        "fallbackQuery": "smartphone night dark screen",
+        "query": "social media phone",
+        "fallbackQuery": "smartphone scrolling feed",
         "credit": "NEXT EPISODE • DIGITAL DOPAMINE"
       },
       "eyebrow": "TECH DISEASE SERIES  •  WATCH NEXT",
