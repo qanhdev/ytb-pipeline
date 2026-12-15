@@ -6,7 +6,7 @@
   "voice": "am_michael",
   "voiceRef": "voices/voice_vip1.mp3",
   "pinnedComment": "How many hours a day do you spend indoors on screens versus outside in real daylight? Let us know below.",
-  "description": "By 2050, nearly 50% of the global population—roughly 5 billion people—is projected to develop myopia, with almost 1 billion facing severe vision-threatening high myopia. Yet human DNA cannot mutate across an entire region in two generations. Drawing on peer-reviewed ophthalmology research and East Asian public health interventions, this investigation breaks down how indoor screens and missing daylight silence the retina's dopamine brake and physically stretch the human eyeball.",
+  "description": "By 2050, nearly 50% of the global population—roughly 5 billion people—is projected to develop myopia, with almost 1 billion facing severe vision-threatening high myopia. Yet human DNA cannot mutate across an entire region in two generations. Using everyday examples alongside peer-reviewed ophthalmology research and East Asian public health data, this investigation breaks down how indoor screens and missing daylight silence the eye's natural stop signal and physically stretch the eyeball.",
   "factCheck": [
     "Holden BA et al., Ophthalmology (May 2016): 'Global Prevalence of Myopia and High Myopia and Temporal Trends from 2000 through 2050' projects 49.8% global myopia (~4.76B) and 9.8% high myopia (~938M) by 2050.",
     "East & Southeast Asian urban young-adult myopia prevalence has reached 80%–90%, with 10%–20% having high myopia (<= -6.00 diopters).",
@@ -16,9 +16,9 @@
   "chapters": [
     { "title": "What Happened to Human Eyesight?", "scene": 0 },
     { "title": "Act I — The Blue-Light & Genetic Myths", "scene": 4 },
-    { "title": "Act II — The Dopamine Loophole", "scene": 8 },
-    { "title": "Act III — The 26-Millimeter Cliff", "scene": 12 },
-    { "title": "Act IV — How Taiwan Reversed the Curve", "scene": 15 }
+    { "title": "Act II — The Light-Switch Loophole", "scene": 8 },
+    { "title": "Act III — The Stretched-Ball Problem", "scene": 11 },
+    { "title": "Act IV — How Taiwan Reversed the Curve", "scene": 14 }
   ],
   "thumbnail": {
     "layout": "fern_evidence",
@@ -40,46 +40,44 @@
       "mood": "tense",
       "sfx": "boom",
       "cutCues": ["human eyesight"],
-      "eyebrow": "GLOBAL HEALTH ANOMALY",
       "lines": [
         "WHAT HAPPENED TO",
         "HUMAN EYESIGHT?"
       ],
-      "subline": "4.76 BILLION CASES PROJECTED BY 2050",
       "mediaQuery": {
         "type": "video",
         "query": "scrolling smartphone dark",
         "fallbackQuery": "smartphone night dark screen",
         "credit": "INDOOR EXPOSURE • NIGHTTIME SCREENS"
       },
-      "text": "What happened to human eyesight? Right now, one of the fastest-spreading physical changes in modern medicine is happening silently inside hundreds of millions of bedrooms."
+      "text": "What happened to human eyesight? Right now, one of the fastest-spreading physical changes in modern life is happening silently inside millions of bedrooms."
     },
     {
       "kind": "big_stat",
       "mood": "tense",
       "cueWord": "five billion",
       "cutCues": ["half of humanity", "glasses"],
-      "text": "By twenty fifty, nearly five billion people—almost half of humanity—will struggle to read a road sign across the street without prescription glasses.",
+      "text": "By twenty fifty, nearly five billion people—almost half of humanity—will struggle to read a road sign across the street without glasses.",
       "mediaListQueries": [
         { "type": "video", "query": "woman open eye", "fallbackQuery": "human eye iris close up", "credit": "ANATOMY • HUMAN EYE" },
         { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "GLOBAL DEMAND • CORRECTIVE LENSES" },
         { "type": "video", "query": "eye exam doctor", "fallbackQuery": "ophthalmologist eye exam", "credit": "CLINICAL OPTOMETRY • EXAM" }
       ],
-      "eyebrow": "2050 PROJECTION  •  OPHTHALMOLOGY META-ANALYSIS",
+      "eyebrow": "2050 PROJECTION  •  OPHTHALMOLOGY STUDY",
       "stat": "5 BILLION",
-      "headline": "NEARLY HALF OF HUMANITY MYOPIC",
+      "headline": "NEARLY HALF OF HUMANITY NEARSIGHTED",
       "subline": "ALMOST 1 BILLION AT SEVERE VISION-LOSS RISK"
     },
     {
       "kind": "compare_bars",
       "mood": "tense",
-      "cueWord": "ninety percent",
+      "cueWord": "eight out of ten",
       "eyebrow": "TWO-GENERATION SURGE",
       "headline": "NEARSIGHTEDNESS IN YOUNG ADULTS",
       "stat": "4X JUMP",
-      "subline": "UP TO 20% ALREADY CLASSIFIED AS HIGH MYOPIA",
+      "subline": "UP TO 20% ALREADY NEED VERY THICK LENSES",
       "compareBars": [
-        { "label": "1970s BASELINE", "sub": "Prior Generations", "value": 22, "display": "~22%", "accent": "blue" },
+        { "label": "1970s BASELINE", "sub": "Grandparents' Generation", "value": 22, "display": "~22%", "accent": "blue" },
         { "label": "EAST ASIAN CITIES", "sub": "Seoul · Taipei · Singapore", "value": 85, "display": "80–90%", "accent": "red" }
       ],
       "mediaQuery": {
@@ -88,32 +86,30 @@
         "fallbackQuery": "seoul night street neon",
         "credit": "EAST ASIA • URBAN CENTERS"
       },
-      "text": "In major East Asian cities, eighty to ninety percent of young adults are already nearsighted—jumping fourfold from roughly twenty percent just two generations ago."
+      "text": "Walk through Seoul or Taipei today and eight out of ten young people wear glasses or contacts—jumping fourfold from roughly twenty percent just two generations ago."
     },
     {
       "kind": "kinetic_statement",
       "mood": "silence",
       "sfx": "thud",
       "cutCues": ["stretching", "stop it"],
-      "eyebrow": "THE PARADOX",
       "lines": [
         "YET, IT ISN'T GENETICS.",
         "YOUR EYEBALL IS STRETCHING.",
         "HOW DO WE STOP IT?"
       ],
-      "subline": "ACT I BEGINS",
       "mediaQuery": {
         "type": "video",
         "query": "scrolling smartphone dark",
         "fallbackQuery": "smartphone night dark screen"
       },
-      "text": "Yet, it isn't genetics. Something you stare at every single day is physically stretching the human eyeball. So how are screens doing this—and why didn't our biology stop it?"
+      "text": "Yet, it isn't genetics. Something you stare at every single day is physically stretching your eyeball. So how are screens doing this—and why didn't our bodies stop it?"
     },
     {
       "kind": "raw_broll",
       "mood": "mystery",
       "cutCues": ["DNA"],
-      "text": "For decades, parents blamed reading in dim light or inherited bad eyesight. But human DNA simply cannot mutate across entire nations in forty years.",
+      "text": "For decades, parents blamed reading under a blanket or inheriting bad eyesight. But human DNA simply cannot rewrite itself across entire countries in just forty years.",
       "mediaListQueries": [
         { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "NEAR-WORK • CLASSROOMS" },
         { "type": "video", "query": "reading book glasses", "fallbackQuery": "library books desk", "credit": "MYTH • GENETIC EXPLANATION" }
@@ -135,13 +131,13 @@
         "query": "eye exam doctor",
         "fallbackQuery": "ophthalmologist eye exam"
       },
-      "text": "In twenty sixteen, researchers analyzed one hundred forty-five studies covering over two million people—projecting four point seven six billion cases by twenty fifty."
+      "text": "In twenty sixteen, researchers pooled one hundred forty-five studies covering two million people—projecting four point seven six billion nearsighted cases by twenty fifty."
     },
     {
       "kind": "raw_broll",
       "mood": "mystery",
-      "cutCues": ["different culprit"],
-      "text": "Everyone rushed to buy blue-light blocking glasses to save their eyes. Yet clinical trials keep pointing to a completely different culprit: not just the light coming out of your screen, but the daylight you are missing.",
+      "cutCues": ["simpler truth"],
+      "text": "Everyone rushed out to buy forty-dollar blue-light glasses while sitting in a dark bedroom. But clinical trials point to a simpler truth: it isn't just what glows on your screen—it's the outdoor daylight you're skipping.",
       "mediaListQueries": [
         { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "THE BLUE-LIGHT DISTRACTION" },
         { "type": "video", "query": "typing laptop desk", "fallbackQuery": "laptop smartphone desk indoor", "credit": "PROLONGED INDOOR FOCUS" }
@@ -153,94 +149,79 @@
       "mood": "mystery",
       "sfx": "whoosh",
       "cueWord": "thirty times",
-      "eyebrow": "ILLUMINANCE GAP  •  INDOOR VS. OUTDOOR",
-      "headline": "WHY SCREENS STARVE THE RETINA",
+      "eyebrow": "BRIGHTNESS GAP  •  BEDROOM VS. PARK",
+      "headline": "WHY SCREENS STARVE YOUR EYES OF LIGHT",
       "stat": "33X GAP",
-      "subline": "INDOOR SCREENS NEVER HIT THE BRIGHTNESS THRESHOLD",
+      "subline": "EVEN A SHADED PARK BENCH BEATS BRIGHT OFFICE LIGHTS",
       "compareBars": [
-        { "label": "INDOOR SCREEN", "sub": "Office & Bedroom Lighting", "value": 300, "display": "~300 LUX", "accent": "red" },
-        { "label": "OUTDOOR DAYLIGHT", "sub": "Shaded Park / Daylight", "value": 10000, "display": "10,000+ LUX", "accent": "green" }
+        { "label": "INDOOR SCREEN", "sub": "Living Room & Desk Lamp", "value": 300, "display": "~300 LUX", "accent": "red" },
+        { "label": "OUTDOOR DAYLIGHT", "sub": "Even Under Shade", "value": 10000, "display": "10,000+ LUX", "accent": "green" }
       ],
       "mediaQuery": {
         "type": "video",
         "query": "sunlight forest trees",
         "fallbackQuery": "sunlight trees park outdoor"
       },
-      "text": "An indoor screen sits around three hundred lux. Step outside—even in the shade—and natural daylight delivers over ten thousand lux, more than thirty times brighter."
+      "text": "Your brightest desk screen sits around three hundred lux. Step outside—even under a tree in the shade—and daylight hits ten thousand lux, more than thirty times brighter."
     },
     {
       "kind": "expected_vs_reality",
+      "style": "clinical",
       "mood": "mystery",
       "sfx": "whoosh",
-      "cueWord": "dopamine",
-      "eyebrow": "ACT II  •  THE DOPAMINE LOOPHOLE",
-      "headline": "How Sunlight Tells the Eyeball When to Stop",
+      "cueWord": "light switch",
+      "eyebrow": "ACT II  •  THE LIGHT-SWITCH LOOPHOLE",
+      "headline": "Like a Houseplant, Eyes Need Real Sun to Stop Growing",
       "glossary": {
-        "term": "RETINAL DOPAMINE",
-        "definition": "A chemical brake released under bright daylight that stops excessive eyeball elongation."
+        "term": "DOPAMINE BRAKE",
+        "definition": "A chemical signal released under bright outdoor sunlight that tells a growing eyeball when to stop stretching."
       },
       "left": {
         "tag": "EXPECTED • OUTDOOR DAYLIGHT",
-        "title": "NATURAL STOP BRAKE",
+        "title": "THE STOP SWITCH IS ON",
         "steps": [
-          "10,000+ lux hits the retina",
-          "Cells release retinal dopamine",
-          "Sclera locks into healthy shape",
-          "Light focuses cleanly on retina"
+          "10,000+ lux outdoor light hits eye",
+          "Eye releases dopamine brake",
+          "Eyeball locks into round shape",
+          "Distance vision stays sharp"
         ],
-        "verdict": "22–24 MM HEALTHY EYE",
+        "verdict": "HEALTHY ROUND EYE",
         "status": "ok"
       },
       "right": {
-        "tag": "REALITY • INDOOR SCREENS",
-        "title": "SILENT OVERGROWTH",
+        "tag": "REALITY • ALL-DAY SCREENS",
+        "title": "THE SWITCH STAYS OFF",
         "steps": [
-          "Hours of dim 300-lux screen focus",
-          "Retinal dopamine stays starved",
-          "Near blur triggers growth signal",
-          "Eyeball stretches past 26 mm"
+          "Dim 300-lux indoor lighting all day",
+          "Dopamine stop signal goes quiet",
+          "Close phone focus keeps growth on",
+          "Eyeball slowly stretches longer"
         ],
-        "verdict": "PERMANENT AXIAL STRETCH",
+        "verdict": "BLURRY DISTANCE VISION",
         "status": "fail"
       },
-      "text": "Under bright outdoor light, your retina releases dopamine—the biochemical brake telling a growing eyeball when to stop. Indoors in front of screens, that dopamine brake goes quiet."
+      "text": "Think of outdoor sunlight like a light switch on a growing houseplant. Bright light flips your eye's dopamine brake, telling it when to stop. Indoors on screens, that switch stays off."
     },
     {
-      "kind": "flow_sim",
+      "kind": "raw_broll",
       "mood": "tense",
       "sfx": "glitch",
-      "cueWord": "camera",
-      "eyebrow": "MECHANISM  •  THE CAMERA-BODY TRAP",
-      "headline": "Why Glasses Never Fix the Structural Stretch",
-      "counterLabel": "PROJECTED CASES BY 2050",
-      "counterMax": 4760000000,
-      "flowNodes": [
-        { "id": "screen", "label": "INDOOR SCREENS", "sub": "Dim Lux + Near Focus", "x": 200, "y": 310, "role": "source" },
-        { "id": "retina", "label": "RETINA", "sub": "Low Dopamine Brake", "x": 620, "y": 310, "role": "source" },
-        { "id": "sclera", "label": "SCLERA WALL", "sub": "Tissue Remodels", "x": 1080, "y": 170, "role": "fail" },
-        { "id": "axial", "label": "AXIAL LENGTH", "sub": "Stretches > 26 mm", "x": 1080, "y": 460, "role": "fail" },
-        { "id": "damage", "label": "RETINAL TEAR", "sub": "Thinning & Detachment", "x": 1480, "y": 310, "role": "target" }
-      ],
-      "flowEdges": [
-        { "from": "screen", "to": "retina", "label": "LOW LUX", "bad": true },
-        { "from": "retina", "to": "sclera", "label": "NO BRAKE", "bad": true },
-        { "from": "sclera", "to": "axial", "label": "ELONGATES", "bad": true },
-        { "from": "axial", "to": "damage", "label": "PULLS RETINA", "bad": true },
-        { "from": "damage", "to": "screen", "label": "STRONGER GLASSES", "bad": true }
-      ],
-      "text": "Think of your eye like a camera. Glasses and laser surgery only bend light at the front lens, but they never shrink a stretched camera body—leaving the retina pulled thin."
+      "cutCues": ["magnifying glass"],
+      "text": "Imagine stretching a round soccer ball into a long rugby ball. Putting on glasses or getting laser surgery only changes the front surface—like holding a magnifying glass in front of a camera—it never shrinks the stretched eyeball back down.",
+      "mediaListQueries": [
+        { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "GLASSES ONLY BEND INCOMING LIGHT" },
+        { "type": "video", "query": "eye exam doctor", "fallbackQuery": "ophthalmologist eye exam", "credit": "THE BACK WALL REMAINS STRETCHED" }
+      ]
     },
     {
       "kind": "kinetic_statement",
       "mood": "silence",
       "sfx": "thud",
       "cutCues": ["prescription"],
-      "eyebrow": "THE ILLUSION OF CORRECTION",
       "lines": [
         "GLASSES CLEAR THE BLUR.",
         "THEY NEVER SHRINK THE EYE."
       ],
-      "subline": "EVERY MILLIMETER COMPOUNDS RISK",
       "mediaQuery": {
         "type": "video",
         "query": "woman open eye",
@@ -250,18 +231,19 @@
     },
     {
       "kind": "loss_chart",
+      "style": "clinical",
       "mood": "tense",
-      "cueWord": "twenty-six millimeters",
-      "text": "Normal adult eyes measure roughly twenty-two to twenty-four millimeters front to back. Once axial stretching crosses twenty-six millimeters, serious eye disease risk surges sharply.",
-      "eyebrow": "ACT III  •  THE 26-MILLIMETER CLIFF",
-      "headline": "AXIAL ELONGATION VS. HEALTHY EYE",
+      "cueWord": "two stacked coins",
+      "text": "A healthy adult eye is about twenty-three millimeters deep—roughly the width of a quarter. Stretch it by just the thickness of two stacked coins past twenty-six millimeters, and the back wall pulls thin like an overused rubber band.",
+      "eyebrow": "ACT III  •  THE STRETCHED-BALL PROBLEM",
+      "headline": "WIDTH OF A QUARTER VS. OVERSTRETCHED EYE",
       "stat": "> 26 MM",
       "unit": "mm",
       "points": [
         { "x": "Age 6", "y": 21.5, "label": "21.5 mm" },
-        { "x": "Age 10", "y": 23.0, "label": "23.0 mm" },
+        { "x": "Quarter", "y": 23.0, "label": "23 mm (Normal)" },
         { "x": "Age 14", "y": 24.8, "label": "24.8 mm" },
-        { "x": "Age 18", "y": 26.2, "label": "26.2 mm", "alert": true },
+        { "x": "+2 Coins", "y": 26.2, "label": "26.2 mm", "alert": true },
         { "x": "High Risk", "y": 28.0, "label": "28+ mm", "alert": true }
       ]
     },
@@ -272,68 +254,56 @@
       "sfx": "boom",
       "cueWord": "blindness",
       "source": "INTERNATIONAL MYOPIA INSTITUTE • CLINICAL CONSENSUS",
-      "date": "PATHOLOGICAL MYOPIA",
-      "headline": "Why High Myopia Is Not a Minor Inconvenience",
-      "excerpt": "Axial elongation above 26 mm stretches and thins the back of the eye—exponentially multiplying the lifelong risk of retinal detachment, myopic maculopathy, glaucoma, and premature blindness.",
-      "highlight": "retinal detachment, myopic maculopathy, glaucoma, and premature blindness",
+      "date": "WHY THICKNESS MATTERS",
+      "headline": "A Stretched Wall Tears Like Worn Fabric",
+      "excerpt": "Once an eyeball stretches past 26 mm, the light-sensing tissue at the back thins out—sharply raising the lifetime odds of tears, retinal detachment, glaucoma, and premature blindness.",
+      "highlight": "tears, retinal detachment, glaucoma, and premature blindness",
       "highlightColor": "red",
       "mediaQuery": {
         "type": "video",
         "query": "eye exam doctor",
         "fallbackQuery": "ophthalmologist eye exam"
       },
-      "text": "Above twenty-six millimeters, stretched tissue raises the lifelong odds of retinal detachment, maculopathy, glaucoma, and irreversible blindness."
+      "text": "Once stretched past twenty-six millimeters, that thin back wall can tear like worn fabric—raising lifetime odds of detachment, glaucoma, and irreversible blindness."
     },
     {
-      "kind": "timeline_zoom",
+      "kind": "raw_broll",
       "mood": "tense",
-      "cueWord": "lockdowns",
-      "eyebrow": "FIVE-DECADE TRAJECTORY  •  GLOBAL SHIFT",
-      "headline": "How Tech Turned a Mild Trait Into a Pandemic",
-      "timelineEvents": [
-        { "time": "1970s", "title": "Baseline", "detail": "Most populations under 25% myopic.", "severity": "info" },
-        { "time": "2007", "title": "Smartphone Era", "detail": "Pocket screens lock near-focus all day.", "severity": "warn" },
-        { "time": "2016", "title": "50% Warning", "detail": "Holden study forecasts 4.76B by 2050.", "severity": "critical" },
-        { "time": "2020+", "title": "Lockdown Spike", "detail": "Remote classes cut outdoor daylight hours.", "severity": "critical" },
-        { "time": "2050", "title": "938M High Risk", "detail": "Pathological vision loss hits global scale.", "severity": "critical" }
-      ],
-      "text": "The younger a child loses daylight to screens, the longer the eye stretches—especially after two thousand seven smartphones and twenty twenty lockdowns."
+      "cutCues": ["bedrooms"],
+      "text": "Look at how fast everyday life changed: pocket smartphones arrived in two thousand seven, then twenty twenty lockdowns trapped kids inside bedrooms on screens all day—turning mild glasses into a lifelong risk.",
+      "mediaListQueries": [
+        { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "2007+ • POCKET SCREENS EVERYWHERE" },
+        { "type": "video", "query": "scrolling smartphone dark", "fallbackQuery": "smartphone night dark screen", "credit": "2020+ • INDOOR LOCKDOWN HABITS" }
+      ]
     },
     {
       "kind": "raw_broll",
       "mood": "sad",
       "cutCues": ["subscribe"],
-      "text": "Our eyes may be under pressure, but this channel is just getting started—so if you enjoy evidence-based deep dives like this, subscribe below. Now here is the good news: Taiwan actually proved the curve can bend.",
+      "text": "Our eyes may be under pressure, but this channel is just getting started—so if you enjoy everyday breakdowns like this, subscribe below. Now here is the good news: Taiwan proved we can bend the curve back.",
       "mediaListQueries": [
         { "type": "video", "query": "sunlight forest trees", "fallbackQuery": "sunlight trees park outdoor", "credit": "ACT IV • NATURAL DAYLIGHT" },
-        { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "TAIWAN • TIAN-TIAN 120 POLICY" }
+        { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "TAIWAN • 2-HOUR OUTDOOR RECESS" }
       ]
     },
     {
-      "kind": "swiss_cheese",
-      "style": "clinical",
+      "kind": "raw_broll",
       "mood": "sad",
-      "cutCues": ["Taiwan"],
-      "text": "When Taiwan introduced two hours of daily outdoor time in schools, rising childhood myopia rates slowed and began reversing—showing daylight and early clinical control actually work.",
-      "eyebrow": "EVIDENCE-BASED COUNTERMEASURES",
-      "headline": "FOUR DEFENSES THAT SLOW THE STRETCH",
-      "layers": [
-        { "title": "DEFENSE 1", "sub": "2h Daily Daylight" },
-        { "title": "DEFENSE 2", "sub": "20-20-20 Breaks" },
-        { "title": "DEFENSE 3", "sub": "Early Screening" },
-        { "title": "DEFENSE 4", "sub": "Defocus / Atropine" }
+      "cutCues": ["twenty minutes"],
+      "text": "When Taiwan required elementary kids to spend two hours outside every school day, rising nearsightedness actually started dropping. Even for adults, simple habits help: eat lunch outdoors, and every twenty minutes look out a window for twenty seconds.",
+      "mediaListQueries": [
+        { "type": "video", "query": "sunlight forest trees", "fallbackQuery": "sunlight trees park outdoor", "credit": "TAIWAN RESULT • 2 HOURS OUTDOORS" },
+        { "type": "video", "query": "reading book glasses", "fallbackQuery": "library books desk", "credit": "20-20-20 RULE • BREAK CLOSE FOCUS" }
       ]
     },
     {
       "kind": "kinetic_statement",
       "mood": "sad",
       "cutCues": ["stole"],
-      "eyebrow": "THE TAKEAWAY",
       "lines": [
         "TECH DIDN'T BREAK YOUR GENES.",
         "IT STOLE YOUR DAYLIGHT."
       ],
-      "subline": "STEP OUTSIDE BEFORE HABITS BECOME PERMANENT",
       "mediaQuery": {
         "type": "video",
         "query": "sunlight forest trees",
@@ -344,7 +314,7 @@
     {
       "kind": "title_card",
       "mood": "sad",
-      "text": "And your eyes are not the only organ reacting to modern screens. Up next, what endless fifteen-second feeds are doing to your brain's dopamine circuit—watch this video next.",
+      "text": "And your eyes are not the only organ reacting to modern screens. Up next, what endless fifteen-second feeds are doing to your brain's reward circuit—watch this video next.",
       "mediaQuery": {
         "type": "video",
         "query": "scrolling smartphone dark",
