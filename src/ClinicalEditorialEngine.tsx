@@ -113,9 +113,7 @@ const RoughShape: React.FC<RoughShapeProps> = ({
 	);
 };
 
-const PaperTextureOverlay: React.FC<{frame: number}> = ({frame}) => {
-	const flickerSeed = 10 + (Math.floor(frame / 3) % 12);
-
+const PaperTextureOverlay: React.FC<{frame: number}> = ({frame: _frame}) => {
 	return (
 		<AbsoluteFill style={{pointerEvents: 'none', zIndex: 30}}>
 			<div
@@ -126,39 +124,6 @@ const PaperTextureOverlay: React.FC<{frame: number}> = ({frame}) => {
 						'radial-gradient(ellipse at 50% 45%, rgba(244,239,230,0) 58%, rgba(196,184,162,0.34) 100%)',
 				}}
 			/>
-
-			<svg
-				width="1920"
-				height="1080"
-				style={{position: 'absolute', inset: 0, opacity: 0.2, mixBlendMode: 'multiply'}}
-			>
-				<filter id="ce-paper-grain">
-					<feTurbulence
-						type="fractalNoise"
-						baseFrequency="0.68"
-						numOctaves={3}
-						seed={4}
-						stitchTiles="stitch"
-					/>
-					<feColorMatrix type="saturate" values="0" />
-					<feComponentTransfer>
-						<feFuncA type="linear" slope="0.22" />
-					</feComponentTransfer>
-				</filter>
-				<rect width="1920" height="1080" filter="url(#ce-paper-grain)" />
-			</svg>
-
-			<svg
-				width="1920"
-				height="1080"
-				style={{position: 'absolute', inset: 0, opacity: 0.04, mixBlendMode: 'multiply'}}
-			>
-				<filter id="ce-film-flicker">
-					<feTurbulence type="turbulence" baseFrequency="0.85" numOctaves={2} seed={flickerSeed} />
-					<feColorMatrix type="saturate" values="0" />
-				</filter>
-				<rect width="1920" height="1080" filter="url(#ce-film-flicker)" />
-			</svg>
 		</AbsoluteFill>
 	);
 };

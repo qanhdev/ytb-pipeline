@@ -104,6 +104,7 @@ export type DocuScene = {
 	| 'kinetic_statement'
 	| 'compare_bars'
 	| 'web_card'
+	| 'raw_broll'
 	| 'title_card';
 	from: number;
 	duration: number;
@@ -746,8 +747,8 @@ const SceneMediaHero: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 				media={scene.media}
 				mediaList={scene.mediaList}
 				duration={scene.duration}
-				brightness={0.92}
-				grayscale={8}
+				brightness={0.98}
+				grayscale={0}
 				hideCredit={Boolean(scene.glossary)}
 			/>
 			<DoubleExposureOverlay kind={scene.overlayMap} />
@@ -804,8 +805,8 @@ const SceneBigStat: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 					media={scene.media}
 					mediaList={scene.mediaList}
 					duration={scene.duration}
-					brightness={0.88}
-					grayscale={10}
+					brightness={0.98}
+					grayscale={0}
 					hideCredit={Boolean(scene.glossary)}
 				/>
 				<DoubleExposureOverlay kind={scene.overlayMap} />
@@ -826,7 +827,7 @@ const SceneBigStat: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 					}}
 				>
 					{scene.eyebrow ? (
-						<div style={{ fontFamily: MONO, fontSize: 21, letterSpacing: 2.5, color: '#38bdf8', marginBottom: 10 }}>
+						<div style={{ fontFamily: MONO, fontSize: 21, letterSpacing: 2.5, color: '#e2e8f0', marginBottom: 10 }}>
 							{scene.eyebrow}
 						</div>
 					) : null}
@@ -2435,7 +2436,7 @@ const BeatCameraWrapper: React.FC<{ beats?: number[]; children: React.ReactNode 
 	);
 };
 
-// 15. Logically Answered style: Giant center kinetic statement over blurred/dimmed moving B-roll
+// 15. Logically Answered style: Clean flat kinetic statement over visible moving B-roll
 const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
@@ -2451,13 +2452,13 @@ const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 				media={scene.media}
 				mediaList={scene.mediaList}
 				duration={scene.duration}
-				brightness={0.42}
-				grayscale={18}
+				brightness={0.62}
+				grayscale={0}
 				hideCredit
 			/>
 			<AbsoluteFill
 				style={{
-					background: 'radial-gradient(circle at center, rgba(6, 8, 13, 0.35) 0%, rgba(4, 6, 10, 0.86) 100%)',
+					background: 'radial-gradient(circle at center, rgba(6, 8, 13, 0.18) 0%, rgba(4, 6, 10, 0.62) 100%)',
 					display: 'flex',
 					flexDirection: 'column',
 					alignItems: 'center',
@@ -2466,25 +2467,6 @@ const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 					textAlign: 'center',
 				}}
 			>
-				{scene.eyebrow ? (
-					<div
-						style={{
-							fontFamily: MONO,
-							fontSize: 24,
-							fontWeight: 700,
-							letterSpacing: 3.5,
-							color: '#facc15',
-							backgroundColor: 'rgba(15, 23, 42, 0.75)',
-							border: '1px solid rgba(250, 204, 21, 0.45)',
-							padding: '8px 22px',
-							borderRadius: 6,
-							marginBottom: 28,
-						}}
-					>
-						{scene.eyebrow}
-					</div>
-				) : null}
-
 				<div style={{ display: 'flex', flexDirection: 'column', gap: 16, alignItems: 'center' }}>
 					{lines.map((ln, idx) => {
 						const startF = idx === 0 ? 0 : cuts[idx - 1] ?? Math.floor((idx / lines.length) * scene.duration * 0.65);
@@ -2500,8 +2482,8 @@ const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 									fontWeight: 900,
 									lineHeight: 1.05,
 									letterSpacing: -2,
-									color: isAlert ? '#ff3b30' : '#ffffff',
-									textShadow: isAlert ? '0 8px 42px rgba(255, 59, 48, 0.55)' : '0 8px 36px rgba(0,0,0,0.85)',
+									color: isAlert ? '#ef4444' : '#ffffff',
+									textShadow: '0 4px 16px rgba(0, 0, 0, 0.65)',
 									opacity: visible ? pop : 0,
 									transform: `scale(${visible ? interpolate(pop, [0, 1], [0.88, 1]) : 0.88})`,
 								}}
@@ -2511,13 +2493,24 @@ const SceneKineticStatement: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 						);
 					})}
 				</div>
-
-				{scene.subline ? (
-					<div style={{ fontFamily: MONO, fontSize: 26, color: '#cbd5e1', letterSpacing: 2, marginTop: 32 }}>
-						{scene.subline}
-					</div>
-				) : null}
 			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+// 18. Pure human-edited B-roll cuts: full-bleed natural footage with zero overlaid text boxes
+const SceneRawBroll: React.FC<{ scene: DocuScene }> = ({ scene }) => {
+	const opacity = useFadeEnvelope(scene.duration);
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={1.0}
+				grayscale={0}
+				hideCredit
+			/>
 		</AbsoluteFill>
 	);
 };
@@ -2794,6 +2787,8 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 								<SceneCompareBars scene={scene} />
 							) : scene.kind === 'web_card' ? (
 								<SceneWebCard scene={scene} />
+							) : scene.kind === 'raw_broll' ? (
+								<SceneRawBroll scene={scene} />
 							) : (
 								<SceneTitleCard scene={scene} />
 							)}

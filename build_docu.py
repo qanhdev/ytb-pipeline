@@ -34,6 +34,7 @@ VOICE_PRESETS = {
     "investigator_crisp": "voices/my_voices_02.mp3",
     "v2": "voices/my_voices_02.mp3",
     "voice2": "voices/my_voices_02.mp3",
+    "vip1": "voices/voice_vip1.mp3",
 }
 
 
@@ -449,15 +450,19 @@ def main():
     out_mp4 = ROOT / "out" / f"{slug}.mp4"
     thumb_out = ROOT / "out" / f"{slug}_thumb.png"
     subprocess.run(
-        remotion_cmd + ["still", "src/index.ts", "DocuThumbnail", str(thumb_out), "--log=warn"],
+        remotion_cmd + ["still", "src/index.ts", "DocuThumbnail", str(thumb_out), "--quiet"],
         cwd=ROOT,
         check=True,
         shell=(sys.platform == "win32"),
     )
     print(f"Rendered thumbnail: {thumb_out}")
-    print(f"Rendering video with composition: {composition} ({total_frames} frames)...")
+    conc = os.environ.get("DOCU_CONCURRENCY", "").strip()
+    render_cmd = remotion_cmd + ["render", "src/index.ts", composition, str(out_mp4), "--quiet"]
+    if conc:
+        render_cmd.append(f"--concurrency={conc}")
+    print(f"Rendering video with composition: {composition} ({total_frames} frames, concurrency={conc or 'auto'})...")
     subprocess.run(
-        remotion_cmd + ["render", "src/index.ts", composition, str(out_mp4), "--log=warn"],
+        render_cmd,
         cwd=ROOT,
         check=True,
         shell=(sys.platform == "win32"),
@@ -485,7 +490,7 @@ def main():
         ]
     for name, frm in preview_map:
         subprocess.run(
-            remotion_cmd + ["still", "src/index.ts", composition, f"out/{name}", f"--frame={frm}", "--log=warn"],
+            remotion_cmd + ["still", "src/index.ts", composition, f"out/{name}", f"--frame={frm}", "--quiet"],
             cwd=ROOT,
             check=True,
             shell=(sys.platform == "win32"),

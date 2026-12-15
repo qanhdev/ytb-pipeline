@@ -4,6 +4,7 @@
   "composition": "DocuEngine",
   "slug": "screen_myopia_epidemic",
   "voice": "am_michael",
+  "voiceRef": "voices/voice_vip1.mp3",
   "pinnedComment": "How many hours a day do you spend indoors on screens versus outside in real daylight? Let us know below.",
   "description": "By 2050, nearly 50% of the global population—roughly 5 billion people—is projected to develop myopia, with almost 1 billion facing severe vision-threatening high myopia. Yet human DNA cannot mutate across an entire region in two generations. Drawing on peer-reviewed ophthalmology research and East Asian public health interventions, this investigation breaks down how indoor screens and missing daylight silence the retina's dopamine brake and physically stretch the human eyeball.",
   "factCheck": [
@@ -60,7 +61,7 @@
       "cutCues": ["half of humanity", "glasses"],
       "text": "By twenty fifty, nearly five billion people—almost half of humanity—will struggle to read a road sign across the street without prescription glasses.",
       "mediaListQueries": [
-        { "type": "video", "query": "human eye iris", "fallbackQuery": "human eye iris close up", "credit": "ANATOMY • HUMAN EYE" },
+        { "type": "video", "query": "woman open eye", "fallbackQuery": "human eye iris close up", "credit": "ANATOMY • HUMAN EYE" },
         { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "GLOBAL DEMAND • CORRECTIVE LENSES" },
         { "type": "video", "query": "eye exam doctor", "fallbackQuery": "ophthalmologist eye exam", "credit": "CLINICAL OPTOMETRY • EXAM" }
       ],
@@ -109,17 +110,14 @@
       "text": "Yet, it isn't genetics. Something you stare at every single day is physically stretching the human eyeball. So how are screens doing this—and why didn't our biology stop it?"
     },
     {
-      "kind": "media_hero",
+      "kind": "raw_broll",
       "mood": "mystery",
       "cutCues": ["DNA"],
       "text": "For decades, parents blamed reading in dim light or inherited bad eyesight. But human DNA simply cannot mutate across entire nations in forty years.",
       "mediaListQueries": [
         { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "NEAR-WORK • CLASSROOMS" },
         { "type": "video", "query": "reading book glasses", "fallbackQuery": "library books desk", "credit": "MYTH • GENETIC EXPLANATION" }
-      ],
-      "eyebrow": "ACT I  •  THE GENETIC MYTH",
-      "headline": "FORTY YEARS IS TOO FAST FOR DNA",
-      "subline": "ENVIRONMENTAL SHIFT OVERWHELMED EVOLUTION"
+      ]
     },
     {
       "kind": "web_card",
@@ -140,17 +138,14 @@
       "text": "In twenty sixteen, researchers analyzed one hundred forty-five studies covering over two million people—projecting four point seven six billion cases by twenty fifty."
     },
     {
-      "kind": "media_hero",
+      "kind": "raw_broll",
       "mood": "mystery",
       "cutCues": ["different culprit"],
       "text": "Everyone rushed to buy blue-light blocking glasses to save their eyes. Yet clinical trials keep pointing to a completely different culprit: not just the light coming out of your screen, but the daylight you are missing.",
       "mediaListQueries": [
         { "type": "video", "query": "computer glasses office", "fallbackQuery": "eyeglasses optometrist store", "credit": "THE BLUE-LIGHT DISTRACTION" },
         { "type": "video", "query": "typing laptop desk", "fallbackQuery": "laptop smartphone desk indoor", "credit": "PROLONGED INDOOR FOCUS" }
-      ],
-      "eyebrow": "WRONG CULPRIT  •  BLUE-LIGHT GLASSES",
-      "headline": "THE PROBLEM IS WHAT IS MISSING",
-      "subline": "BLOCKING BLUE LIGHT DOES NOT STOP AXIAL GROWTH"
+      ]
     },
     {
       "kind": "compare_bars",
@@ -248,7 +243,7 @@
       "subline": "EVERY MILLIMETER COMPOUNDS RISK",
       "mediaQuery": {
         "type": "video",
-        "query": "human eye iris",
+        "query": "woman open eye",
         "fallbackQuery": "human eye iris close up"
       },
       "text": "Glasses clear the blur today, yet every time your prescription jumps stronger, the physical stretch inside keeps compounding."
@@ -305,17 +300,14 @@
       "text": "The younger a child loses daylight to screens, the longer the eye stretches—especially after two thousand seven smartphones and twenty twenty lockdowns."
     },
     {
-      "kind": "media_hero",
+      "kind": "raw_broll",
       "mood": "sad",
       "cutCues": ["subscribe"],
       "text": "Our eyes may be under pressure, but this channel is just getting started—so if you enjoy evidence-based deep dives like this, subscribe below. Now here is the good news: Taiwan actually proved the curve can bend.",
       "mediaListQueries": [
         { "type": "video", "query": "sunlight forest trees", "fallbackQuery": "sunlight trees park outdoor", "credit": "ACT IV • NATURAL DAYLIGHT" },
         { "type": "video", "query": "students classroom", "fallbackQuery": "students classroom studying", "credit": "TAIWAN • TIAN-TIAN 120 POLICY" }
-      ],
-      "eyebrow": "ACT IV  •  REVERSING THE CURVE",
-      "headline": "ONE POLICY BENT THE CURVE",
-      "subline": "TAIWAN MANDATED 120 MINUTES OUTDOORS EVERY SCHOOL DAY"
+      ]
     },
     {
       "kind": "swiss_cheese",
