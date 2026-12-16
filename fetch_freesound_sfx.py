@@ -5,6 +5,7 @@ trim silence, normalize loudness, and save as 44.1 kHz stereo 16-bit PCM WAVs in
 """
 import html as html_lib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -19,12 +20,31 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent
 SFX_DIR = ROOT / "public" / "sfx"
+MUSIC_DIR = ROOT / "public" / "music"
 BACKUP_DIR = SFX_DIR / "_synth_backup"
 CREDITS_PATH = SFX_DIR / "freesound_credits.json"
+MUSIC_CREDITS_PATH = MUSIC_DIR / "freesound_music_credits.json"
 
 REMOTION_BIN_DIR = ROOT / "node_modules" / "@remotion" / "compositor-win32-x64-msvc"
-FFMPEG = str(REMOTION_BIN_DIR / "ffmpeg.exe") if (REMOTION_BIN_DIR / "ffmpeg.exe").exists() else "ffmpeg"
-FFPROBE = str(REMOTION_BIN_DIR / "ffprobe.exe") if (REMOTION_BIN_DIR / "ffprobe.exe").exists() else "ffprobe"
+FFMPEG = (
+    os.environ.get("FFMPEG_BIN")
+    or shutil.which("ffmpeg")
+    or shutil.which("ffmpeg.exe")
+    or (str(REMOTION_BIN_DIR / "ffmpeg.exe") if (REMOTION_BIN_DIR / "ffmpeg.exe").exists() else "ffmpeg")
+)
+FFPROBE = (
+    os.environ.get("FFPROBE_BIN")
+    or shutil.which("ffprobe")
+    or shutil.which("ffprobe.exe")
+    or (str(REMOTION_BIN_DIR / "ffprobe.exe") if (REMOTION_BIN_DIR / "ffprobe.exe").exists() else "ffprobe")
+)
+
+
+def _ff_path(p: Path) -> str:
+    """Convert WSL paths to relative/Windows paths when invoking Windows ffmpeg.exe."""
+    if FFMPEG.endswith(".exe") and str(p).startswith("/"):
+        return subprocess.check_output(["wslpath", "-w", str(p)], text=True).strip()
+    return str(p)
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
@@ -42,6 +62,32 @@ SLOTS = [
     {"file": "bell.wav", "queries": ["bell chime", "brass bell ring"], "max_dur": 2.0},
     {"file": "camera_shutter.wav", "queries": ["camera shutter", "dslr shutter"], "max_dur": 0.9},
     {"file": "explosion.wav", "queries": ["explosion impact", "dramatic boom explosion"], "max_dur": 2.4},
+    {"file": "whoosh_soft.wav", "queries": ["soft whoosh air", "gentle swoosh transition"], "max_dur": 1.1},
+    {"file": "whoosh_fast.wav", "queries": ["fast whoosh whip", "quick swoosh transition"], "max_dur": 0.9},
+    {"file": "boom_deep.wav", "queries": ["deep sub impact boom", "cinematic bass hit"], "max_dur": 2.2},
+    {"file": "thud_soft.wav", "queries": ["soft thud tap", "muted low impact"], "max_dur": 1.0},
+    {"file": "pop_soft.wav", "queries": ["ui pop bubble", "soft pop click"], "max_dur": 0.6},
+    {"file": "ui_click.wav", "queries": ["ui click button", "minimal interface click"], "max_dur": 0.5},
+    {"file": "ping_notify.wav", "queries": ["notification chime ping", "soft phone alert tone"], "max_dur": 1.2},
+    {"file": "phone_vibrate.wav", "queries": ["phone vibrate buzz", "smartphone vibration"], "max_dur": 1.2},
+    {"file": "swipe.wav", "queries": ["swipe sound", "slide paper"], "max_dur": 0.9},
+    {"file": "paper_rustle.wav", "queries": ["paper rustle folder", "document paper slide"], "max_dur": 1.2},
+    {"file": "pencil_mark.wav", "queries": ["highlighter marker paper", "pencil underline stroke"], "max_dur": 1.1},
+    {"file": "clock_tick.wav", "queries": ["clock tick single", "mechanical timer tick"], "max_dur": 0.8},
+    {"file": "chime_soft.wav", "queries": ["soft bell chime", "glass chime ding"], "max_dur": 1.6},
+    {"file": "riser_short.wav", "queries": ["short cinematic riser", "tension swell riser"], "max_dur": 2.2},
+]
+
+MUSIC_SLOTS = [
+    {"file": "tense_2.mp3", "queries": ["dark tension ambient loop", "suspense drone pulse music"], "max_dur": 150.0},
+    {"file": "tense_3.mp3", "queries": ["thriller investigative tension music", "dark minimal pulse ambient"], "max_dur": 150.0},
+    {"file": "mystery_2.mp3", "queries": ["mysterious ambient pad loop", "investigative documentary ambient"], "max_dur": 150.0},
+    {"file": "mystery_3.mp3", "queries": ["curious minimal synth ambient", "subtle mystery background music"], "max_dur": 150.0},
+    {"file": "calm_2.mp3", "queries": ["calm ambient piano loop", "gentle background ambient pad"], "max_dur": 150.0},
+    {"file": "calm_3.mp3", "queries": ["peaceful minimal acoustic ambient", "soft lofi ambient chill"], "max_dur": 150.0},
+    {"file": "sad_2.mp3", "queries": ["melancholic piano ambient", "sad emotional background music"], "max_dur": 150.0},
+    {"file": "sad_3.mp3", "queries": ["somber strings ambient pad", "melancholy minimal documentary"], "max_dur": 150.0},
+    {"file": "triumph_2.mp3", "queries": ["uplifting ambient cinematic pad", "hopeful documentary background music"], "max_dur": 150.0},
 ]
 
 
@@ -59,7 +105,7 @@ def download_file(url: str, dest: Path) -> None:
 
 def probe_duration(path: Path) -> float | None:
     res = subprocess.run(
-        [FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        [FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", _ff_path(path)],
         capture_output=True,
         text=True,
     )
@@ -71,9 +117,10 @@ def probe_duration(path: Path) -> float | None:
         return None
 
 
-def search_candidates(query: str) -> list[str]:
+def search_candidates(query: str, extra_filter: str = "") -> list[str]:
     q = urllib.parse.quote_plus(query)
-    url = f'https://freesound.org/search/?q={q}&f=license%3A%22Creative+Commons+0%22&s=score+desc'
+    flt = 'license:"Creative Commons 0"' + (f" {extra_filter}" if extra_filter else "")
+    url = f"https://freesound.org/search/?q={q}&f={urllib.parse.quote(flt)}&s=score+desc"
     page = fetch_text(url)
     matches = re.findall(r'href="(/people/[^"/]+/sounds/\d+/|/s/\d+/)"', page)
     seen: set[str] = set()
@@ -113,9 +160,9 @@ def convert_to_wav(src_mp3: Path, dest_wav: Path, max_dur: float) -> float | Non
     raw_wav = dest_wav.with_suffix(".raw.wav")
     res = subprocess.run(
         [
-            FFMPEG, "-y", "-v", "error", "-i", str(src_mp3),
+            FFMPEG, "-y", "-v", "error", "-i", _ff_path(src_mp3),
             "-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le",
-            str(raw_wav),
+            _ff_path(raw_wav),
         ],
         capture_output=True,
         text=True,
@@ -243,20 +290,127 @@ def fetch_slot(slot: dict, tmp_dir: Path, used_urls: set[str]) -> dict:
     raise RuntimeError(f"Failed to find a valid CC0 sound on Freesound for {slot['file']}")
 
 
+def convert_to_music_mp3(src_mp3: Path, dest_mp3: Path, max_dur: float) -> float | None:
+    raw_dur = probe_duration(src_mp3)
+    if raw_dur is None or raw_dur < 20.0:
+        return None
+    dur = min(raw_dur, max_dur)
+    fade_out_start = max(0.5, dur - 1.5)
+    af = (
+        f"silenceremove=start_periods=1:start_threshold=-45dB,"
+        f"afade=t=in:st=0:d=1.5,afade=t=out:st={fade_out_start:.2f}:d=1.5,"
+        f"loudnorm=I=-20:TP=-2:LRA=11"
+    )
+    res = subprocess.run(
+        [
+            FFMPEG, "-y", "-v", "error", "-i", _ff_path(src_mp3),
+            "-t", f"{dur:.2f}",
+            "-af", af,
+            "-ar", "44100", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "128k",
+            _ff_path(dest_mp3),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0 or not dest_mp3.exists() or dest_mp3.stat().st_size < 100_000:
+        if res.stderr:
+            print(f"    [ffmpeg err] {res.stderr.strip()[:200]}", flush=True)
+        return None
+    return round(probe_duration(dest_mp3) or dur, 2)
+
+
+def fetch_music_slot(slot: dict, tmp_dir: Path, used_urls: set[str]) -> dict | None:
+    target = MUSIC_DIR / slot["file"]
+    max_dur = slot["max_dur"]
+    for query in slot["queries"]:
+        candidates = search_candidates(query, extra_filter="duration:[25 TO 300]")
+        for idx, cand_url in enumerate(candidates[:8]):
+            if cand_url in used_urls:
+                continue
+            try:
+                info = parse_sound_page(cand_url)
+            except Exception:
+                continue
+            if not info:
+                continue
+            tmp_mp3 = tmp_dir / f"{slot['file']}_{idx}.mp3"
+            try:
+                download_file(info["mp3"], tmp_mp3)
+            except Exception:
+                continue
+            raw_dur = probe_duration(tmp_mp3)
+            if raw_dur is None or raw_dur < 22.0 or raw_dur > 420.0:
+                continue
+            out_mp3 = tmp_dir / f"{slot['file']}_{idx}_norm.mp3"
+            out_dur = convert_to_music_mp3(tmp_mp3, out_mp3, max_dur)
+            if out_dur is None:
+                continue
+            shutil.copy2(out_mp3, target)
+            used_urls.add(info["url"])
+            return {
+                "file": slot["file"],
+                "title": info["title"],
+                "author": info["author"],
+                "url": info["url"],
+                "license": "CC0",
+                "raw_duration_sec": round(raw_dur, 2),
+                "duration_sec": round(out_dur, 2),
+            }
+        time.sleep(0.15)
+    return None
+
+
+def _load_credits(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
 def main() -> None:
     backup_existing_sfx()
-    credits = []
-    used_urls: set[str] = set()
+    MUSIC_DIR.mkdir(parents=True, exist_ok=True)
+    sfx_credits = _load_credits(CREDITS_PATH)
+    music_credits = _load_credits(MUSIC_CREDITS_PATH)
+    used_urls = {c["url"] for c in sfx_credits + music_credits if isinstance(c, dict) and c.get("url")}
+    sfx_by_file = {c["file"]: c for c in sfx_credits if isinstance(c, dict) and c.get("file")}
+    music_by_file = {c["file"]: c for c in music_credits if isinstance(c, dict) and c.get("file")}
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         for slot in SLOTS:
-            print(f"Fetching {slot['file']}...")
-            entry = fetch_slot(slot, tmp_dir, used_urls)
-            credits.append(entry)
-            print(f"  -> {entry['title']!r} by {entry['author']} ({entry['duration_sec']}s) [{entry['url']}]")
+            dest = SFX_DIR / slot["file"]
+            if dest.exists() and dest.stat().st_size > 10_000:
+                continue
+            print(f"Fetching SFX {slot['file']}...", flush=True)
+            try:
+                entry = fetch_slot(slot, tmp_dir, used_urls)
+                sfx_by_file[slot["file"]] = entry
+                print(f"  -> {entry['title']!r} by {entry['author']} ({entry['duration_sec']}s)", flush=True)
+            except Exception as e:
+                print(f"  [warn] skipped {slot['file']}: {e}", flush=True)
 
-    CREDITS_PATH.write_text(json.dumps(credits, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nSaved {len(credits)} Freesound CC0 SFX and credits to {CREDITS_PATH}")
+        for slot in MUSIC_SLOTS:
+            dest = MUSIC_DIR / slot["file"]
+            if dest.exists() and dest.stat().st_size > 100_000:
+                continue
+            print(f"Fetching MUSIC {slot['file']}...", flush=True)
+            try:
+                entry = fetch_music_slot(slot, tmp_dir, used_urls)
+                if entry:
+                    music_by_file[slot["file"]] = entry
+                    print(f"  -> {entry['title']!r} by {entry['author']} ({entry['duration_sec']}s)", flush=True)
+                else:
+                    print(f"  [warn] no >=22s CC0 music found for {slot['file']}", flush=True)
+            except Exception as e:
+                print(f"  [warn] skipped {slot['file']}: {e}", flush=True)
+
+    CREDITS_PATH.write_text(json.dumps(list(sfx_by_file.values()), indent=2, ensure_ascii=False), encoding="utf-8")
+    MUSIC_CREDITS_PATH.write_text(json.dumps(list(music_by_file.values()), indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\nDone! SFX credits={len(sfx_by_file)}, Music credits={len(music_by_file)}")
 
 
 if __name__ == "__main__":

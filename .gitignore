@@ -23,3 +23,6 @@ public/comic/*
 public/manifest.json
 public/short_manifest.json
 public/_shorts_tmp/
+secrets/
+public/sfx/_synth_backup/
+

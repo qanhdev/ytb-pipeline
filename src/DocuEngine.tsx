@@ -13,6 +13,7 @@ import {
 } from 'remotion';
 import {ClinicalEditorialEngine, ClinicalEditorialSceneWrapper} from './ClinicalEditorialEngine';
 import {EditStyleConfig, EditStyleId, getEditStyle} from './editStyles';
+import {pickMusicTrack, resolveSceneAudioPlan} from './audioPools';
 
 export type CameraPreset = 'wide' | 'push_in' | 'pull_out' | 'crop_left' | 'crop_right' | 'crop_detail';
 
@@ -3001,25 +3002,43 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 		}
 	}
 
+	const videoSeed = title || 'docu';
+	const audioPlan = resolveSceneAudioPlan(scenes, videoSeed);
+
 	return (
 		<AbsoluteFill style={{ backgroundColor: '#06080d' }}>
 			{audio ? <Audio src={staticFile(audio)} /> : null}
 
 			{musicRuns.map((run, i) => (
 				<Sequence key={`m${i}`} from={run.from} durationInFrames={Math.max(1, run.duration)}>
-					<Audio src={staticFile(`music/${run.mood}.mp3`)} loop volume={0.14} />
+					<Audio src={staticFile(`music/${pickMusicTrack(run.mood, i, videoSeed)}.mp3`)} loop volume={0.14} />
 				</Sequence>
 			))}
 
-			{scenes.map((scene, i) => (
+			{scenes.map((scene, i) => {
+				const plan = audioPlan[i];
+				return (
 				<Sequence
 					key={`s${i}`}
 					from={scene.from}
 					durationInFrames={Math.min(durationInFrames - scene.from, scene.duration + (i < scenes.length - 1 ? FADE_FRAMES : 0))}
 				>
-					{scene.sfx ? (
+					{plan.entrySfx ? (
 						<Sequence from={0} layout="none">
-							<Audio src={staticFile(`sfx/${scene.sfx}.wav`)} volume={0.18} />
+							<Audio
+								src={staticFile(`sfx/${plan.entrySfx.file}.wav`)}
+								volume={plan.entrySfx.volume}
+								playbackRate={plan.entrySfx.rate}
+							/>
+						</Sequence>
+					) : null}
+					{plan.cueSfx ? (
+						<Sequence from={plan.cueSfx.frame} layout="none">
+							<Audio
+								src={staticFile(`sfx/${plan.cueSfx.file}.wav`)}
+								volume={plan.cueSfx.volume}
+								playbackRate={plan.cueSfx.rate}
+							/>
 						</Sequence>
 					) : null}
 					{scene.style === 'clinical' ? (
@@ -3084,7 +3103,8 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 						</SceneTransitionWrapper>
 					)}
 				</Sequence>
-			))}
+				);
+			})}
 
 			{!isClinicalActive ? <DocumentaryPolish activeMood={activeMood} styleCfg={styleCfg} /> : null}
 		</AbsoluteFill>

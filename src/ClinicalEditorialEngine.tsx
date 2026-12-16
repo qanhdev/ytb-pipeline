@@ -19,6 +19,7 @@ import {loadFont as loadNewsreader} from '@remotion/google-fonts/Newsreader';
 import {loadFont as loadIBMPlexMono} from '@remotion/google-fonts/IBMPlexMono';
 import type {DocuManifest, DocuMedia, DocuScene} from './DocuEngine';
 import {type EditStyleId, getEditStyle} from './editStyles';
+import {pickMusicTrack, resolveSceneAudioPlan} from './audioPools';
 
 const {fontFamily: FONT_SERIF} = loadNewsreader('normal', {
 	weights: ['400', '600', '700'],
@@ -2222,6 +2223,9 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 		}
 	}
 
+	const videoSeed = _title || 'clinical';
+	const audioPlan = resolveSceneAudioPlan(scenes, videoSeed);
+
 	return (
 		<AbsoluteFill
 			style={
@@ -2243,28 +2247,44 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 
 			{musicRuns.map((run, i) => (
 				<Sequence key={`m${i}`} from={run.from} durationInFrames={Math.max(1, run.duration)}>
-					<Audio src={staticFile(`music/${run.mood}.mp3`)} loop volume={0.14} />
+					<Audio src={staticFile(`music/${pickMusicTrack(run.mood, i, videoSeed)}.mp3`)} loop volume={0.14} />
 				</Sequence>
 			))}
 
 			<AbsoluteFill style={{transform: `translate(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px)`}}>
-				{scenes.map((scene, i) => (
-					<Sequence
-						key={`ce-s${i}`}
-						from={scene.from}
-						durationInFrames={Math.min(
-							durationInFrames - scene.from,
-							scene.duration + (i < scenes.length - 1 ? FADE_FRAMES : 0),
-						)}
-					>
-						{scene.sfx ? (
-							<Sequence from={0} layout="none">
-								<Audio src={staticFile(`sfx/${scene.sfx}.wav`)} volume={0.18} />
-							</Sequence>
-						) : null}
-						{renderClinicalScene(scene, i === 0)}
-					</Sequence>
-				))}
+				{scenes.map((scene, i) => {
+					const plan = audioPlan[i];
+					return (
+						<Sequence
+							key={`ce-s${i}`}
+							from={scene.from}
+							durationInFrames={Math.min(
+								durationInFrames - scene.from,
+								scene.duration + (i < scenes.length - 1 ? FADE_FRAMES : 0),
+							)}
+						>
+							{plan.entrySfx ? (
+								<Sequence from={0} layout="none">
+									<Audio
+										src={staticFile(`sfx/${plan.entrySfx.file}.wav`)}
+										volume={plan.entrySfx.volume}
+										playbackRate={plan.entrySfx.rate}
+									/>
+								</Sequence>
+							) : null}
+							{plan.cueSfx ? (
+								<Sequence from={plan.cueSfx.frame} layout="none">
+									<Audio
+										src={staticFile(`sfx/${plan.cueSfx.file}.wav`)}
+										volume={plan.cueSfx.volume}
+										playbackRate={plan.cueSfx.rate}
+									/>
+								</Sequence>
+							) : null}
+							{renderClinicalScene(scene, i === 0)}
+						</Sequence>
+					);
+				})}
 			</AbsoluteFill>
 
 			<PaperTextureOverlay frame={frame} />
