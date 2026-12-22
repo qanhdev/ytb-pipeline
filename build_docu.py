@@ -142,11 +142,13 @@ def fetch_pixabay_video(
     if not api_key or not query.strip():
         return False
     orientation = os.environ.get("PIXABAY_ORIENTATION", "horizontal").strip() or "horizontal"
+    video_type = os.environ.get("PIXABAY_VIDEO_TYPE", "film").strip() or "film"
     pref_quality = os.environ.get("PIXABAY_VIDEO_QUALITY", "large").strip() or "large"
     start_sec = int(os.environ.get("PIXABAY_CLIP_START_SEC", "0"))
     api_url = (
         "https://pixabay.com/api/videos/?"
         f"key={urllib.parse.quote(api_key)}&q={urllib.parse.quote(query)}"
+        f"&video_type={urllib.parse.quote(video_type)}"
         f"&orientation={urllib.parse.quote(orientation)}&per_page=20&safesearch=true"
     )
     try:
@@ -619,7 +621,7 @@ def main():
         "fps": fps,
         "durationInFrames": total_frames,
         "audio": f"docu/{wav_path.name}",
-        **{key: script[key] for key in ("musicVolume", "chapterCardStyle") if key in script},
+        **{key: script[key] for key in ("musicVolume", "chapterCardStyle", "straightCuts") if key in script},
         **({"thumbnail": script["thumbnail"]} if script.get("thumbnail") else {}),
         "scenes": scenes_out,
     }

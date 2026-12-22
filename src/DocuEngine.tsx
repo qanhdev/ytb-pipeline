@@ -174,6 +174,7 @@ export type DocuManifest = {
 	audio: string;
 	musicVolume?: number;
 	chapterCardStyle?: 'top_right' | 'top_left';
+	straightCuts?: boolean;
 	scenes: DocuScene[];
 };
 
@@ -183,9 +184,13 @@ const SERIF = "'Georgia', 'Times New Roman', serif";
 const FADE_FRAMES = 10;
 const PAPER_WIPE_SECONDS = 0.65;
 
+const StraightCutsContext = React.createContext(false);
+
 const useFadeEnvelope = (duration: number, skipFadeIn = false) => {
 	const frame = useCurrentFrame();
+	const straightCuts = React.useContext(StraightCutsContext);
 	const {entry, exit} = useSceneShotTransitions();
+	if (straightCuts) return 1;
 	const fadeIn = skipFadeIn || entry
 		? 1
 		: interpolate(frame, [0, FADE_FRAMES], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -498,10 +503,12 @@ const MediaBackdrop: React.FC<{
 	media?: DocuMedia;
 	mediaList?: DocuMedia[];
 	duration: number;
+	cutFrames?: number[];
 	brightness?: number;
 	grayscale?: number;
 	hideCredit?: boolean;
-}> = ({ media, mediaList, duration, brightness = 0.92, grayscale = 8, hideCredit }) => {
+}> = ({ media, mediaList, duration, cutFrames, brightness = 0.92, grayscale = 8, hideCredit }) => {
+	const straightCuts = React.useContext(StraightCutsContext);
 	const shots = mediaList && mediaList.length > 0 ? mediaList : media?.src ? [media] : [];
 	if (shots.length === 0) return null;
 
@@ -520,11 +527,24 @@ const MediaBackdrop: React.FC<{
 	}
 
 	const slot = Math.max(30, Math.floor(duration / shots.length));
+	const expectedCuts = shots.length - 1;
+	const rawCuts = cutFrames ?? [];
+	const hasValidCuts =
+		rawCuts.length >= expectedCuts &&
+		rawCuts.slice(0, expectedCuts).every((f, idx, arr) =>
+			typeof f === 'number' && Number.isFinite(f) && f > 15 && f < duration - 15 && (idx === 0 || f > arr[idx - 1] + 15),
+		);
+	const starts = hasValidCuts
+		? [0, ...rawCuts.slice(0, expectedCuts).map((f) => Math.round(f))]
+		: shots.map((_, i) => i * slot);
 	return (
 		<>
 			{shots.map((shot, i) => {
-				const from = i * slot;
-				const len = i === shots.length - 1 ? Math.max(30, duration - from) : slot + 8;
+				const from = starts[i];
+				const nextFrom = i < shots.length - 1 ? starts[i + 1] : duration;
+				const len = i === shots.length - 1
+					? Math.max(1, duration - from)
+					: Math.max(1, nextFrom - from + (straightCuts ? 0 : 8));
 				return (
 					<Sequence key={i} from={from} durationInFrames={len}>
 						<SingleMediaShot
@@ -533,7 +553,7 @@ const MediaBackdrop: React.FC<{
 							shotIndex={i}
 							brightness={brightness}
 							grayscale={grayscale}
-							fadeInFrames={i > 0 ? 8 : 0}
+							fadeInFrames={!straightCuts && i > 0 ? 8 : 0}
 							hideCredit={hideCredit}
 						/>
 					</Sequence>
@@ -2539,6 +2559,7 @@ const SceneRawBroll: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 				media={scene.media}
 				mediaList={scene.mediaList}
 				duration={scene.duration}
+				cutFrames={scene.cutFrames}
 				brightness={1.0}
 				grayscale={0}
 				hideCredit
@@ -3118,7 +3139,7 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 			</>
 		);
 	}
-	const { title, audio, durationInFrames, scenes, editStyle, musicVolume = 0.14, chapterCardStyle } = props;
+	const { title, audio, durationInFrames, scenes, editStyle, musicVolume = 0.14, chapterCardStyle, straightCuts = false } = props;
 	const styleCfg = getEditStyle(editStyle);
 	const hasUpperChapterCard = chapterCardStyle === 'top_left' || chapterCardStyle === 'top_right';
 	let activeMood: 'tense' | 'mystery' | 'sad' | 'silence' = 'mystery';
@@ -3153,6 +3174,7 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 	const audioPlan = resolveSceneAudioPlan(scenes, videoSeed);
 
 	return (
+		<StraightCutsContext.Provider value={Boolean(straightCuts)}>
 		<AbsoluteFill style={{ backgroundColor: '#06080d' }}>
 			{audio ? <Audio src={staticFile(audio)} /> : null}
 
@@ -3170,7 +3192,7 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 				<DocuShotSequence
 					key={`s${i}`}
 					scene={scene}
-					durationInFrames={Math.min(durationInFrames - scene.from, scene.duration + (i < scenes.length - 1 ? FADE_FRAMES : 0))}
+					durationInFrames={Math.min(durationInFrames - scene.from, scene.duration + (!straightCuts && i < scenes.length - 1 ? FADE_FRAMES : 0))}
 					transitions={byScene[i]}
 					backgroundColor="#06080d"
 				>
@@ -3203,7 +3225,7 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 							editStyle={editStyle}
 						/>
 					) : (
-						<SceneTransitionWrapper transition={styleCfg.transition} isFirst={i === 0}>
+						<SceneTransitionWrapper transition={straightCuts ? 'fade' : styleCfg.transition} isFirst={i === 0}>
 							<BeatCameraWrapper beats={hasFixedLayout ? undefined : scene.beats}>
 								{scene.kind === 'motion_story' ? (
 									<MotionStory scene={scene} />
@@ -3266,5 +3288,6 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 			{!isClinicalActive && !isCenteredStatActive && !isMotionStoryActive ? <DocumentaryPolish activeMood={activeMood} styleCfg={styleCfg} /> : null}
 			<CutTransitionOverlay cuts={cuts} />
 		</AbsoluteFill>
+		</StraightCutsContext.Provider>
 	);
 };

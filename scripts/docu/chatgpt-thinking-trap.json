@@ -114,8 +114,8 @@
         },
         {
           "type": "video",
-          "query": "coworker asking question office",
-          "fallbackQuery": "colleagues talking across desk"
+          "query": "office coworkers meeting laptop",
+          "fallbackQuery": "business team discussion corridor"
         }
       ]
     },
@@ -131,7 +131,8 @@
         "type": "video",
         "query": "crowd walking train station",
         "fallbackQuery": "commuters railway station hall"
-      }
+      },
+      "sfx": "ping"
     },
     {
       "kind": "raw_broll",
@@ -172,7 +173,8 @@
         "type": "video",
         "query": "office building rotating door",
         "fallbackQuery": "glass office entrance lobby"
-      }
+      },
+      "sfx": "boom"
     },
     {
       "kind": "broll_lower_third",
@@ -297,7 +299,8 @@
         }
       ],
       "cueWord": "nineteen percentage points",
-      "text": "On that outside task, people using AI were nineteen percentage points less likely to get the right answer. The first bar shows a change in quality ratings across a set of tasks. The second shows a change in how often people got one decision right."
+      "text": "On that outside task, people using AI were nineteen percentage points less likely to get the right answer. The first bar shows a change in quality ratings across a set of tasks. The second shows a change in how often people got one decision right.",
+      "sfx": "whoosh"
     },
     {
       "kind": "split_screen",
@@ -315,8 +318,8 @@
         },
         {
           "type": "video",
-          "query": "executive studying bar chart report",
-          "fallbackQuery": "business manager comparing sales charts"
+          "query": "business chart laptop office",
+          "fallbackQuery": "office meeting data laptop"
         }
       ]
     },
@@ -444,9 +447,10 @@
       "cueWord": "fifty-five percent",
       "mediaQuery": {
         "type": "video",
-        "query": "laboratory scientist examining signal monitor",
-        "fallbackQuery": "research technician looking at waveform display"
-      }
+        "query": "scientist laboratory computer",
+        "fallbackQuery": "researcher microscope laboratory experiment"
+      },
+      "sfx": "boom"
     },
     {
       "kind": "web_card",
@@ -460,8 +464,8 @@
       "cueWord": "eighty-three percent",
       "mediaQuery": {
         "type": "video",
-        "query": "student looking up from exam paper",
-        "fallbackQuery": "student thinking with pencil classroom"
+        "query": "student studying library desk",
+        "fallbackQuery": "college student writing paper"
       }
     },
     {
@@ -575,8 +579,8 @@
       "cueWord": "nine hundred and thirty-six",
       "mediaQuery": {
         "type": "video",
-        "query": "overhead woman filling questionnaire",
-        "fallbackQuery": "survey form with pen on desk"
+        "query": "office worker filling form",
+        "fallbackQuery": "hand writing form pen desk"
       }
     },
     {
@@ -593,7 +597,8 @@
         "type": "video",
         "query": "analyst reading computer screen glasses",
         "fallbackQuery": "professional looking at monitor reflection"
-      }
+      },
+      "sfx": "click"
     },
     {
       "kind": "split_screen",
@@ -833,13 +838,13 @@
       "mediaListQueries": [
         {
           "type": "video",
-          "query": "worker speaking to coworker at counter",
-          "fallbackQuery": "employees having conversation near front desk"
+          "query": "two people talking office",
+          "fallbackQuery": "business team discussion office"
         },
         {
           "type": "video",
-          "query": "person leaving office with bag",
-          "fallbackQuery": "employee walking out workplace door"
+          "query": "person closing laptop office work",
+          "fallbackQuery": "closing laptop desk"
         }
       ],
       "mood": "silence"
