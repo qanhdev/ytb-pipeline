@@ -10,6 +10,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +25,7 @@ MEDIA_DIR.mkdir(parents=True, exist_ok=True)
 _MEDIA_IDS_PATH = MEDIA_DIR / ".media_ids.json"
 _LAST_STYLE_PATH = DOCU_DIR / ".last_video_style.json"
 EDIT_STYLES = ("logically_hybrid", "vox_paper", "cinema_split", "noir_dossier")
-FPS = int(os.environ.get("DOCU_FPS", "30"))
+MEDIA_FPS = int(os.environ.get("DOCU_FPS", "30"))
 MEDIA_WIDTH = int(os.environ.get("DOCU_MEDIA_WIDTH", "1280"))
 MEDIA_HEIGHT = int(os.environ.get("DOCU_MEDIA_HEIGHT", "720"))
 CLIP_SECONDS = int(os.environ.get("PIXABAY_CLIP_SECONDS", "18"))
@@ -112,7 +113,7 @@ def _normalize_video_clip(raw_path: Path, dest: Path, start_sec: int = 0) -> boo
                 "-ss", ss, "-stream_loop", "-1", "-i", str(raw_path),
                 "-t", str(CLIP_SECONDS),
                 "-vf", f"scale={MEDIA_WIDTH}:{MEDIA_HEIGHT}:force_original_aspect_ratio=increase,crop={MEDIA_WIDTH}:{MEDIA_HEIGHT}",
-                "-r", str(FPS),
+                "-r", str(MEDIA_FPS),
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
                 "-an", "-movflags", "+faststart", str(dest),
             ]
@@ -285,11 +286,12 @@ def resolve_media(
     if scene.get("media"):
         m = scene["media"]
         src = m.get("src")
-        if src and used_srcs is not None:
-            if src in used_srcs:
-                raise ValueError(f"Duplicate hardcoded media src in video: {src}")
-            used_srcs.add(src)
-        return m
+        if not scene.get("mediaQuery") or (src and (ROOT / "public" / src).is_file()):
+            if src and used_srcs is not None:
+                if src in used_srcs:
+                    raise ValueError(f"Duplicate hardcoded media src in video: {src}")
+                used_srcs.add(src)
+            return m
     mq = scene.get("mediaQuery")
     if not mq:
         return None
@@ -368,6 +370,17 @@ def resolve_edit_style(
     return EDIT_STYLES[0]
 
 
+@contextmanager
+def make_video_fps(fps: int):
+    """Use the selected composition rate in the shared word timing and SRT helpers."""
+    previous_fps = mv.FPS
+    mv.FPS = fps
+    try:
+        yield
+    finally:
+        mv.FPS = previous_fps
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("script", nargs="?", default="scripts/docu/knight-capital-3min.json")
@@ -380,6 +393,13 @@ def main():
 
     script_path = ROOT / args.script
     script = json.loads(script_path.read_text(encoding="utf-8"))
+    fps_override = os.environ.get("DOCU_FPS")
+    fps = int(fps_override) if fps_override is not None else script.get("fps", 30)
+    if type(fps) is not int or fps < 1:
+        raise ValueError("Docu FPS must be a positive integer")
+    cue_lead = max(1, round(0.2 * fps))
+    cut_spacing = max(1, round(0.4 * fps))
+    beat_spacing = max(1, round(1.5 * fps))
     slug = args.out_slug or script.get("slug") or script_path.stem
     edit_style = resolve_edit_style(slug, args.edit_style or script.get("editStyle"))
     print(f"[EditStyle] using preset={edit_style}")
@@ -401,6 +421,10 @@ def main():
     resolved_media = []
     resolved_lists = []
     for s in raw_scenes:
+        if s.get("kind") == "motion_story":
+            resolved_media.append(None)
+            resolved_lists.append([])
+            continue
         resolved_media.append(resolve_media(s, used_srcs=used_srcs, used_ids=used_ids, media_ids=media_ids))
         resolved_lists.append(resolve_media_list(s, used_srcs=used_srcs, used_ids=used_ids, media_ids=media_ids))
     _save_media_ids(media_ids)
@@ -447,9 +471,10 @@ def main():
             audio = np.concatenate(chunks)
             sf.write(wav_path, audio, mv.SAMPLE_RATE)
 
-    total_frames = math.ceil(len(audio) / mv.SAMPLE_RATE * FPS)
-    speech_frames = max(1, total_frames - int(2.0 * FPS))
-    word_at = mv.word_frames(audio, full_text, "en", speech_frames)
+    total_frames = math.ceil(len(audio) / mv.SAMPLE_RATE * fps)
+    speech_frames = max(1, total_frames - 2 * fps)
+    with make_video_fps(fps):
+        word_at = mv.word_frames(audio, full_text, "en", speech_frames)
     all_words = mv._words(full_text)
 
     # Map each scene's first word offset to its exact start frame in the continuous narration
@@ -461,10 +486,19 @@ def main():
         scene_word_ranges.append((word_cursor, word_cursor + n_w))
         if idx_s > 0:
             idx = min(word_cursor, len(word_at) - 1)
-            starts.append(max(starts[-1] + 30, int(word_at[idx])))
+            starts.append(max(starts[-1] + fps, int(word_at[idx])))
         word_cursor += n_w
 
-    def find_cue_frame(phrase: str, scene_tokens: list[str], w_start: int, frm: int, dur: int, min_frame: int = 6) -> int | None:
+    # Shift only interior visual boundaries. The first scene still starts at frame zero.
+    visual_delays = [0] * (len(raw_scenes) + 1)
+    for i in range(1, len(raw_scenes)):
+        delay_sec = raw_scenes[i].get("visualDelaySec")
+        if type(delay_sec) in (int, float) and 0 < delay_sec < math.inf:
+            next_start = starts[i + 1] if i + 1 < len(starts) else total_frames
+            max_delay = max(0, min(next_start, total_frames) - starts[i] - 1)
+            visual_delays[i] = round(min(delay_sec, max_delay / fps) * fps)
+
+    def find_cue_frame(phrase: str, scene_tokens: list[str], w_start: int, frm: int, dur: int, min_frame: int) -> int | None:
         cue_tokens = mv._words(phrase)
         if not cue_tokens:
             return None
@@ -475,20 +509,34 @@ def main():
         if match_pos is None:
             return None
         global_idx = min(w_start + match_pos, len(word_at) - 1)
-        return max(min_frame, min(dur - 12, int(word_at[global_idx]) - frm))
+        return max(min_frame, min(dur - cut_spacing, int(word_at[global_idx]) - frm))
 
+    narration_durations = []
     scenes_out = []
     for i, s in enumerate(raw_scenes):
+        is_motion_story = s.get("kind") == "motion_story"
         frm = starts[i]
-        dur = (starts[i + 1] - frm) if i < len(raw_scenes) - 1 else max(45, total_frames - frm)
-        scene_obj = {k: v for k, v in s.items() if k not in ("text", "mediaQuery", "mediaListQueries", "cueWord", "cutCues")}
+        dur = (starts[i + 1] - frm) if i < len(raw_scenes) - 1 else max(beat_spacing, total_frames - frm)
+        narration_durations.append(dur)
+        visual_delay = visual_delays[i]
+        frm += visual_delay
+        dur += visual_delays[i + 1] - visual_delay
+        scene_obj = {
+            k: v for k, v in s.items()
+            if k not in ("text", "mediaQuery", "mediaListQueries", "cueWord", "cutCues", "visualDelaySec")
+        }
+        if is_motion_story:
+            scene_obj.pop("media", None)
+            scene_obj.pop("mediaList", None)
         scene_obj["from"] = frm
         scene_obj["duration"] = dur
         w_start, w_end = scene_word_ranges[i]
         scene_tokens = all_words[w_start:w_end]
         if s.get("cueWord"):
-            cue_f = find_cue_frame(s["cueWord"], scene_tokens, w_start, frm, dur, min_frame=6)
+            cue_f = find_cue_frame(s["cueWord"], scene_tokens, w_start, frm, dur, min_frame=cue_lead)
             if cue_f is not None:
+                if visual_delay:
+                    cue_f = min(cue_f, dur - 1)
                 scene_obj["cueFrame"] = cue_f
                 print(f"  [micro-sync] scene {i} ({s.get('kind')}): cueWord={s['cueWord']!r} -> cueFrame={cue_f}/{dur}")
             else:
@@ -497,13 +545,19 @@ def main():
             cut_frames: list[int] = []
             prev_f = 0
             for phrase in s["cutCues"]:
-                cf = find_cue_frame(phrase, scene_tokens, w_start, frm, dur, min_frame=12)
+                cf = find_cue_frame(phrase, scene_tokens, w_start, frm, dur, min_frame=0 if is_motion_story else cut_spacing)
                 if cf is not None:
-                    cf = min(dur - 12, max(prev_f + 12, cf))
+                    if not is_motion_story:
+                        cf = min(dur - cut_spacing, max(prev_f + cut_spacing, cf))
+                    if visual_delay:
+                        cf = max(0, min(cf, dur - 1))
                     cut_frames.append(cf)
                     prev_f = cf
                     print(f"  [micro-sync] scene {i} ({s.get('kind')}): cutCue={phrase!r} -> cutFrame={cf}/{dur}")
                 else:
+                    if is_motion_story:
+                        # Keep each cue in its item slot. MotionStory schedules unmatched slots.
+                        cut_frames.append(-1)
                     print(f"  [warn] scene {i}: cutCue={phrase!r} not found in scene text")
             if cut_frames:
                 scene_obj["cutFrames"] = cut_frames
@@ -512,7 +566,7 @@ def main():
         if resolved_lists[i]:
             scene_obj["mediaList"] = resolved_lists[i]
         # Auto-beats for long scenes (> 12s) lacking frequent internal cues
-        if dur > 12 * FPS:
+        if not is_motion_story and dur > 12 * fps:
             existing_cues = ([scene_obj["cueFrame"]] if "cueFrame" in scene_obj else []) + scene_obj.get("cutFrames", [])
             raw_text = s.get("text", "")
             sent_offsets = []
@@ -520,29 +574,29 @@ def main():
                 prefix_tokens = mv._words(raw_text[: m.end()])
                 if prefix_tokens and w_start + len(prefix_tokens) < len(word_at):
                     rel_f = int(word_at[w_start + len(prefix_tokens)]) - frm
-                    if 45 <= rel_f <= dur - 45:
+                    if beat_spacing <= rel_f <= dur - beat_spacing:
                         sent_offsets.append(rel_f)
             beats = []
             last_b = 0
             for cand in sent_offsets:
-                if cand - last_b >= int(4.0 * FPS) and all(abs(cand - c) >= 45 for c in existing_cues):
+                if cand - last_b >= 4 * fps and all(abs(cand - c) >= beat_spacing for c in existing_cues):
                     beats.append(cand)
                     last_b = cand
-            cursor = int(5.0 * FPS)
-            while cursor <= dur - 45:
-                if all(abs(cursor - b) >= int(4.0 * FPS) for b in beats) and all(abs(cursor - c) >= 45 for c in existing_cues):
+            cursor = 5 * fps
+            while cursor <= dur - beat_spacing:
+                if all(abs(cursor - b) >= 4 * fps for b in beats) and all(abs(cursor - c) >= beat_spacing for c in existing_cues):
                     beats.append(cursor)
-                cursor += int(5.0 * FPS)
+                cursor += 5 * fps
             if beats:
                 scene_obj["beats"] = sorted(beats)
         scenes_out.append(scene_obj)
 
-    long_docu = [(idx, round(sc["duration"] / FPS, 1)) for idx, sc in enumerate(scenes_out) if sc["duration"] > 12 * FPS]
-    avg_sec = (total_frames / FPS) / max(1, len(scenes_out))
+    long_docu = [(idx, round(sc["duration"] / fps, 1)) for idx, sc in enumerate(scenes_out) if sc["duration"] > 12 * fps]
+    avg_sec = (total_frames / fps) / max(1, len(scenes_out))
     print(f"[Pacing Audit] scenes={len(scenes_out)} | avg={avg_sec:.1f}s/scene | scenes>12s={len(long_docu)}")
     if long_docu:
         sample = ", ".join(f"#{idx}({d}s)" for idx, d in long_docu[:6])
-        print(f"  [INFO] Auto-beats injected for >12s scenes: {sample}")
+        print(f"  [INFO] Scenes longer than 12s: {sample}")
 
     seen_srcs: set[str] = set()
     dups: list[str] = []
@@ -562,9 +616,10 @@ def main():
         "title": script["title"],
         **({"theme": script["theme"]} if script.get("theme") else {}),
         "editStyle": edit_style,
-        "fps": FPS,
+        "fps": fps,
         "durationInFrames": total_frames,
         "audio": f"docu/{wav_path.name}",
+        **{key: script[key] for key in ("musicVolume", "chapterCardStyle") if key in script},
         **({"thumbnail": script["thumbnail"]} if script.get("thumbnail") else {}),
         "scenes": scenes_out,
     }
@@ -580,11 +635,13 @@ def main():
 
     # Write YouTube CC (.srt) and Metadata Pack (_youtube.txt)
     (ROOT / "out").mkdir(exist_ok=True)
-    srt_scenes = [{"text": raw_scenes[i]["text"], "frames": scenes_out[i]["duration"], "transition": "cut"} for i in range(len(raw_scenes))]
-    (ROOT / "out" / f"{slug}.srt").write_text(mv.srt(srt_scenes, 8), encoding="utf-8")
+    srt_scenes = [{"text": raw_scenes[i]["text"], "frames": narration_durations[i], "transition": "cut"} for i in range(len(raw_scenes))]
+    with make_video_fps(fps):
+        subtitles = mv.srt(srt_scenes, 8)
+    (ROOT / "out" / f"{slug}.srt").write_text(subtitles, encoding="utf-8")
 
     def fmt_ts(frame: int) -> str:
-        sec = max(0, round(frame / FPS))
+        sec = max(0, round(frame / fps))
         return f"{sec // 60:02d}:{sec % 60:02d}"
 
     chapters = [f"{fmt_ts(starts[c['scene']])} {c['title']}" for c in script.get("chapters", []) if 0 <= c.get("scene", -1) < len(starts)]
@@ -600,7 +657,7 @@ def main():
         f"PINNED COMMENT:\n{pinned}\n"
     )
     (ROOT / "out" / f"{slug}_youtube.txt").write_text(yt_pack, encoding="utf-8")
-    print(f"Built manifest: {total_frames / FPS:.1f}s ({total_frames} frames) | scenes={len(scenes_out)} | words={len(all_words)}")
+    print(f"Built manifest: {total_frames / fps:.1f}s ({total_frames} frames) | scenes={len(scenes_out)} | words={len(all_words)}")
 
     if args.no_render:
         return
@@ -612,6 +669,15 @@ def main():
             thumb_dest = MEDIA_DIR / Path(rel_src).name
             if not thumb_dest.exists() or thumb_dest.stat().st_size <= 20000:
                 fetch_wikimedia_image(thumb_dest.stem.replace("_", " "), thumb_dest)
+            if not thumb_dest.exists() or thumb_dest.stat().st_size <= 20000:
+                tokens = set(thumb_dest.stem.lower().split("_"))
+                mp4s = [p for p in sorted(MEDIA_DIR.glob("*.mp4")) if p.stat().st_size > 10000]
+                if mp4s:
+                    best_mp4 = max(mp4s, key=lambda p: len(tokens & set(p.stem.lower().split("_"))))
+                    subprocess.run(
+                        [mv.FFMPEG, "-y", "-v", "error", "-ss", "1", "-i", str(best_mp4), "-frames:v", "1", "-q:v", "2", str(thumb_dest)],
+                        check=False,
+                    )
 
     remotion_bin = ROOT / "node_modules" / ".bin" / ("remotion.cmd" if sys.platform == "win32" else "remotion")
     remotion_cmd = [str(remotion_bin)] if remotion_bin.exists() else ["npx", "remotion"]
@@ -641,18 +707,24 @@ def main():
     def cue_or(idx, default_off):
         return scenes_out[idx].get("cueFrame", default_off)
 
+    def preview_frame(idx, offset):
+        scene = scenes_out[idx]
+        if visual_delays[idx]:
+            offset = min(offset, scene["duration"] - 1)
+        return min(total_frames - 1, scene["from"] + offset)
+
     if len(starts) >= 8:
         preview_map = [
-            ("docu_up_map.png", min(total_frames - 1, starts[1] + 55)),
-            ("docu_up_gloss.png", min(total_frames - 1, starts[3] + 55)),
-            ("docu_up_doc.png", min(total_frames - 1, starts[5] + cue_or(5, 80) + 22)),
-            ("docu_up_term.png", min(total_frames - 1, starts[7] + cue_or(7, 90) + 12)),
+            ("docu_up_map.png", preview_frame(1, 55)),
+            ("docu_up_gloss.png", preview_frame(3, 55)),
+            ("docu_up_doc.png", preview_frame(5, cue_or(5, 80) + 22)),
+            ("docu_up_term.png", preview_frame(7, cue_or(7, 90) + 12)),
         ]
     else:
         preview_map = [
             (
                 f"{slug}_scene_{i}.png",
-                min(total_frames - 1, starts[i] + cue_or(i, max(20, scenes_out[i]["duration"] // 2)) + 15),
+                preview_frame(i, cue_or(i, max(20, scenes_out[i]["duration"] // 2)) + 15),
             )
             for i in range(len(starts))
         ]

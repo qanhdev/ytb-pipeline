@@ -14,6 +14,10 @@ import {
 import {ClinicalEditorialEngine, ClinicalEditorialSceneWrapper} from './ClinicalEditorialEngine';
 import {EditStyleConfig, EditStyleId, getEditStyle} from './editStyles';
 import {pickMusicTrack, resolveSceneAudioPlan} from './audioPools';
+import {NotificationEditorial, type NotificationVisual} from './NotificationEditorial';
+import {CenteredDocuStat} from './CenteredDocuStat';
+import {MotionStory, type MotionStorySpec} from './MotionStory';
+import {DocuShotSequence, type DocuTransition, useDocuCutTransitions, useSceneShotTransitions} from './docuShotTransitions';
 
 export type CameraPreset = 'wide' | 'push_in' | 'pull_out' | 'crop_left' | 'crop_right' | 'crop_detail';
 
@@ -109,21 +113,28 @@ export type DocuScene = {
 	| 'raw_broll'
 	| 'split_screen'
 	| 'broll_lower_third'
+	| 'notification_editorial'
+	| 'motion_story'
 	| 'quote_overlay'
 	| 'stat_over_broll'
 	| 'title_card';
 	from: number;
 	duration: number;
+	entryTransition?: DocuTransition;
+	exitTransition?: DocuTransition;
 	mood?: 'tense' | 'mystery' | 'sad' | 'silence';
 	style?: 'docu' | 'clinical';
 	media?: DocuMedia;
 	mediaList?: DocuMedia[];
 	leftLabel?: string;
 	rightLabel?: string;
+	notificationVisual?: NotificationVisual;
+	motionStory?: MotionStorySpec;
 	eyebrow?: string;
 	headline?: string;
 	subline?: string;
 	stat?: string;
+	statLayout?: 'center';
 	lines?: string[];
 	servers?: DocuServer[];
 	points?: DocuChartPoint[];
@@ -145,6 +156,7 @@ export type DocuScene = {
 	sfx?: string;
 	cueWord?: string;
 	cueFrame?: number;
+	// Motion stories use -1 for an unmatched narration cue to preserve the item index.
 	cutFrames?: number[];
 	beats?: number[];
 	glossary?: DocuGlossary;
@@ -160,6 +172,8 @@ export type DocuManifest = {
 	fps: number;
 	durationInFrames: number;
 	audio: string;
+	musicVolume?: number;
+	chapterCardStyle?: 'top_right' | 'top_left';
 	scenes: DocuScene[];
 };
 
@@ -167,13 +181,15 @@ const SANS = "'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
 const MONO = "'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace";
 const SERIF = "'Georgia', 'Times New Roman', serif";
 const FADE_FRAMES = 10;
+const PAPER_WIPE_SECONDS = 0.65;
 
 const useFadeEnvelope = (duration: number, skipFadeIn = false) => {
 	const frame = useCurrentFrame();
-	const fadeIn = skipFadeIn
+	const {entry, exit} = useSceneShotTransitions();
+	const fadeIn = skipFadeIn || entry
 		? 1
 		: interpolate(frame, [0, FADE_FRAMES], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-	const fadeOut = interpolate(frame, [Math.max(0, duration - FADE_FRAMES), duration], [1, 0], {
+	const fadeOut = exit ? 1 : interpolate(frame, [Math.max(0, duration - FADE_FRAMES), duration], [1, 0], {
 		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 	});
@@ -2590,13 +2606,29 @@ const SceneSplitScreen: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }
 	);
 };
 
-// 20. Broadcast lower-third caption over full natural footage
-const SceneBrollLowerThird: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }> = ({ scene, styleCfg }) => {
+// 20. Broadcast lower third or chapter card over full natural footage
+const SceneBrollLowerThird: React.FC<{
+	scene: DocuScene;
+	styleCfg: EditStyleConfig;
+	chapterCardStyle?: DocuManifest['chapterCardStyle'];
+}> = ({ scene, styleCfg, chapterCardStyle }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
 	const opacity = useFadeEnvelope(scene.duration);
 	const barIn = spring({ frame: Math.max(0, frame - 6), fps, config: { damping: 16, stiffness: 150 } });
-	const bottomY = styleCfg.letterboxPx + 54;
+	const topLeft = chapterCardStyle === 'top_left';
+	const isUpperCard = topLeft || chapterCardStyle === 'top_right';
+	const reveal = interpolate(frame / fps, [0.12, 0.56], [0, 1], {
+		extrapolateLeft: 'clamp',
+		extrapolateRight: 'clamp',
+	});
+	const cardOut = interpolate(frame / fps, [2.75, 3.20], [1, 0], {
+		extrapolateLeft: 'clamp',
+		extrapolateRight: 'clamp',
+	});
+	const upperVis = reveal * cardOut;
+	const revealInset = `${(1 - upperVis) * 24}px`;
+	const label = scene.eyebrow || (isUpperCard ? 'CHAPTER' : undefined);
 
 	return (
 		<AbsoluteFill style={{ backgroundColor: '#06080d', opacity }}>
@@ -2611,29 +2643,46 @@ const SceneBrollLowerThird: React.FC<{ scene: DocuScene; styleCfg: EditStyleConf
 			<div
 				style={{
 					position: 'absolute',
-					left: 72,
-					bottom: bottomY,
-					maxWidth: 1120,
 					backgroundColor: 'rgba(6, 10, 18, 0.84)',
-					borderLeft: `6px solid ${styleCfg.accent}`,
-					padding: '22px 32px',
-					opacity: barIn,
-					transform: `translateY(${interpolate(barIn, [0, 1], [24, 0])}px)`,
 					zIndex: 20,
+					...(isUpperCard ? {
+						top: styleCfg.letterboxPx + 48,
+						maxWidth: 480,
+						padding: '14px 20px',
+						overflowWrap: 'anywhere',
+						opacity: upperVis,
+						...(topLeft ? {
+							left: 72,
+							borderLeft: `3px solid ${styleCfg.accent}`,
+							clipPath: `inset(0 ${revealInset} 0 0)`,
+						} : {
+							right: 72,
+							borderRight: `3px solid ${styleCfg.accent}`,
+							clipPath: `inset(0 0 0 ${revealInset})`,
+						}),
+					} : {
+						left: 72,
+						bottom: styleCfg.letterboxPx + 54,
+						maxWidth: 1120,
+						borderLeft: `6px solid ${styleCfg.accent}`,
+						padding: '22px 32px',
+						opacity: barIn * cardOut,
+						transform: `translateY(${interpolate(barIn, [0, 1], [24, 0])}px)`,
+					}),
 				}}
 			>
-				{scene.eyebrow ? (
-					<div style={{ fontFamily: MONO, fontSize: 18, fontWeight: 700, letterSpacing: 2, color: styleCfg.accent, marginBottom: 6 }}>
-						{scene.eyebrow}
+				{label ? (
+					<div style={{ fontFamily: MONO, fontSize: isUpperCard ? 14 : 18, fontWeight: 700, letterSpacing: 2, color: styleCfg.accent, marginBottom: 6 }}>
+						{label}
 					</div>
 				) : null}
 				{scene.headline ? (
-					<div style={{ fontFamily: styleCfg.titleFont, fontSize: 42, fontWeight: 900, lineHeight: 1.12, color: '#ffffff' }}>
+					<div style={{ fontFamily: styleCfg.titleFont, fontSize: isUpperCard ? 27 : 42, fontWeight: 900, lineHeight: 1.12, color: '#ffffff' }}>
 						{scene.headline}
 					</div>
 				) : null}
 				{scene.subline ? (
-					<div style={{ fontFamily: SANS, fontSize: 22, color: '#cbd5e1', marginTop: 8 }}>
+					<div style={{ fontFamily: SANS, fontSize: isUpperCard ? 16 : 22, color: '#cbd5e1', marginTop: 8 }}>
 						{scene.subline}
 					</div>
 				) : null}
@@ -2710,6 +2759,39 @@ const SceneQuoteOverlay: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig 
 	);
 };
 
+const isCenteredStat = (scene: DocuScene) => scene.kind === 'stat_over_broll' && scene.statLayout === 'center';
+
+const SceneCenteredStatOverBroll: React.FC<{ scene: DocuScene }> = ({ scene }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const cue = Math.max(0, (scene.cueFrame ?? 0) - 8);
+	const holdEnd = cue + Math.round(fps * 2.65);
+	const outProgress = interpolate(frame, [holdEnd, holdEnd + Math.round(fps * 0.35)], [1, 0], {
+		extrapolateLeft: 'clamp',
+		extrapolateRight: 'clamp',
+	});
+	const progress = Math.min(Math.max(0, (frame - cue) / (fps * 0.32)), outProgress);
+
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#dce3e1' }}>
+			<MediaBackdrop
+				media={scene.media}
+				mediaList={scene.mediaList}
+				duration={scene.duration}
+				brightness={1}
+				grayscale={0}
+				hideCredit
+			/>
+			<CenteredDocuStat
+				stat={scene.stat}
+				headline={scene.headline}
+				subline={scene.subline || scene.source}
+				progress={progress}
+			/>
+		</AbsoluteFill>
+	);
+};
+
 // 22. Giant stat + accent underline floating directly over full-bleed footage
 const SceneStatOverBroll: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig }> = ({ scene, styleCfg }) => {
 	const frame = useCurrentFrame();
@@ -2717,6 +2799,10 @@ const SceneStatOverBroll: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig
 	const opacity = useFadeEnvelope(scene.duration);
 	const cue = Math.max(0, (scene.cueFrame ?? 14) - 8);
 	const pop = spring({ frame: Math.max(0, frame - cue), fps, config: { damping: 15, stiffness: 160 } });
+	const statOut = interpolate(frame, [cue + Math.round(fps * 2.65), cue + Math.round(fps * 3.05)], [1, 0], {
+		extrapolateLeft: 'clamp',
+		extrapolateRight: 'clamp',
+	});
 	const bottomPad = styleCfg.letterboxPx + 74;
 
 	return (
@@ -2739,7 +2825,7 @@ const SceneStatOverBroll: React.FC<{ scene: DocuScene; styleCfg: EditStyleConfig
 					zIndex: 15,
 				}}
 			>
-				<div style={{ opacity: pop, transform: `translateY(${interpolate(pop, [0, 1], [28, 0])}px)` }}>
+				<div style={{ opacity: pop * statOut, transform: `translateY(${interpolate(pop, [0, 1], [28, 0])}px)` }}>
 					{scene.stat ? (
 						<div
 							style={{
@@ -2786,11 +2872,61 @@ const SceneTransitionWrapper: React.FC<{
 	children: React.ReactNode;
 }> = ({ transition, isFirst, children }) => {
 	const frame = useCurrentFrame();
-	if (isFirst || transition === 'fade') return <>{children}</>;
+	const {entry} = useSceneShotTransitions();
+	if (isFirst || entry || transition === 'fade') return <>{children}</>;
 	const t = interpolate(frame, [0, 10], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 	const tx = transition === 'slide_left' ? interpolate(t, [0, 1], [72, 0]) : 0;
 	const ty = transition === 'slide_up' ? interpolate(t, [0, 1], [48, 0]) : 0;
 	return <AbsoluteFill style={{ transform: `translate(${tx}px, ${ty}px)` }}>{children}</AbsoluteFill>;
+};
+
+const CutTransitionOverlay: React.FC<{ cuts: ReadonlyMap<number, DocuTransition> }> = ({ cuts }) => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+
+	let previousCut = -Infinity;
+	let nextCut = Infinity;
+	for (const cut of cuts.keys()) {
+		if (cut <= frame) previousCut = Math.max(previousCut, cut);
+		else nextCut = Math.min(nextCut, cut);
+	}
+
+	// Shorten neighboring transitions so they never overlap.
+	const halfFrames = Math.min(Math.max(1, Math.round(fps * PAPER_WIPE_SECONDS / 2)), (nextCut - previousCut) / 2);
+	const sinceCut = frame - previousCut;
+	const untilCut = nextCut - frame;
+	const cut = sinceCut <= untilCut ? previousCut : nextCut;
+	const offset = frame - cut;
+	if (Math.abs(offset) >= halfFrames) return null;
+
+	const progress = Math.abs(offset) / halfFrames;
+	const eased = progress * progress * (3 - 2 * progress);
+	let matte: React.CSSProperties;
+	switch (cuts.get(cut)) {
+		case 'paper_wipe': {
+			const edge = Math.sign(offset) * eased * 100;
+			matte = {
+				backgroundColor: '#dce3e1',
+				clipPath: `inset(0 ${Math.max(0, -edge)}% 0 ${Math.max(0, edge)}%)`,
+			};
+			break;
+		}
+		case 'dip_to_ink':
+			matte = { backgroundColor: '#14232a', opacity: 1 - eased };
+			break;
+		case 'split_wipe': {
+			const color = '#273f44';
+			const side = (1 - eased) * 50;
+			matte = side === 50
+				? { backgroundColor: color }
+				: { backgroundImage: `linear-gradient(to right, ${color} ${side}%, transparent ${side}% ${100 - side}%, ${color} ${100 - side}%)` };
+			break;
+		}
+		default:
+			return null;
+	}
+
+	return <AbsoluteFill style={{ ...matte, pointerEvents: 'none', zIndex: 50 }} />;
 };
 
 // 16. Logically Answered style: Animated comparison bars (e.g. Indoor 300 Lux vs Outdoor 10,000+ Lux)
@@ -2972,20 +3108,31 @@ const SceneWebCard: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 };
 
 export const DocuEngine: React.FC<DocuManifest> = (props) => {
-	if (props.theme === 'clinical_editorial') {
-		return <ClinicalEditorialEngine {...props} />;
-	}
-	const { title, audio, durationInFrames, scenes, editStyle } = props;
-	const styleCfg = getEditStyle(editStyle);
+	const {cuts, byScene} = useDocuCutTransitions(props.scenes);
 	const frame = useCurrentFrame();
+	if (props.theme === 'clinical_editorial') {
+		return (
+			<>
+				<ClinicalEditorialEngine {...props} />
+				<CutTransitionOverlay cuts={cuts} />
+			</>
+		);
+	}
+	const { title, audio, durationInFrames, scenes, editStyle, musicVolume = 0.14, chapterCardStyle } = props;
+	const styleCfg = getEditStyle(editStyle);
+	const hasUpperChapterCard = chapterCardStyle === 'top_left' || chapterCardStyle === 'top_right';
 	let activeMood: 'tense' | 'mystery' | 'sad' | 'silence' = 'mystery';
 	let isClinicalActive = false;
+	let isCenteredStatActive = false;
+	let isMotionStoryActive = false;
 	for (const s of scenes) {
 		if (s.from <= frame) {
 			if (s.mood) {
 				activeMood = s.mood;
 			}
 			isClinicalActive = s.style === 'clinical';
+			isCenteredStatActive = isCenteredStat(s);
+			isMotionStoryActive = s.kind === 'motion_story';
 		}
 	}
 
@@ -3011,17 +3158,21 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 
 			{musicRuns.map((run, i) => (
 				<Sequence key={`m${i}`} from={run.from} durationInFrames={Math.max(1, run.duration)}>
-					<Audio src={staticFile(`music/${pickMusicTrack(run.mood, i, videoSeed)}.mp3`)} loop volume={0.14} />
+					<Audio src={staticFile(`music/${pickMusicTrack(run.mood, i, videoSeed)}.mp3`)} loop volume={musicVolume} />
 				</Sequence>
 			))}
 
 			{scenes.map((scene, i) => {
 				const plan = audioPlan[i];
+				const hasFixedLayout = scene.kind === 'notification_editorial' || scene.kind === 'motion_story' ||
+					(scene.kind === 'broll_lower_third' && hasUpperChapterCard);
 				return (
-				<Sequence
+				<DocuShotSequence
 					key={`s${i}`}
-					from={scene.from}
+					scene={scene}
 					durationInFrames={Math.min(durationInFrames - scene.from, scene.duration + (i < scenes.length - 1 ? FADE_FRAMES : 0))}
+					transitions={byScene[i]}
+					backgroundColor="#06080d"
 				>
 					{plan.entrySfx ? (
 						<Sequence from={0} layout="none">
@@ -3041,7 +3192,9 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 							/>
 						</Sequence>
 					) : null}
-					{scene.style === 'clinical' ? (
+				{isCenteredStat(scene) ? (
+					<SceneCenteredStatOverBroll scene={scene} />
+				) : scene.style === 'clinical' ? (
 						<ClinicalEditorialSceneWrapper
 							scene={scene}
 							sceneIndex={i}
@@ -3051,8 +3204,10 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 						/>
 					) : (
 						<SceneTransitionWrapper transition={styleCfg.transition} isFirst={i === 0}>
-							<BeatCameraWrapper beats={scene.beats}>
-								{scene.kind === 'hook_3s' ? (
+							<BeatCameraWrapper beats={hasFixedLayout ? undefined : scene.beats}>
+								{scene.kind === 'motion_story' ? (
+									<MotionStory scene={scene} />
+								) : scene.kind === 'hook_3s' ? (
 									<SceneHook3s scene={scene} />
 								) : scene.kind === 'media_hero' ? (
 									<SceneMediaHero scene={scene} />
@@ -3090,8 +3245,10 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 									<SceneRawBroll scene={scene} />
 								) : scene.kind === 'split_screen' ? (
 									<SceneSplitScreen scene={scene} styleCfg={styleCfg} />
+								) : scene.kind === 'notification_editorial' && scene.notificationVisual ? (
+									<NotificationEditorial visual={scene.notificationVisual} duration={scene.duration} />
 								) : scene.kind === 'broll_lower_third' ? (
-									<SceneBrollLowerThird scene={scene} styleCfg={styleCfg} />
+									<SceneBrollLowerThird scene={scene} styleCfg={styleCfg} chapterCardStyle={chapterCardStyle} />
 								) : scene.kind === 'quote_overlay' ? (
 									<SceneQuoteOverlay scene={scene} styleCfg={styleCfg} />
 								) : scene.kind === 'stat_over_broll' ? (
@@ -3102,11 +3259,12 @@ export const DocuEngine: React.FC<DocuManifest> = (props) => {
 							</BeatCameraWrapper>
 						</SceneTransitionWrapper>
 					)}
-				</Sequence>
+				</DocuShotSequence>
 				);
 			})}
 
-			{!isClinicalActive ? <DocumentaryPolish activeMood={activeMood} styleCfg={styleCfg} /> : null}
+			{!isClinicalActive && !isCenteredStatActive && !isMotionStoryActive ? <DocumentaryPolish activeMood={activeMood} styleCfg={styleCfg} /> : null}
+			<CutTransitionOverlay cuts={cuts} />
 		</AbsoluteFill>
 	);
 };

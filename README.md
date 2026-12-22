@@ -53,6 +53,18 @@ python make_video.py scripts/life/charles-ponzi.json --no-render
 python daily.py check scripts/life/charles-ponzi.json
 ```
 
+### 5. Cảnh đồ họa chuyển động trong video tài liệu
+
+Đặt `kind` thành `motion_story` cho cảnh cần tự dựng toàn khung. Chọn `motionStory.layout` là `technical_title` để vẽ lần lượt các vật thể trên bản vẽ kỹ thuật hoặc `evidence_board` để đưa từng vật thể lên khung lớn cùng nội dung giải thích. Mỗi cảnh nhận tối đa bốn mục từ `motionStory.items`, với các mẫu vật thể `camera`, `player`, `earbuds` và `fridge`.
+
+Mục đầu xuất hiện khi cảnh mở. Đặt cụm từ trong lời đọc vào `cutCues` theo thứ tự của các mục còn lại để đồng bộ thời điểm xuất hiện. Có thể xen cảnh này với các loại cảnh khác trong cùng kịch bản.
+
+Để vẽ vật thể mới, truyền `paths` vào mục tương ứng. Mỗi phần tử là một chuỗi lệnh đường nét SVG trong hệ tọa độ `0 0 308 264`. Pipeline sẽ vẽ từng nét theo lượt khi mục xuất hiện.
+
+```bash
+python build_docu.py scripts/docu/dumb-tech-motion-demo.json
+```
+
 ---
 
 ## 📝 Lịch Sử Nâng Cấp & Công Việc Đã Thực Hiện (Changelog)

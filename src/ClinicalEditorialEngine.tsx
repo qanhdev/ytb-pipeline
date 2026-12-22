@@ -18,8 +18,10 @@ import {noise2D} from '@remotion/noise';
 import {loadFont as loadNewsreader} from '@remotion/google-fonts/Newsreader';
 import {loadFont as loadIBMPlexMono} from '@remotion/google-fonts/IBMPlexMono';
 import type {DocuManifest, DocuMedia, DocuScene} from './DocuEngine';
+import {MotionStory} from './MotionStory';
 import {type EditStyleId, getEditStyle} from './editStyles';
 import {pickMusicTrack, resolveSceneAudioPlan} from './audioPools';
+import {DocuShotSequence, useDocuCutTransitions, useSceneShotTransitions} from './docuShotTransitions';
 
 const {fontFamily: FONT_SERIF} = loadNewsreader('normal', {
 	weights: ['400', '600', '700'],
@@ -132,8 +134,9 @@ const PaperTextureOverlay: React.FC<{frame: number}> = ({frame: _frame}) => {
 
 const useSceneFade = (duration: number, isFirst = false): number => {
 	const frame = useCurrentFrame();
-	const fadeIn = isFirst ? 1 : interpolate(frame, [0, FADE_FRAMES], [0, 1], {extrapolateRight: 'clamp'});
-	const fadeOut = interpolate(frame, [Math.max(0, duration - FADE_FRAMES), duration], [1, 0], {
+	const {entry, exit} = useSceneShotTransitions();
+	const fadeIn = isFirst || entry ? 1 : interpolate(frame, [0, FADE_FRAMES], [0, 1], {extrapolateRight: 'clamp'});
+	const fadeOut = exit ? 1 : interpolate(frame, [Math.max(0, duration - FADE_FRAMES), duration], [1, 0], {
 		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 	});
@@ -2172,6 +2175,7 @@ export const ClinicalEditorialSceneWrapper: React.FC<{
 	const styleCfg = getEditStyle(editStyle);
 	const driftX = noise2D('ce-rostrum-x', globalFrame * 0.012, 0) * 3.5;
 	const driftY = noise2D('ce-rostrum-y', 0, globalFrame * 0.012) * 2.5;
+	if (scene.kind === 'motion_story') return <MotionStory scene={scene} />;
 
 	return (
 		<AbsoluteFill
@@ -2206,10 +2210,14 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 	scenes,
 }) => {
 	const frame = useCurrentFrame();
+	const {byScene} = useDocuCutTransitions(scenes);
 	const styleCfg = getEditStyle(editStyle);
 
 	const driftX = noise2D('ce-rostrum-x', frame * 0.012, 0) * 3.5;
 	const driftY = noise2D('ce-rostrum-y', 0, frame * 0.012) * 2.5;
+	const motionStoryActive = scenes.some((scene) =>
+		scene.kind === 'motion_story' && frame >= scene.from && frame < scene.from + scene.duration,
+	);
 
 	const musicRuns: {from: number; duration: number; mood: string}[] = [];
 	for (const s of scenes) {
@@ -2240,7 +2248,7 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 				} as React.CSSProperties
 			}
 		>
-			{editStyle && editStyle !== 'logically_hybrid' ? (
+			{!motionStoryActive && editStyle && editStyle !== 'logically_hybrid' ? (
 				<div style={{position: 'absolute', top: 0, left: 0, right: 0, height: 6, backgroundColor: styleCfg.paperAccent, zIndex: 35}} />
 			) : null}
 			{audio ? <Audio src={staticFile(audio)} /> : null}
@@ -2251,17 +2259,19 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 				</Sequence>
 			))}
 
-			<AbsoluteFill style={{transform: `translate(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px)`}}>
+			<AbsoluteFill>
 				{scenes.map((scene, i) => {
 					const plan = audioPlan[i];
 					return (
-						<Sequence
+						<DocuShotSequence
 							key={`ce-s${i}`}
-							from={scene.from}
+							scene={scene}
 							durationInFrames={Math.min(
 								durationInFrames - scene.from,
 								scene.duration + (i < scenes.length - 1 ? FADE_FRAMES : 0),
 							)}
+							transitions={byScene[i]}
+							backgroundColor={styleCfg.paperBg}
 						>
 							{plan.entrySfx ? (
 								<Sequence from={0} layout="none">
@@ -2281,13 +2291,19 @@ export const ClinicalEditorialEngine: React.FC<DocuManifest> = ({
 									/>
 								</Sequence>
 							) : null}
-							{renderClinicalScene(scene, i === 0)}
-						</Sequence>
+							{scene.kind === 'motion_story' ? (
+								<MotionStory scene={scene} />
+							) : (
+								<AbsoluteFill style={{transform: `translate(${driftX.toFixed(2)}px, ${driftY.toFixed(2)}px)`}}>
+									{renderClinicalScene(scene, i === 0)}
+								</AbsoluteFill>
+							)}
+						</DocuShotSequence>
 					);
 				})}
 			</AbsoluteFill>
 
-			<PaperTextureOverlay frame={frame} />
+			{!motionStoryActive ? <PaperTextureOverlay frame={frame} /> : null}
 		</AbsoluteFill>
 	);
 };

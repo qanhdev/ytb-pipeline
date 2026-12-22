@@ -1,0 +1,848 @@
+{
+  "slug": "chatgpt_thinking_trap",
+  "title": "Why ChatGPT Makes You Feel Smarter (Until You Check It)",
+  "editStyle": "logically_hybrid",
+  "composition": "DocuEngine",
+  "fps": 30,
+  "voice": "am_michael",
+  "musicVolume": 0.067,
+  "chapterCardStyle": "top_left",
+  "straightCuts": true,
+  "description": "ChatGPT can turn a messy thought into a polished answer before you’ve decided what you actually think. An experiment from Harvard Business School and Boston Consulting Group, an MIT Media Lab EEG study, and a Microsoft Research and Carnegie Mellon survey show when AI improves the work and when a confident answer makes it easier to skip a check. The film closes with three habits for using AI while keeping your own judgment in play.",
+  "pinnedComment": "How do you use ChatGPT without handing over the thinking? Share one thing you always do yourself and a time it changed the answer.",
+  "thumbnail": {
+    "layout": "editorial_split",
+    "badge": "THE AI THINKING TRAP",
+    "headline": "FEELS SMART",
+    "subline": "COSTS FOCUS",
+    "proof": "MIT EEG: 55% LOWER CONNECTIVITY",
+    "centerPhotoSrc": "docu/media/person_typing_laptop_desk.jpg"
+  },
+  "chapters": [
+    {
+      "scene": 0,
+      "title": "Act I — The Three-Second Answer"
+    },
+    {
+      "scene": 7,
+      "title": "Act II — The Jagged Frontier"
+    },
+    {
+      "scene": 16,
+      "title": "Act III — Your Brain on ChatGPT"
+    },
+    {
+      "scene": 26,
+      "title": "Act IV — The Confidence Trap"
+    },
+    {
+      "scene": 34,
+      "title": "Act V — Staying in the Driver's Seat"
+    }
+  ],
+  "factCheck": [
+    "OpenAI disclosures (2025–2026). ChatGPT passed 800 million weekly users in November 2025 and 900 million weekly active users in February 2026. In October 2026, OpenAI cited more than 1.2 billion weekly ChatGPT users. The year-end impact report identifies 180 countries and territories where people used ChatGPT, and describes its headline weekly reach across OpenAI products. https://openai.com/index/1-million-businesses-putting-ai-to-work/ https://openai.com/index/scaling-ai-for-everyone/ https://openai.com/index/gpt-6-for-everyone/ https://openai.com/index/pbc-impact-report-2026/",
+    "Fabrizio Dell’Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz-Assaf, Katherine Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani, Harvard Business School and Boston Consulting Group, “Navigating the Jagged Technological Frontier” (September 2023 working paper). Across the study’s 758 BCG consultants, GPT-4 users on the 18 inside-frontier tasks completed 12.2% more tasks and worked 25.1% faster with more than 40% higher human-rated quality in the working paper. On the single outside-frontier task, GPT-4 users were 19 percentage points less likely to produce the correct recommendation. https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/ https://www.hbs.edu/ris/download.aspx?name=24-013.pdf",
+    "Nataliya Kosmyna et al., MIT Media Lab, “Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task” (2025 preprint). The essay study used 32-electrode EEG and compared Brain-only, Search Engine, and ChatGPT groups over four months. It reports 54 participants in sessions 1–3 and 18 in session 4. Up to 55% lower connectivity refers to the total dDTF magnitude in select low-frequency networks compared with the unassisted group. In session 1, 15 of 18 ChatGPT users (83.3%) struggled to supply a quotation. In a separate accuracy check, none of the 18 supplied a correct quote. The study found within-group language similarities and reported weaker connectivity in some bands when ChatGPT users switched to unaided writing, a preliminary result the authors discuss as cognitive debt. The participant protocol identifies ChatGPT as the tool. https://arxiv.org/abs/2506.08872 https://www.brainonllm.com/",
+    "Hao-Ping (Hank) Lee, Advait Sarkar et al., Microsoft Research and Carnegie Mellon University, “The Impact of Generative AI on Critical Thinking” (ACM CHI 2025). A self-report survey of 319 knowledge workers collected 936 firsthand examples of generative AI use at work. Greater confidence that AI could handle a specific task correlated with less reported critical thinking and lower perceived effort in most cognitive activities. Greater confidence in one’s own ability to do the task correlated with more critical thinking. Reported work shifted toward verification, integration, and task stewardship. https://doi.org/10.1145/3706598.3713778 https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf"
+  ],
+  "scenes": [
+    {
+      "kind": "raw_broll",
+      "text": "You type a mess into the chat box. Need Friday off. Who covers the desk? Make it sound normal. Three seconds later, a polished email appears. You’re about to hit send when you notice the handover plan. You never said Maya could cover.",
+      "cutCues": [
+        "about to hit send"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "person typing laptop desk",
+          "fallbackQuery": "hands laptop keyboard coffee table",
+          "cameraPreset": "wide"
+        },
+        {
+          "type": "video",
+          "query": "finger hovering laptop trackpad",
+          "fallbackQuery": "hand on computer touchpad closeup",
+          "cameraPreset": "crop_detail"
+        }
+      ],
+      "mood": "mystery"
+    },
+    {
+      "kind": "motion_story",
+      "text": "The thought you started with was half a question. The reply has a subject line and a name beside every shift. Somewhere between your rough note and the finished email, a guess about Maya started to look like a decision you’d made.",
+      "headline": "From rough note to finished email",
+      "subline": "One detail changed along the way",
+      "cutCues": [
+        "The reply"
+      ],
+      "motionStory": {
+        "layout": "technical_title",
+        "items": [
+          {
+            "label": "The rough note",
+            "paths": [
+              "M52 57 H256 Q270 57 270 72 V168 Q270 183 256 183 H126 L83 213 V183 H52 Q38 183 38 168 V72 Q38 57 52 57 Z",
+              "M70 93 H151 M70 119 H114 M70 145 H145",
+              "M182 104 C182 83 225 83 225 104 C225 121 202 120 202 138 M202 151 V155"
+            ]
+          },
+          {
+            "label": "The finished email",
+            "paths": [
+              "M65 57 H243 Q261 57 261 75 V190 Q261 207 243 207 H65 Q47 207 47 190 V75 Q47 57 65 57 Z",
+              "M49 75 L154 147 L259 75",
+              "M50 187 L119 126 M258 187 L189 126",
+              "M192 176 L202 187 L224 165"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "A polished paragraph can make a half-formed thought feel settled. It’s easy to confuse seeing a good answer with knowing why it’s good. Then somebody asks how you know.",
+      "cutCues": [
+        "somebody asks"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "woman reading email monitor",
+          "fallbackQuery": "office worker looking computer screen"
+        },
+        {
+          "type": "video",
+          "query": "coworker asking question office",
+          "fallbackQuery": "colleagues talking across desk"
+        }
+      ]
+    },
+    {
+      "kind": "stat_over_broll",
+      "text": "In November twenty twenty-five, OpenAI said ChatGPT had more than eight hundred million weekly users. A short conversation with software had become something people returned to week after week.",
+      "stat": "800M+",
+      "statLayout": "center",
+      "headline": "Weekly ChatGPT users",
+      "subline": "OpenAI disclosure · November 2025",
+      "cueWord": "eight hundred million",
+      "mediaQuery": {
+        "type": "video",
+        "query": "crowd walking train station",
+        "fallbackQuery": "commuters railway station hall"
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "By February twenty twenty-six, the company reported more than nine hundred million weekly active users. The same box could draft a difficult email, explain a spreadsheet, or help you start a project.",
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "people using phones subway",
+          "fallbackQuery": "train passengers looking at smartphones"
+        }
+      ]
+    },
+    {
+      "kind": "stat_over_broll",
+      "text": "By October, OpenAI said more than one point two billion people used ChatGPT each week. Its year-end report put the reach of its products at a hundred and eighty countries and territories. Plenty of people now start a task with an answer already on the screen.",
+      "stat": "1.2B+",
+      "statLayout": "center",
+      "headline": "Weekly ChatGPT users",
+      "subline": "OpenAI disclosure · October 2026",
+      "cueWord": "one point two billion",
+      "mediaQuery": {
+        "type": "video",
+        "query": "night city apartment windows",
+        "fallbackQuery": "illuminated high rise apartment buildings"
+      }
+    },
+    {
+      "kind": "kinetic_statement",
+      "text": "First, can people using AI actually do better work? Second, what happens when the answer sounds just as good on a task the tool gets wrong? Three studies approach that problem from different rooms.",
+      "lines": [
+        "Can AI improve the work?",
+        "How do you tell when it didn’t?"
+      ],
+      "cutCues": [
+        "Second, what happens"
+      ],
+      "mediaQuery": {
+        "type": "video",
+        "query": "office building rotating door",
+        "fallbackQuery": "glass office entrance lobby"
+      }
+    },
+    {
+      "kind": "broll_lower_third",
+      "text": "The first room was at Boston Consulting Group. Researchers working with Harvard Business School and BCG recruited seven hundred and fifty-eight consultants. They wanted to see how GPT four changed performance on assignments modeled on actual client work.",
+      "headline": "The Jagged Frontier",
+      "eyebrow": "ACT II",
+      "subline": "Harvard Business School × Boston Consulting Group",
+      "entryTransition": "paper_wipe",
+      "mediaQuery": {
+        "type": "video",
+        "query": "consultants meeting conference room",
+        "fallbackQuery": "business team meeting glass boardroom"
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "Some consultants got no AI. Others got GPT four, with one group also getting a short prompting tutorial. They brainstormed products, wrote about them, and tackled business questions. The researchers graded their work against a common rubric.",
+      "cutCues": [
+        "The researchers graded"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "business team placing sticky notes",
+          "fallbackQuery": "people brainstorming around whiteboard"
+        },
+        {
+          "type": "video",
+          "query": "reviewer grading printed reports",
+          "fallbackQuery": "hand marking paper red pen"
+        }
+      ]
+    },
+    {
+      "kind": "motion_story",
+      "text": "The researchers called it a jagged frontier. Inside it, a model can generate plausible options and turn them into usable prose. Just outside it, a nearly identical task can hinge on one inference the model misses. From the chat box, both look doable.",
+      "headline": "The jagged technological frontier",
+      "subline": "GPT-4 performance varied by task",
+      "cutCues": [
+        "Just outside it"
+      ],
+      "motionStory": {
+        "layout": "evidence_board",
+        "items": [
+          {
+            "label": "Inside the frontier",
+            "paths": [
+              "M43 208 H266 M52 220 V43",
+              "M53 171 L83 144 L114 157 L146 105 L177 125 L208 71 L240 91 L260 54",
+              "M86 186 L104 200 L129 174",
+              "M155 157 L173 171 L198 145"
+            ],
+            "detail": "Strong performance on a set of creative and analytical tasks"
+          },
+          {
+            "label": "Outside the frontier",
+            "paths": [
+              "M43 208 H266 M52 220 V43",
+              "M53 171 L83 144 L114 157 L146 105 L177 125 L208 71 L240 91 L260 54",
+              "M208 164 L235 191 M235 164 L208 191",
+              "M221 159 V125 L238 111"
+            ],
+            "detail": "One missed inference can sink a convincing recommendation"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "stat_over_broll",
+      "text": "Inside the frontier, consultants with AI completed twelve point two percent more tasks and finished twenty-five point one percent faster. The September working paper reported more than forty percent higher quality scores.",
+      "stat": "12.2% MORE",
+      "statLayout": "center",
+      "headline": "Tasks completed with GPT-4",
+      "subline": "25.1% faster · HBS and BCG, 2023",
+      "cueWord": "twelve point two percent",
+      "mediaQuery": {
+        "type": "video",
+        "query": "office worker arranging presentation slides",
+        "fallbackQuery": "designer reviewing printed slide deck"
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "Then came the assignment with a catch. Recommend a brand to a fictional company’s chief executive. There were financial figures and interviews to reconcile. It looked like the kind of job a fluent assistant could handle. The recommendation had one right answer.",
+      "cutCues": [
+        "financial figures"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "analyst studying financial spreadsheet",
+          "fallbackQuery": "financial report spreadsheet desk"
+        },
+        {
+          "type": "video",
+          "query": "business person reading interview notes",
+          "fallbackQuery": "printed transcript pages on desk"
+        }
+      ],
+      "entryTransition": "push_left",
+      "mood": "tense"
+    },
+    {
+      "kind": "compare_bars",
+      "eyebrow": "HBS AND BCG · 2023 WORKING PAPER",
+      "headline": "GPT-4 across the frontier",
+      "subline": "Relative quality change (%) and absolute accuracy change (pp) measure different outcomes.",
+      "compareBars": [
+        {
+          "label": "Inside the frontier",
+          "value": 40,
+          "display": "> +40%",
+          "sub": "Human-rated work quality",
+          "accent": "blue"
+        },
+        {
+          "label": "Outside the frontier",
+          "value": 19,
+          "display": "−19 pp",
+          "sub": "Correct recommendations",
+          "accent": "red"
+        }
+      ],
+      "cueWord": "nineteen percentage points",
+      "text": "On that outside task, people using AI were nineteen percentage points less likely to get the right answer. The first bar shows a change in quality ratings across a set of tasks. The second shows a change in how often people got one decision right."
+    },
+    {
+      "kind": "split_screen",
+      "text": "Draft three product ideas and a convincing option gets you somewhere. Choose which brand can grow, and an impressive slide is worth little if the interviews and sales figures point to a different brand.",
+      "leftLabel": "GENERATE OPTIONS",
+      "rightLabel": "MAKE A DECISION",
+      "cutCues": [
+        "Choose which brand"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "designer sketching product ideas notebook",
+          "fallbackQuery": "industrial designer pencil sketches paper"
+        },
+        {
+          "type": "video",
+          "query": "executive studying bar chart report",
+          "fallbackQuery": "business manager comparing sales charts"
+        }
+      ]
+    },
+    {
+      "kind": "expected_vs_reality",
+      "headline": "What a polished answer can hide",
+      "left": {
+        "tag": "WHAT YOU SEE",
+        "title": "A CLEAR RECOMMENDATION",
+        "steps": [
+          "Name the brand",
+          "Explain the opportunity",
+          "Lay out next steps"
+        ],
+        "verdict": "READY TO PRESENT",
+        "status": "ok"
+      },
+      "right": {
+        "tag": "WHAT TO CHECK",
+        "title": "THE SUPPORTING EVIDENCE",
+        "steps": [
+          "Read the interview notes",
+          "Check the financial figures",
+          "Test the case for the other brand"
+        ],
+        "verdict": "EVIDENCE STILL UNCHECKED",
+        "status": "fail"
+      },
+      "cueWord": "interviews and the numbers",
+      "text": "Imagine the assistant gives you a clear rationale and a tidy slide. It may even mention the interviews and the numbers. You can only tell whether it reconciled them by tracing the reasoning back to the evidence. A clean deck makes that extra step easy to forget."
+    },
+    {
+      "kind": "raw_broll",
+      "text": "The frontier shifts with the task, the model, and the information you give it. But suppose the answer checks out. You got what you needed. How much of the thinking could you repeat with the screen closed?",
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "person closing laptop office",
+          "fallbackQuery": "hands folding laptop screen shut"
+        }
+      ],
+      "mood": "mystery"
+    },
+    {
+      "kind": "broll_lower_third",
+      "text": "At the MIT Media Lab, Nataliya Kosmyna and colleagues asked what people were doing mentally while the words appeared. Participants wrote timed essays wearing caps fitted with thirty-two electrodes that recorded electrical signals from the scalp.",
+      "eyebrow": "ACT III",
+      "headline": "Your Brain on ChatGPT",
+      "subline": "MIT Media Lab · Essay writing with EEG",
+      "entryTransition": "paper_wipe",
+      "mediaQuery": {
+        "type": "video",
+        "query": "researcher fitting EEG cap",
+        "fallbackQuery": "electroencephalography cap laboratory participant"
+      }
+    },
+    {
+      "kind": "motion_story",
+      "text": "Fifty-four adults took part in a study spread over four months. The brain-only group had no outside help. The search group could browse the web. The ChatGPT group could use only the chatbot. Those assignments held for the first three sessions.",
+      "headline": "The essay experiment",
+      "subline": "54 participants · 32-electrode EEG",
+      "cutCues": [
+        "The search group",
+        "The ChatGPT group"
+      ],
+      "motionStory": {
+        "layout": "technical_title",
+        "items": [
+          {
+            "label": "Brain-only",
+            "paths": [
+              "M60 52 H229 Q245 52 245 69 V197 Q245 214 228 214 H60 Q44 214 44 197 V69 Q44 52 60 52 Z",
+              "M77 52 V214 M99 87 H208 M99 113 H208 M99 139 H196 M99 165 H172",
+              "M184 177 L227 134 L241 148 L197 192 L177 197 Z M227 134 L237 124 Q242 119 247 124 L251 128 Q256 133 251 138 L241 148"
+            ]
+          },
+          {
+            "label": "Web search",
+            "paths": [
+              "M45 59 H263 Q276 59 276 72 V192 Q276 205 263 205 H45 Q32 205 32 192 V72 Q32 59 45 59 Z",
+              "M32 84 H276 M52 71 H60 M68 71 H76 M84 71 H92",
+              "M60 106 H248 V134 H60 Z",
+              "M78 120 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 Z M90 125 L97 131",
+              "M62 154 H182 M62 173 H160 M62 189 H184"
+            ]
+          },
+          {
+            "label": "ChatGPT",
+            "paths": [
+              "M69 49 H235 Q251 49 251 65 V104 Q251 120 235 120 H117 L85 140 V120 H69 Q53 120 53 104 V65 Q53 49 69 49 Z",
+              "M77 75 H223 M77 95 H187",
+              "M95 151 H238 Q256 151 256 169 V192 Q256 210 238 210 H226 V230 L196 210 H95 Q77 210 77 192 V169 Q77 151 95 151 Z",
+              "M105 175 H224 M105 188 H185"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "Writing an essay means holding a claim in mind, finding an example, and deciding whether they fit. From the EEG recordings, the team estimated how signals at different electrodes were coupled during that work.",
+      "cutCues": [
+        "EEG recordings"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "student writing timed exam",
+          "fallbackQuery": "university student writing essay at desk"
+        },
+        {
+          "type": "video",
+          "query": "brainwave monitor laboratory",
+          "fallbackQuery": "electroencephalogram waveform on screen"
+        }
+      ]
+    },
+    {
+      "kind": "stat_over_broll",
+      "text": "The writers working alone showed the strongest and most widespread connectivity. The search group fell in between. In specific low-frequency networks, the ChatGPT group’s EEG connectivity measure was up to fifty-five percent lower than the unassisted group’s during the essay task.",
+      "stat": "UP TO 55% LOWER",
+      "statLayout": "center",
+      "headline": "EEG connectivity in select networks",
+      "subline": "ChatGPT vs. unassisted writing · MIT preprint",
+      "cueWord": "fifty-five percent",
+      "mediaQuery": {
+        "type": "video",
+        "query": "laboratory scientist examining signal monitor",
+        "fallbackQuery": "research technician looking at waveform display"
+      }
+    },
+    {
+      "kind": "web_card",
+      "text": "The researchers also asked writers to quote from the essay they’d handed in minutes earlier. In the first session, fifteen of eighteen ChatGPT users, about eighty-three percent, struggled to produce a quotation. The paper separately checked accuracy. In that first session, none in the ChatGPT group quoted correctly.",
+      "source": "MIT MEDIA LAB · KOSMYNA ET AL.",
+      "date": "2025 PREPRINT",
+      "headline": "Could writers quote their own essays?",
+      "excerpt": "LLM users also struggled to accurately quote their own work.",
+      "highlight": "accurately quote their own work",
+      "highlightColor": "yellow",
+      "cueWord": "eighty-three percent",
+      "mediaQuery": {
+        "type": "video",
+        "query": "student looking up from exam paper",
+        "fallbackQuery": "student thinking with pencil classroom"
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "The researchers found linguistic homogeneity within groups, including repeated phrasing and recurring examples. Compare the pages and you can see how closely some ChatGPT-assisted essays clustered. On your own screen, that same example can look like something nobody else would think of.",
+      "cutCues": [
+        "Compare the pages"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "printer producing paper sheets",
+          "fallbackQuery": "stack of freshly printed documents"
+        },
+        {
+          "type": "video",
+          "query": "hands comparing printed essay pages",
+          "fallbackQuery": "paper drafts laid side by side"
+        }
+      ]
+    },
+    {
+      "kind": "motion_story",
+      "text": "In session four, eighteen people returned. Some who’d written with ChatGPT had to write unaided. Some who’d written unaided got ChatGPT for the first time in the experiment. Both revisited an essay topic they’d already seen.",
+      "headline": "Session four",
+      "subline": "18 returning participants",
+      "cutCues": [
+        "Some who’d written unaided"
+      ],
+      "motionStory": {
+        "layout": "evidence_board",
+        "items": [
+          {
+            "label": "ChatGPT → Brain-only",
+            "paths": [
+              "M34 72 H118 Q129 72 129 83 V132 Q129 143 118 143 H70 L48 160 V143 H34 Q23 143 23 132 V83 Q23 72 34 72 Z",
+              "M43 98 H109 M43 117 H95",
+              "M142 127 H175 M163 115 L175 127 L163 139",
+              "M192 54 H260 L282 76 V201 H192 Z M260 54 V76 H282",
+              "M209 100 H265 M209 124 H265 M209 148 H252 M209 172 H240"
+            ],
+            "detail": "ChatGPT was removed for the final essay"
+          },
+          {
+            "label": "Brain-only → ChatGPT",
+            "paths": [
+              "M26 54 H93 L115 76 V201 H26 Z M93 54 V76 H115",
+              "M43 100 H98 M43 124 H98 M43 148 H85 M43 172 H73",
+              "M132 127 H169 M157 115 L169 127 L157 139",
+              "M192 72 H274 Q286 72 286 84 V131 Q286 143 274 143 H240 L210 165 V143 H192 Q181 143 181 131 V84 Q181 72 192 72 Z",
+              "M201 98 H265 M201 119 H250"
+            ],
+            "detail": "Writers got access to ChatGPT after three solo sessions"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "The group that lost AI support still showed weaker connectivity in some bands than the original unassisted group had shown. The authors call this possible carryover cognitive debt. The time you save on one draft could come with less practice doing the work you’ll need for the next one.",
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "person sitting blank notebook window",
+          "fallbackQuery": "writer facing empty page at desk"
+        }
+      ],
+      "mood": "mystery"
+    },
+    {
+      "kind": "document",
+      "source": "KOSMYNA ET AL. · PRELIMINARY STUDY",
+      "headline": "What the EEG result measures",
+      "excerpt": "The signals were recorded during a timed essay task. The tool-switch comparison involved 18 returning adults.",
+      "highlight": "during a timed essay task",
+      "highlightColor": "yellow",
+      "cueWord": "estimate of coupling",
+      "text": "The EEG number is an estimate of coupling during a task. This was a small preprint, and only a third of participants came back for the switch. The findings describe how those adults worked and what they remembered under specific conditions."
+    },
+    {
+      "kind": "raw_broll",
+      "text": "Open a draft the next morning and try to explain its main point from memory. If you can retrace how you got there, revising is easier. If all you remember is that it looked right, you have to reconstruct the choices behind it.",
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "writer revising paper draft morning",
+          "fallbackQuery": "person editing document beside window"
+        }
+      ]
+    },
+    {
+      "kind": "broll_lower_third",
+      "text": "Most people using AI at work will never sit for an EEG. They still decide when to check a reply and when to keep moving. Microsoft and Carnegie Mellon researchers asked workers to walk them through real examples.",
+      "eyebrow": "ACT IV",
+      "headline": "The Confidence Trap",
+      "subline": "Microsoft Research and Carnegie Mellon · CHI 2025",
+      "entryTransition": "paper_wipe",
+      "mediaQuery": {
+        "type": "video",
+        "query": "office desks workers computers",
+        "fallbackQuery": "open plan workplace staff at monitors"
+      }
+    },
+    {
+      "kind": "stat_over_broll",
+      "text": "At the twenty twenty-five CHI conference, Hank Lee, Advait Sarkar, and colleagues reported a survey of three hundred and nineteen knowledge workers. They collected nine hundred and thirty-six firsthand examples of generative AI use and asked where critical thinking entered the work.",
+      "stat": "936 EXAMPLES",
+      "statLayout": "center",
+      "headline": "Generative AI tasks at work",
+      "subline": "319 knowledge workers surveyed · CHI 2025",
+      "cueWord": "nine hundred and thirty-six",
+      "mediaQuery": {
+        "type": "video",
+        "query": "overhead woman filling questionnaire",
+        "fallbackQuery": "survey form with pen on desk"
+      }
+    },
+    {
+      "kind": "web_card",
+      "text": "A pattern emerged. When workers felt more confident the AI could handle a particular task, they reported thinking less critically about it and putting in less effort for most kinds of thinking. Confidence in their own ability to do the task was associated with more critical thinking.",
+      "source": "MICROSOFT RESEARCH AND CARNEGIE MELLON",
+      "date": "CHI 2025",
+      "headline": "Confidence changes what people check",
+      "excerpt": "Higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking.",
+      "highlight": "associated with less critical thinking",
+      "highlightColor": "yellow",
+      "cueWord": "more confident the AI",
+      "mediaQuery": {
+        "type": "video",
+        "query": "analyst reading computer screen glasses",
+        "fallbackQuery": "professional looking at monitor reflection"
+      }
+    },
+    {
+      "kind": "split_screen",
+      "text": "Ask for a summary of a policy you work with every day. You’re likely to spot a missing exception. Ask for a summary in an unfamiliar area, and it can feel complete because you have fewer ways to spot the gap.",
+      "leftLabel": "FAMILIAR TASK",
+      "rightLabel": "UNFAMILIAR TASK",
+      "cutCues": [
+        "unfamiliar area"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "employee explaining document to colleague",
+          "fallbackQuery": "office mentor pointing to paperwork"
+        },
+        {
+          "type": "video",
+          "query": "woman reading thick manual alone",
+          "fallbackQuery": "person studying handbook at desk"
+        }
+      ]
+    },
+    {
+      "kind": "motion_story",
+      "text": "When AI handles some of the initial creation, the researchers saw critical thinking move to three places. Verification means checking a claim against a source. Integration means fitting the useful parts to the job. Task stewardship means setting the goal and deciding when the result is ready.",
+      "headline": "Where critical thinking moves",
+      "subline": "Microsoft Research and Carnegie Mellon · CHI 2025",
+      "cutCues": [
+        "Integration means",
+        "Task stewardship means"
+      ],
+      "motionStory": {
+        "layout": "evidence_board",
+        "items": [
+          {
+            "label": "Verification",
+            "paths": [
+              "M59 45 H182 L218 81 V211 H59 Z M182 45 V81 H218",
+              "M81 86 H158 M81 111 H185 M81 137 H143 M81 164 H122",
+              "M156 165 a41 41 0 1 0 82 0 a41 41 0 1 0 -82 0 Z M226 194 L265 233",
+              "M176 167 L191 182 L216 151"
+            ],
+            "detail": "Trace the claim to its original source"
+          },
+          {
+            "label": "Integration",
+            "paths": [
+              "M37 68 H134 V109 Q145 99 154 107 Q163 117 153 128 Q145 136 134 128 V195 H37 Z",
+              "M166 68 H271 V195 H166 V146 Q151 151 141 144 Q132 134 142 123 Q153 114 166 123 Z",
+              "M57 91 H108 M57 157 H106 M200 91 H252 M200 171 H252"
+            ],
+            "detail": "Fit the usable material to this specific job"
+          },
+          {
+            "label": "Task stewardship",
+            "paths": [
+              "M154 41 V107 M154 41 H226 L213 59 L226 76 H154",
+              "M154 107 L194 136 L154 165 L114 136 Z",
+              "M114 136 H72 V189 M194 136 H236 V189",
+              "M44 189 H101 V222 H44 Z M207 189 H264 V222 H207 Z",
+              "M221 204 L232 214 L250 196"
+            ],
+            "detail": "Own the goal, the trade-offs, and the sign-off"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "Take a generated meeting summary. Checking it means replaying the moment somebody supposedly promised a Friday delivery. Integration means making the summary usable for colleagues who missed the meeting. Stewardship is deciding whether the team can actually commit to Friday, and who needs to approve it.",
+      "cutCues": [
+        "commit to Friday"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "team discussing around meeting table",
+          "fallbackQuery": "coworkers sharing meeting notes"
+        },
+        {
+          "type": "video",
+          "query": "manager checking wall calendar",
+          "fallbackQuery": "hand pointing date on calendar"
+        }
+      ]
+    },
+    {
+      "kind": "document",
+      "source": "LEE ET AL. · ACM CHI 2025",
+      "headline": "A survey of work as people experience it",
+      "excerpt": "Workers described their own critical thinking and how much effort it took on specific AI-assisted tasks.",
+      "highlight": "described their own critical thinking",
+      "highlightColor": "yellow",
+      "cueWord": "survey measures",
+      "text": "The survey measures what workers said they did and how much effort it took. To learn whether their underlying skills changed, you’d need to test those skills directly and follow them over time."
+    },
+    {
+      "kind": "raw_broll",
+      "text": "One person might save ten minutes and spend two of them checking the answer. Another might save the same ten minutes and ship the first draft. Both can say the tool made them faster. Only one can point to the work they did to earn their confidence.",
+      "cutCues": [
+        "ship the first draft"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "person cross checking printout laptop",
+          "fallbackQuery": "worker comparing written notes with monitor"
+        },
+        {
+          "type": "video",
+          "query": "finger pressing enter key",
+          "fallbackQuery": "hand tapping keyboard return key"
+        }
+      ]
+    },
+    {
+      "kind": "broll_lower_third",
+      "text": "A GPS can get you across town before the shops close. Follow it every day and you may get lost when your phone dies. Getting there and learning the route are different jobs. Which one do you need today?",
+      "eyebrow": "ACT V",
+      "headline": "Staying in the Driver's Seat",
+      "entryTransition": "push_left",
+      "mediaQuery": {
+        "type": "video",
+        "query": "car driving through town windshield",
+        "fallbackQuery": "driver view city street from car"
+      }
+    },
+    {
+      "kind": "split_screen",
+      "text": "A calculator can split a bill. You choose whether everyone pays the same share. A navigation app gives directions. You still have to notice the road is closed. With ChatGPT, that judgment starts before you send the prompt.",
+      "leftLabel": "RUN THE NUMBERS",
+      "rightLabel": "CHECK THE ROAD",
+      "cutCues": [
+        "A navigation app"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "calculator beside restaurant receipt",
+          "fallbackQuery": "hands calculating bill at cafe"
+        },
+        {
+          "type": "video",
+          "query": "road closed sign orange barriers",
+          "fallbackQuery": "detour sign street construction barricade"
+        }
+      ]
+    },
+    {
+      "kind": "motion_story",
+      "text": "First, write a messy outline. For that email, put down three lines. I need Friday off. I need coverage. I haven’t checked with Maya. Circle the thing you’re unsure about. You can compare that outline with the answer you get back.",
+      "headline": "Habit 1 · Write a rough outline",
+      "subline": "Put your own thinking on the page first",
+      "cutCues": [
+        "Circle the thing"
+      ],
+      "motionStory": {
+        "layout": "technical_title",
+        "items": [
+          {
+            "label": "Write what you know",
+            "paths": [
+              "M66 43 H208 L238 73 V217 H66 Z M208 43 V73 H238",
+              "M91 93 L99 101 L114 85 M125 95 H203",
+              "M91 126 L99 134 L114 118 M125 128 H198",
+              "M91 159 H108 M125 161 H199",
+              "M91 190 H174"
+            ]
+          },
+          {
+            "label": "Mark what you still need to check",
+            "paths": [
+              "M56 46 H204 L231 73 V210 H56 Z M204 46 V73 H231",
+              "M82 91 H191 M82 119 H201 M82 147 H181 M82 175 H169",
+              "M110 151 C105 124 201 117 222 142 C246 170 168 195 124 175 C116 171 111 163 110 151 Z",
+              "M228 168 L255 192 M252 178 L255 192 L241 190"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "broll_lower_third",
+      "text": "Second, ask for critique before you ask for a rewrite. Try this. What am I assuming? What’s the strongest objection? Ask me one question before suggesting edits. Here, the question you need sounds simple. Has Maya actually agreed?",
+      "eyebrow": "HABIT 2",
+      "headline": "Ask for a critique",
+      "subline": "What am I assuming?",
+      "mediaQuery": {
+        "type": "video",
+        "query": "editor annotating draft with pencil",
+        "fallbackQuery": "person writing margin notes on paper"
+      }
+    },
+    {
+      "kind": "broll_lower_third",
+      "text": "Third, verify the details that can change the decision. Check numbers and units against the original table. Open each source you cite and find the passage that supports the claim. Try an edge case the draft never mentions.",
+      "eyebrow": "HABIT 3",
+      "headline": "Verify the details that matter",
+      "subline": "Numbers · Sources · Edge cases",
+      "mediaQuery": {
+        "type": "video",
+        "query": "researcher checking sources books laptop",
+        "fallbackQuery": "hand checking table in printed report"
+      }
+    },
+    {
+      "kind": "raw_broll",
+      "text": "Check the actual roster. Ask Maya before putting her name in the email. If she’s already covering someone else, your plan changes. You can still use the clean wording. The message you send now reflects what you actually know.",
+      "cutCues": [
+        "Ask Maya"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "person checking staff schedule clipboard",
+          "fallbackQuery": "paper work shift roster board"
+        },
+        {
+          "type": "video",
+          "query": "two coworkers talking at reception desk",
+          "fallbackQuery": "colleagues discussing schedule in office"
+        }
+      ]
+    },
+    {
+      "kind": "title_card",
+      "headline": "Could you explain the decision?",
+      "subline": "What you know, what you checked, and what could change your mind.",
+      "text": "Before you send the next AI-assisted answer, look away from the screen. Can you explain what you know, what you checked, and what would change your conclusion? If you can, the polished wording is helping you say something you understand."
+    },
+    {
+      "kind": "raw_broll",
+      "text": "Back to the email. Three seconds got you a draft. One conversation with Maya got you a plan. That second step is what lets you hit send, close the laptop, and take Friday off without leaving somebody else to figure it out.",
+      "cutCues": [
+        "hit send"
+      ],
+      "mediaListQueries": [
+        {
+          "type": "video",
+          "query": "worker speaking to coworker at counter",
+          "fallbackQuery": "employees having conversation near front desk"
+        },
+        {
+          "type": "video",
+          "query": "person leaving office with bag",
+          "fallbackQuery": "employee walking out workplace door"
+        }
+      ],
+      "mood": "silence"
+    }
+  ]
+}
