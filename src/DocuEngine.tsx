@@ -1681,7 +1681,7 @@ const SceneFlowSim: React.FC<{ scene: DocuScene }> = ({ scene }) => {
 						{scene.headline || 'Inside the Runaway Execution Loop'}
 					</div>
 				</div>
-				{!scene.glossary && (
+				{!scene.glossary && Boolean(scene.counterLabel || scene.counterMax !== undefined) && (
 					<div
 						style={{
 							backgroundColor: cueReached ? 'rgba(42, 10, 14, 0.92)' : 'rgba(15, 23, 42, 0.9)',

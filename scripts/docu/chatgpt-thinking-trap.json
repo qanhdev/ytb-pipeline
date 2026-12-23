@@ -13,6 +13,8 @@
   "thumbnail": {
     "layout": "fern_evidence",
     "mediaSrc": "docu/media/person_typing_laptop_desk.jpg",
+    "centerPhotoSrc": "docu/media/scientist_laboratory_computer.jpg",
+    "centerLabel": "MIT EEG • -55% CONNECTIVITY",
     "badge": "AI COGNITION DOSSIER",
     "headline": "FEELS SMART. COSTS FOCUS.",
     "subline": "MIT EEG: 55% LOWER CONNECTIVITY",
@@ -268,7 +270,8 @@
           "label": "WRONG",
           "bad": true
         }
-      ]
+      ],
+      "eyebrow": "HARVARD BUSINESS SCHOOL & BCG • FIELD EXPERIMENT"
     },
     {
       "kind": "stat_over_broll",
@@ -487,16 +490,17 @@
     },
     {
       "text": "In session four, eighteen people returned. Some who’d written with ChatGPT had to write unaided. Some who’d written unaided got ChatGPT for the first time in the experiment. Both revisited an essay topic they’d already seen.",
-      "kind": "archive_lemmino",
-      "eyebrow": "MIT MEDIA LAB • SESSION 4 SWITCH",
-      "headline": "When ChatGPT was taken away",
-      "subline": "Returning writers showed weaker neural engagement when switching back to brain-only",
-      "cueWord": "written unaided",
+      "kind": "quote_overlay",
       "mediaQuery": {
         "type": "video",
         "query": "quiet empty lecture hall classroom",
         "fallbackQuery": "empty university desk notebook"
-      }
+      },
+      "cueWord": "written unaided",
+      "source": "MIT MEDIA LAB • SESSION 4 SWITCH (2025)",
+      "excerpt": "When former ChatGPT writers switched to working unaided, their brains showed weaker neural coupling—a carryover effect the authors call cognitive debt.",
+      "highlight": "cognitive debt",
+      "highlightColor": "red"
     },
     {
       "kind": "raw_broll",
@@ -665,7 +669,8 @@
           "to": "send",
           "label": "APPROVED"
         }
-      ]
+      ],
+      "eyebrow": "MICROSOFT RESEARCH & CMU • WORKFLOW SHIFT"
     },
     {
       "kind": "raw_broll",
