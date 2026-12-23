@@ -1,7 +1,7 @@
 {
   "slug": "chatgpt_thinking_trap",
   "title": "Why ChatGPT Makes You Feel Smarter (Until You Check It)",
-  "editStyle": "noir_dossier",
+  "editStyle": "logically_hybrid",
   "composition": "DocuEngine",
   "fps": 30,
   "voice": "am_michael",
@@ -11,16 +11,12 @@
   "description": "ChatGPT can turn a messy thought into a polished answer before you’ve decided what you actually think. An experiment from Harvard Business School and Boston Consulting Group, an MIT Media Lab EEG study, and a Microsoft Research and Carnegie Mellon survey show when AI improves the work and when a confident answer makes it easier to skip a check. The film closes with three habits for using AI while keeping your own judgment in play.",
   "pinnedComment": "How do you use ChatGPT without handing over the thinking? Share one thing you always do yourself and a time it changed the answer.",
   "thumbnail": {
-    "layout": "fern_evidence",
-    "mediaSrc": "docu/media/person_typing_laptop_desk.jpg",
-    "centerPhotoSrc": "docu/media/scientist_laboratory_computer.jpg",
-    "centerLabel": "MIT EEG • -55% CONNECTIVITY",
-    "badge": "AI COGNITION DOSSIER",
-    "headline": "FEELS SMART. COSTS FOCUS.",
-    "subline": "MIT EEG: 55% LOWER CONNECTIVITY",
-    "evidenceQuote": "Higher confidence in GenAI is associated with less critical thinking.",
-    "highlightPhrase": "less critical thinking",
-    "evidenceSource": "MICROSOFT RESEARCH & CMU • CHI 2025"
+    "layout": "editorial_split",
+    "badge": "THE AI THINKING TRAP",
+    "headline": "FEELS SMART",
+    "subline": "COSTS FOCUS",
+    "proof": "MIT EEG: 55% LOWER CONNECTIVITY",
+    "centerPhotoSrc": "docu/media/person_typing_laptop_desk.jpg"
   },
   "chapters": [
     {
