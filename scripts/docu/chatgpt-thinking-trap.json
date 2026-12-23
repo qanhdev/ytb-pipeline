@@ -1,22 +1,24 @@
 {
   "slug": "chatgpt_thinking_trap",
   "title": "Why ChatGPT Makes You Feel Smarter (Until You Check It)",
-  "editStyle": "logically_hybrid",
+  "editStyle": "noir_dossier",
   "composition": "DocuEngine",
   "fps": 30,
   "voice": "am_michael",
   "musicVolume": 0.067,
-  "chapterCardStyle": "top_left",
+  "chapterCardStyle": "top_right",
   "straightCuts": true,
   "description": "ChatGPT can turn a messy thought into a polished answer before you’ve decided what you actually think. An experiment from Harvard Business School and Boston Consulting Group, an MIT Media Lab EEG study, and a Microsoft Research and Carnegie Mellon survey show when AI improves the work and when a confident answer makes it easier to skip a check. The film closes with three habits for using AI while keeping your own judgment in play.",
   "pinnedComment": "How do you use ChatGPT without handing over the thinking? Share one thing you always do yourself and a time it changed the answer.",
   "thumbnail": {
-    "layout": "editorial_split",
-    "badge": "THE AI THINKING TRAP",
-    "headline": "FEELS SMART",
-    "subline": "COSTS FOCUS",
-    "proof": "MIT EEG: 55% LOWER CONNECTIVITY",
-    "centerPhotoSrc": "docu/media/person_typing_laptop_desk.jpg"
+    "layout": "fern_evidence",
+    "mediaSrc": "docu/media/person_typing_laptop_desk.jpg",
+    "badge": "AI COGNITION DOSSIER",
+    "headline": "FEELS SMART. COSTS FOCUS.",
+    "subline": "MIT EEG: 55% LOWER CONNECTIVITY",
+    "evidenceQuote": "Higher confidence in GenAI is associated with less critical thinking.",
+    "highlightPhrase": "less critical thinking",
+    "evidenceSource": "MICROSOFT RESEARCH & CMU • CHI 2025"
   },
   "chapters": [
     {
@@ -70,35 +72,18 @@
       "mood": "mystery"
     },
     {
-      "kind": "motion_story",
       "text": "The thought you started with was half a question. The reply has a subject line and a name beside every shift. Somewhere between your rough note and the finished email, a guess about Maya started to look like a decision you’d made.",
-      "headline": "From rough note to finished email",
-      "subline": "One detail changed along the way",
-      "cutCues": [
-        "The reply"
-      ],
-      "motionStory": {
-        "layout": "technical_title",
-        "items": [
-          {
-            "label": "The rough note",
-            "paths": [
-              "M52 57 H256 Q270 57 270 72 V168 Q270 183 256 183 H126 L83 213 V183 H52 Q38 183 38 168 V72 Q38 57 52 57 Z",
-              "M70 93 H151 M70 119 H114 M70 145 H145",
-              "M182 104 C182 83 225 83 225 104 C225 121 202 120 202 138 M202 151 V155"
-            ]
-          },
-          {
-            "label": "The finished email",
-            "paths": [
-              "M65 57 H243 Q261 57 261 75 V190 Q261 207 243 207 H65 Q47 207 47 190 V75 Q47 57 65 57 Z",
-              "M49 75 L154 147 L259 75",
-              "M50 187 L119 126 M258 187 L189 126",
-              "M192 176 L202 187 L224 165"
-            ]
-          }
-        ]
-      }
+      "kind": "terminal",
+      "eyebrow": "chatgpt@session: ~/draft-friday-email",
+      "headline": "From rough note to polished reply",
+      "cueWord": "The reply",
+      "lines": [
+        "$ prompt: need Friday off, who covers desk, sound normal",
+        "generating draft (3.0s)...",
+        "Subject: Friday PTO & Coverage Plan",
+        "Hi team — Maya will cover the front desk on Friday.",
+        "[ERR] UNVERIFIED FACT: Maya was never asked"
+      ]
     },
     {
       "kind": "raw_broll",
@@ -182,7 +167,7 @@
       "headline": "The Jagged Frontier",
       "eyebrow": "ACT II",
       "subline": "Harvard Business School × Boston Consulting Group",
-      "entryTransition": "paper_wipe",
+      "entryTransition": "dip_to_ink",
       "mediaQuery": {
         "type": "video",
         "query": "consultants meeting conference room",
@@ -209,38 +194,81 @@
       ]
     },
     {
-      "kind": "motion_story",
       "text": "The researchers called it a jagged frontier. Inside it, a model can generate plausible options and turn them into usable prose. Just outside it, a nearly identical task can hinge on one inference the model misses. From the chat box, both look doable.",
-      "headline": "The jagged technological frontier",
-      "subline": "GPT-4 performance varied by task",
-      "cutCues": [
-        "Just outside it"
+      "kind": "flow_sim",
+      "headline": "Navigating the jagged frontier",
+      "cueWord": "Just outside it",
+      "flowNodes": [
+        {
+          "id": "prompt",
+          "label": "ROUGH PROMPT",
+          "sub": "Task Input",
+          "x": 220,
+          "y": 310,
+          "role": "source"
+        },
+        {
+          "id": "llm",
+          "label": "GPT-4 / CHATGPT",
+          "sub": "Same Fluent Engine",
+          "x": 640,
+          "y": 310,
+          "role": "source"
+        },
+        {
+          "id": "inside",
+          "label": "INSIDE FRONTIER",
+          "sub": "> +40% Quality • 25% Faster",
+          "x": 1120,
+          "y": 165,
+          "role": "ok"
+        },
+        {
+          "id": "outside",
+          "label": "OUTSIDE FRONTIER",
+          "sub": "-19 pp Correct Answers",
+          "x": 1120,
+          "y": 465,
+          "role": "fail"
+        },
+        {
+          "id": "output",
+          "label": "FINAL REPLY",
+          "sub": "Same Confident Tone",
+          "x": 1510,
+          "y": 310,
+          "role": "target"
+        }
       ],
-      "motionStory": {
-        "layout": "evidence_board",
-        "items": [
-          {
-            "label": "Inside the frontier",
-            "paths": [
-              "M43 208 H266 M52 220 V43",
-              "M53 171 L83 144 L114 157 L146 105 L177 125 L208 71 L240 91 L260 54",
-              "M86 186 L104 200 L129 174",
-              "M155 157 L173 171 L198 145"
-            ],
-            "detail": "Strong performance on a set of creative and analytical tasks"
-          },
-          {
-            "label": "Outside the frontier",
-            "paths": [
-              "M43 208 H266 M52 220 V43",
-              "M53 171 L83 144 L114 157 L146 105 L177 125 L208 71 L240 91 L260 54",
-              "M208 164 L235 191 M235 164 L208 191",
-              "M221 159 V125 L238 111"
-            ],
-            "detail": "One missed inference can sink a convincing recommendation"
-          }
-        ]
-      }
+      "flowEdges": [
+        {
+          "from": "prompt",
+          "to": "llm",
+          "label": "3 SEC"
+        },
+        {
+          "from": "llm",
+          "to": "inside",
+          "label": "IN BOUNDS"
+        },
+        {
+          "from": "llm",
+          "to": "outside",
+          "label": "OUT OF BOUNDS",
+          "bad": true
+        },
+        {
+          "from": "inside",
+          "to": "output",
+          "label": "VERIFIED"
+        },
+        {
+          "from": "outside",
+          "to": "output",
+          "label": "WRONG",
+          "bad": true
+        }
+      ]
     },
     {
       "kind": "stat_over_broll",
@@ -274,7 +302,7 @@
           "fallbackQuery": "printed transcript pages on desk"
         }
       ],
-      "entryTransition": "push_left",
+      "entryTransition": "diagonal_reveal",
       "mood": "tense"
     },
     {
@@ -369,7 +397,7 @@
       "eyebrow": "ACT III",
       "headline": "Your Brain on ChatGPT",
       "subline": "MIT Media Lab · Essay writing with EEG",
-      "entryTransition": "paper_wipe",
+      "entryTransition": "dip_to_ink",
       "mediaQuery": {
         "type": "video",
         "query": "researcher fitting EEG cap",
@@ -377,46 +405,18 @@
       }
     },
     {
-      "kind": "motion_story",
       "text": "Fifty-four adults took part in a study spread over four months. The brain-only group had no outside help. The search group could browse the web. The ChatGPT group could use only the chatbot. Those assignments held for the first three sessions.",
-      "headline": "The essay experiment",
-      "subline": "54 participants · 32-electrode EEG",
-      "cutCues": [
-        "The search group",
-        "The ChatGPT group"
-      ],
-      "motionStory": {
-        "layout": "technical_title",
-        "items": [
-          {
-            "label": "Brain-only",
-            "paths": [
-              "M60 52 H229 Q245 52 245 69 V197 Q245 214 228 214 H60 Q44 214 44 197 V69 Q44 52 60 52 Z",
-              "M77 52 V214 M99 87 H208 M99 113 H208 M99 139 H196 M99 165 H172",
-              "M184 177 L227 134 L241 148 L197 192 L177 197 Z M227 134 L237 124 Q242 119 247 124 L251 128 Q256 133 251 138 L241 148"
-            ]
-          },
-          {
-            "label": "Web search",
-            "paths": [
-              "M45 59 H263 Q276 59 276 72 V192 Q276 205 263 205 H45 Q32 205 32 192 V72 Q32 59 45 59 Z",
-              "M32 84 H276 M52 71 H60 M68 71 H76 M84 71 H92",
-              "M60 106 H248 V134 H60 Z",
-              "M78 120 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 Z M90 125 L97 131",
-              "M62 154 H182 M62 173 H160 M62 189 H184"
-            ]
-          },
-          {
-            "label": "ChatGPT",
-            "paths": [
-              "M69 49 H235 Q251 49 251 65 V104 Q251 120 235 120 H117 L85 140 V120 H69 Q53 120 53 104 V65 Q53 49 69 49 Z",
-              "M77 75 H223 M77 95 H187",
-              "M95 151 H238 Q256 151 256 169 V192 Q256 210 238 210 H226 V230 L196 210 H95 Q77 210 77 192 V169 Q77 151 95 151 Z",
-              "M105 175 H224 M105 188 H185"
-            ]
-          }
-        ]
-      }
+      "kind": "terminal",
+      "eyebrow": "mit-media-lab@eeg-study: ~/protocol-2025",
+      "headline": "Three writing conditions, 32 EEG channels",
+      "cueWord": "The ChatGPT group",
+      "lines": [
+        "$ study --participants 54 --months 4 --channels 32",
+        "group_01: brain_only       -> unaided essay",
+        "group_02: search_engine    -> web search, no AI",
+        "group_03: chatgpt          -> LLM assistant",
+        "[WARN] Measuring neural coupling across sessions 1-4"
+      ]
     },
     {
       "kind": "raw_broll",
@@ -453,20 +453,18 @@
       "sfx": "boom"
     },
     {
-      "kind": "web_card",
       "text": "The researchers also asked writers to quote from the essay they’d handed in minutes earlier. In the first session, fifteen of eighteen ChatGPT users, about eighty-three percent, struggled to produce a quotation. The paper separately checked accuracy. In that first session, none in the ChatGPT group quoted correctly.",
-      "source": "MIT MEDIA LAB · KOSMYNA ET AL.",
-      "date": "2025 PREPRINT",
-      "headline": "Could writers quote their own essays?",
-      "excerpt": "LLM users also struggled to accurately quote their own work.",
-      "highlight": "accurately quote their own work",
-      "highlightColor": "yellow",
-      "cueWord": "eighty-three percent",
+      "kind": "quote_overlay",
       "mediaQuery": {
         "type": "video",
         "query": "student studying library desk",
         "fallbackQuery": "college student writing paper"
-      }
+      },
+      "cueWord": "eighty-three percent",
+      "source": "MIT MEDIA LAB • KOSMYNA ET AL. (2025)",
+      "excerpt": "In session one, 15 of 18 ChatGPT users (83%) struggled to quote a single line from the essay they had just written.",
+      "highlight": "15 of 18 ChatGPT users (83%)",
+      "highlightColor": "red"
     },
     {
       "kind": "raw_broll",
@@ -488,39 +486,16 @@
       ]
     },
     {
-      "kind": "motion_story",
       "text": "In session four, eighteen people returned. Some who’d written with ChatGPT had to write unaided. Some who’d written unaided got ChatGPT for the first time in the experiment. Both revisited an essay topic they’d already seen.",
-      "headline": "Session four",
-      "subline": "18 returning participants",
-      "cutCues": [
-        "Some who’d written unaided"
-      ],
-      "motionStory": {
-        "layout": "evidence_board",
-        "items": [
-          {
-            "label": "ChatGPT → Brain-only",
-            "paths": [
-              "M34 72 H118 Q129 72 129 83 V132 Q129 143 118 143 H70 L48 160 V143 H34 Q23 143 23 132 V83 Q23 72 34 72 Z",
-              "M43 98 H109 M43 117 H95",
-              "M142 127 H175 M163 115 L175 127 L163 139",
-              "M192 54 H260 L282 76 V201 H192 Z M260 54 V76 H282",
-              "M209 100 H265 M209 124 H265 M209 148 H252 M209 172 H240"
-            ],
-            "detail": "ChatGPT was removed for the final essay"
-          },
-          {
-            "label": "Brain-only → ChatGPT",
-            "paths": [
-              "M26 54 H93 L115 76 V201 H26 Z M93 54 V76 H115",
-              "M43 100 H98 M43 124 H98 M43 148 H85 M43 172 H73",
-              "M132 127 H169 M157 115 L169 127 L157 139",
-              "M192 72 H274 Q286 72 286 84 V131 Q286 143 274 143 H240 L210 165 V143 H192 Q181 143 181 131 V84 Q181 72 192 72 Z",
-              "M201 98 H265 M201 119 H250"
-            ],
-            "detail": "Writers got access to ChatGPT after three solo sessions"
-          }
-        ]
+      "kind": "archive_lemmino",
+      "eyebrow": "MIT MEDIA LAB • SESSION 4 SWITCH",
+      "headline": "When ChatGPT was taken away",
+      "subline": "Returning writers showed weaker neural engagement when switching back to brain-only",
+      "cueWord": "written unaided",
+      "mediaQuery": {
+        "type": "video",
+        "query": "quiet empty lecture hall classroom",
+        "fallbackQuery": "empty university desk notebook"
       }
     },
     {
@@ -562,7 +537,7 @@
       "eyebrow": "ACT IV",
       "headline": "The Confidence Trap",
       "subline": "Microsoft Research and Carnegie Mellon · CHI 2025",
-      "entryTransition": "paper_wipe",
+      "entryTransition": "dip_to_ink",
       "mediaQuery": {
         "type": "video",
         "query": "office desks workers computers",
@@ -584,21 +559,19 @@
       }
     },
     {
-      "kind": "web_card",
       "text": "A pattern emerged. When workers felt more confident the AI could handle a particular task, they reported thinking less critically about it and putting in less effort for most kinds of thinking. Confidence in their own ability to do the task was associated with more critical thinking.",
-      "source": "MICROSOFT RESEARCH AND CARNEGIE MELLON",
-      "date": "CHI 2025",
-      "headline": "Confidence changes what people check",
-      "excerpt": "Higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more critical thinking.",
-      "highlight": "associated with less critical thinking",
-      "highlightColor": "yellow",
-      "cueWord": "more confident the AI",
+      "sfx": "click",
+      "kind": "quote_overlay",
       "mediaQuery": {
         "type": "video",
         "query": "analyst reading computer screen glasses",
         "fallbackQuery": "professional looking at monitor reflection"
       },
-      "sfx": "click"
+      "cueWord": "more confident the AI",
+      "source": "MICROSOFT RESEARCH & CARNEGIE MELLON • CHI 2025",
+      "excerpt": "Higher confidence in GenAI is associated with less critical thinking, while higher self-confidence is associated with more.",
+      "highlight": "less critical thinking",
+      "highlightColor": "yellow"
     },
     {
       "kind": "split_screen",
@@ -622,49 +595,77 @@
       ]
     },
     {
-      "kind": "motion_story",
       "text": "When AI handles some of the initial creation, the researchers saw critical thinking move to three places. Verification means checking a claim against a source. Integration means fitting the useful parts to the job. Task stewardship means setting the goal and deciding when the result is ready.",
+      "kind": "flow_sim",
       "headline": "Where critical thinking moves",
-      "subline": "Microsoft Research and Carnegie Mellon · CHI 2025",
-      "cutCues": [
-        "Integration means",
-        "Task stewardship means"
+      "cueWord": "Task stewardship",
+      "flowNodes": [
+        {
+          "id": "draft",
+          "label": "AI DRAFT",
+          "sub": "Fast Starting Point",
+          "x": 220,
+          "y": 310,
+          "role": "source"
+        },
+        {
+          "id": "verify",
+          "label": "VERIFICATION",
+          "sub": "Check Facts & Sources",
+          "x": 650,
+          "y": 170,
+          "role": "ok"
+        },
+        {
+          "id": "integrate",
+          "label": "INTEGRATION",
+          "sub": "Fit Real Context",
+          "x": 650,
+          "y": 450,
+          "role": "ok"
+        },
+        {
+          "id": "steward",
+          "label": "STEWARDSHIP",
+          "sub": "Own Final Judgment",
+          "x": 1120,
+          "y": 310,
+          "role": "ok"
+        },
+        {
+          "id": "send",
+          "label": "HIT SEND",
+          "sub": "Defensible Decision",
+          "x": 1500,
+          "y": 310,
+          "role": "target"
+        }
       ],
-      "motionStory": {
-        "layout": "evidence_board",
-        "items": [
-          {
-            "label": "Verification",
-            "paths": [
-              "M59 45 H182 L218 81 V211 H59 Z M182 45 V81 H218",
-              "M81 86 H158 M81 111 H185 M81 137 H143 M81 164 H122",
-              "M156 165 a41 41 0 1 0 82 0 a41 41 0 1 0 -82 0 Z M226 194 L265 233",
-              "M176 167 L191 182 L216 151"
-            ],
-            "detail": "Trace the claim to its original source"
-          },
-          {
-            "label": "Integration",
-            "paths": [
-              "M37 68 H134 V109 Q145 99 154 107 Q163 117 153 128 Q145 136 134 128 V195 H37 Z",
-              "M166 68 H271 V195 H166 V146 Q151 151 141 144 Q132 134 142 123 Q153 114 166 123 Z",
-              "M57 91 H108 M57 157 H106 M200 91 H252 M200 171 H252"
-            ],
-            "detail": "Fit the usable material to this specific job"
-          },
-          {
-            "label": "Task stewardship",
-            "paths": [
-              "M154 41 V107 M154 41 H226 L213 59 L226 76 H154",
-              "M154 107 L194 136 L154 165 L114 136 Z",
-              "M114 136 H72 V189 M194 136 H236 V189",
-              "M44 189 H101 V222 H44 Z M207 189 H264 V222 H207 Z",
-              "M221 204 L232 214 L250 196"
-            ],
-            "detail": "Own the goal, the trade-offs, and the sign-off"
-          }
-        ]
-      }
+      "flowEdges": [
+        {
+          "from": "draft",
+          "to": "verify",
+          "label": "AUDIT"
+        },
+        {
+          "from": "draft",
+          "to": "integrate",
+          "label": "ADAPT"
+        },
+        {
+          "from": "verify",
+          "to": "steward"
+        },
+        {
+          "from": "integrate",
+          "to": "steward"
+        },
+        {
+          "from": "steward",
+          "to": "send",
+          "label": "APPROVED"
+        }
+      ]
     },
     {
       "kind": "raw_broll",
@@ -719,7 +720,7 @@
       "text": "A GPS can get you across town before the shops close. Follow it every day and you may get lost when your phone dies. Getting there and learning the route are different jobs. Which one do you need today?",
       "eyebrow": "ACT V",
       "headline": "Staying in the Driver's Seat",
-      "entryTransition": "push_left",
+      "entryTransition": "diagonal_reveal",
       "mediaQuery": {
         "type": "video",
         "query": "car driving through town windshield",
@@ -748,37 +749,18 @@
       ]
     },
     {
-      "kind": "motion_story",
       "text": "First, write a messy outline. For that email, put down three lines. I need Friday off. I need coverage. I haven’t checked with Maya. Circle the thing you’re unsure about. You can compare that outline with the answer you get back.",
-      "headline": "Habit 1 · Write a rough outline",
-      "subline": "Put your own thinking on the page first",
-      "cutCues": [
-        "Circle the thing"
-      ],
-      "motionStory": {
-        "layout": "technical_title",
-        "items": [
-          {
-            "label": "Write what you know",
-            "paths": [
-              "M66 43 H208 L238 73 V217 H66 Z M208 43 V73 H238",
-              "M91 93 L99 101 L114 85 M125 95 H203",
-              "M91 126 L99 134 L114 118 M125 128 H198",
-              "M91 159 H108 M125 161 H199",
-              "M91 190 H174"
-            ]
-          },
-          {
-            "label": "Mark what you still need to check",
-            "paths": [
-              "M56 46 H204 L231 73 V210 H56 Z M204 46 V73 H231",
-              "M82 91 H191 M82 119 H201 M82 147 H181 M82 175 H169",
-              "M110 151 C105 124 201 117 222 142 C246 170 168 195 124 175 C116 171 111 163 110 151 Z",
-              "M228 168 L255 192 M252 178 L255 192 L241 190"
-            ]
-          }
-        ]
-      }
+      "kind": "terminal",
+      "eyebrow": "workflow@habit-01: ~/outline-before-prompt",
+      "headline": "Write the messy outline yourself first",
+      "cueWord": "Circle the thing",
+      "lines": [
+        "$ step_1: write 4 rough bullets without AI",
+        "  - What decision needs to be made?",
+        "  - What facts do I actually know?",
+        "  - What still needs verification?",
+        "[WARN] Circle the claim you cannot defend yet"
+      ]
     },
     {
       "kind": "broll_lower_third",
